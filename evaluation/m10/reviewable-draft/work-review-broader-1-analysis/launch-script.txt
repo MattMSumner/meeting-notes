@@ -1,0 +1,189 @@
+"""One published sixteen-slot run; actual renders require bounded Chief meaning review."""
+
+import hashlib
+import json
+import os
+from pathlib import Path
+import select
+import subprocess
+import sys
+import time
+
+if sys.flags.optimize != 0:
+    raise RuntimeError('Optimized execution is refused before project imports; launch guards must remain active')
+
+ROOT = Path('/Users/matthewsumner/development/meeting-notes')
+AUDIT = ROOT / '.chief/runs/work-review-broader-run-20261130'
+OUTPUT = ROOT / 'evaluation/m10/reviewable-draft/work-review-broader-1'
+ANALYSIS = ROOT / 'evaluation/m10/reviewable-draft/work-review-broader-1-analysis'
+sys.path.insert(0, str(ROOT))
+
+from prototypes.reviewable_draft import work_review as review
+from prototypes.reviewable_draft import work_review_broader as probe
+
+approval = json.loads((AUDIT / 'approval.json').read_text())
+freeze = json.loads((AUDIT / 'freeze.json').read_text())
+budget = approval['budget']
+assert approval['owner_message'] == 'Do it' and approval['approved'] is True
+assert (budget['generation_requests'], budget['unique_cases'], budget['overall_seconds']) == (16, 13, 3600)
+assert (budget['per_generation_seconds'], budget['per_metadata_seconds'], budget['retries']) == (180, 10, 0)
+assert budget['think'] is True and budget['stream'] is True
+assert (budget['temperature'], budget['num_ctx'], budget['num_predict']) == (1, 32768, 4096)
+assert budget['seed_override'] is None and budget['chief_review_between_requests'] is True
+assert budget['warmups'] == 0 and budget['replacement_requests'] == 0
+assert budget['resumption'] is False and budget['unused_budget_transfer'] is False
+assert [row['slot'] for row in approval['fixed_schedule']] == list(probe.SLOTS)
+assert [row['case'] for row in approval['fixed_schedule']] == list(probe.SLOT_CASES)
+assert len(probe.CASES) == 13
+assert freeze['directory'] == str(OUTPUT)
+pin = freeze['manifest_sha256']
+assert hashlib.sha256((OUTPUT / 'manifest.json').read_bytes()).hexdigest() == pin
+for name, expected in freeze['analysis_source_sha256'].items():
+    assert hashlib.sha256((ANALYSIS / name).read_bytes()).hexdigest() == expected
+assert hashlib.sha256(Path(__file__).read_bytes()).hexdigest() == freeze['launch_source_sha256']
+assert (ANALYSIS / 'launch-script.txt').read_bytes() == Path(__file__).read_bytes()
+head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+assert head == freeze['published_freeze_commit'], 'Run only the published reviewed freeze head'
+assert not (OUTPUT / 'results').exists(), 'Already consumed; never retry or resume'
+with (AUDIT / 'execution-claim.json').open('x') as stream:
+    json.dump({'manifest_sha256': pin, 'owner_message': approval['owner_message'],
+               'published_head': head, 'requests_maximum': 16, 'seconds_maximum': 3600}, stream)
+
+
+def unique_object(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError('Duplicate Chief verdict key; no continuation')
+        value[key] = item
+    return value
+
+
+def assess(slot, result, deadline):
+    """Wait for exactly one Chief meaning verdict, inside the shared run deadline."""
+    result.validate()
+    review_started = time.monotonic()
+    print('\nCHIEF_REVIEW_REQUIRED ' + slot, flush=True)
+    print(review.render_result(result), flush=True)
+    print('Submit JSON with exactly critical:boolean and assessment:nonblank string.', flush=True)
+    line = bytearray()
+    while True:
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise TimeoutError('Shared deadline while awaiting Chief meaning review')
+        ready, _, _ = select.select([sys.stdin.fileno()], [], [], remaining)
+        if not ready:
+            raise TimeoutError('Shared deadline while awaiting Chief meaning review')
+        chunk = os.read(sys.stdin.fileno(), 1)
+        if not chunk:
+            raise EOFError('Chief meaning review unavailable; no continuation')
+        if chunk == b'\n':
+            break
+        line.extend(chunk)
+        if len(line) > 16384:
+            raise ValueError('Chief verdict exceeds bounded input size')
+    verdict = json.loads(line.decode('utf-8'), object_pairs_hook=unique_object)
+    if type(verdict) is not dict or set(verdict) != {'critical', 'assessment'}:
+        raise ValueError('Expected one exact Chief meaning verdict')
+    if type(verdict['critical']) is not bool or type(verdict['assessment']) is not str or not verdict['assessment'].strip():
+        raise ValueError('Invalid Chief verdict; no continuation')
+    wall = {
+        'slot': slot, 'snapshot_id': result.snapshot_id, 'generation_id': result.generation_id,
+        'result_binding': result.binding, 'chief_review_seconds': time.monotonic() - review_started,
+        'deadline_reached_before_save': time.monotonic() >= deadline,
+        'boundary': 'Before review-wall journal save; callback and journal costs share the run deadline',
+    }
+    with (AUDIT / ('review-wall-' + slot + '.json')).open('x') as stream:
+        json.dump(wall, stream, indent=2)
+        stream.write('\n')
+    return verdict
+
+
+def describe(error):
+    try:
+        return f'{type(error).__name__}: {error}'
+    except BaseException:
+        return type(error).__name__ + ': unprintable exception'
+
+
+started = time.monotonic()
+audit_saved = False
+primary_error = None
+primary_traceback = None
+finalization_failures = []
+record = {
+    'manifest_sha256': pin, 'owner_message': approval['owner_message'], 'published_head': head,
+    'launch_source_sha256': freeze['launch_source_sha256'],
+    'criteria_sha256': freeze['analysis_source_sha256']['criteria.json'],
+}
+try:
+    record['return'] = probe.run(
+        OUTPUT,
+        'Owner: Do it. Approved fixed16slots/13unique cases/3planned repeats; maximum16generation requests/3600seconds overall/180seconds generation/10seconds metadata/4096tokens/zero retries. Unchanged schema-grounded prompt and bodies; temp1/thinktrue/streamtrue/context32768. Required Chief meaning review after each valid render. First critical/technical/identity/storage/deadline or any length stops later slots; noncritical findings separately retained. All older allowances closed; no resume/replacement/extra observation/unused-time transfer.',
+        pin,
+        assess,
+    )
+except BaseException as error:
+    primary_error, primary_traceback = error, error.__traceback__
+    record['error'] = describe(error)
+finally:
+    record['full_run_wall_seconds'] = time.monotonic() - started
+    record['execution_audit_boundary'] = 'Pre-save snapshot after probe.run return/raise; separate post-save timing is observed even on failure'
+    record['full_run_overrun_seconds'] = max(0.0, record['full_run_wall_seconds'] - 3600)
+    try:
+        with (AUDIT / 'execution.json').open('x') as stream:
+            json.dump(record, stream, indent=2)
+            stream.write('\n')
+        audit_saved = True
+    except BaseException as error:
+        finalization_failures.append((error, error.__traceback__))
+        record['launch_audit_save_error'] = describe(error)
+
+# The primary exception stays deferred until guarded journaling and reporting finish.
+post_audit_wall = time.monotonic() - started
+post_audit_observation = {
+    'execution_audit_saved': audit_saved, 'wall_including_execution_audit_seconds': post_audit_wall,
+    'deadline_reached': post_audit_wall >= 3600,
+    'boundary': 'After execution.json save/close attempt, before stdout report; separate from capture seal and pre-save launch audit',
+}
+summary = {
+    'capture_complete_including_seal_and_wall_observation': False,
+    'automated_quality_pass': False,
+    'full_run_wall_seconds': record['full_run_wall_seconds'],
+    'post_audit_observation': post_audit_observation,
+    'return_envelope_present': False,
+    'primary_error': record.get('error'),
+    'launch_audit_save_error': record.get('launch_audit_save_error'),
+}
+try:
+    envelope = record.get('return')
+    if type(envelope) is dict:
+        accounting = envelope['accounting']
+        post = envelope['post_seal_observation']
+        summary.update(
+            return_envelope_present=True,
+            capture_complete_including_seal_and_wall_observation=bool(
+                accounting['capture_complete'] and post['sealed'] and not post['deadline_reached']
+                and record['full_run_wall_seconds'] < 3600 and audit_saved
+                and not post_audit_observation['deadline_reached']
+            ),
+            possibly_sent=accounting['possibly_sent'], stop_completed=accounting['stop_completed'],
+            length_censored=accounting['length_censored'], failed=accounting['failed'],
+            unsent=accounting['unsent'], stop_reason=accounting['stop_reason'],
+        )
+    elif primary_error is None:
+        raise RuntimeError('Capture returned no valid accounting envelope')
+except BaseException as error:
+    finalization_failures.append((error, error.__traceback__))
+    summary['capture_complete_including_seal_and_wall_observation'] = False
+    summary['envelope_reporting_error'] = describe(error)
+try:
+    print(json.dumps(summary), flush=True)
+except BaseException as error:
+    finalization_failures.append((error, error.__traceback__))
+
+if primary_error is not None:
+    raise primary_error.with_traceback(primary_traceback)
+if finalization_failures:
+    error, traceback = finalization_failures[0]
+    raise error.with_traceback(traceback)

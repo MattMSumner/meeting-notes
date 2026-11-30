@@ -1,0 +1,22 @@
+{
+  "directory": "/Users/matthewsumner/development/meeting-notes/evaluation/m10/reviewable-draft/work-review-broader-1",
+  "manifest_sha256": "af2810d57e579e8620bab5d28e2dbb675280eda9463bb693f69afb0c57f564f8",
+  "candidate_commit": "124fd1058949dd72ab68cc805eadd3705d69f0a7",
+  "generation_id": "work-review-broader-8d7a736b1e4346228157bf65e52ec558",
+  "launch_source_sha256": "c5a20bbaf6c12705576e465f7d70a94c421f0004fb2ca55cbeb99493cea5178b",
+  "analysis_source_sha256": {
+    "criteria.json": "7f4f928d9b526f9e5da95b8b4f64060062973ef3b002097021fb12a32d5ae341",
+    "authorization.json": "4843a4540845596c040c97636465f1149158b61e0d09d9054f8f95104cf7a2cc",
+    "identity-preparation.json": "e10412b0e8e202772efbdf38c48e5677bf0c45d317635a8a0a82006e6ca94111",
+    "launch-script.txt": "c5a20bbaf6c12705576e465f7d70a94c421f0004fb2ca55cbeb99493cea5178b"
+  },
+  "owner_message": "Do it",
+  "generation_requests_maximum": 16,
+  "overall_seconds": 3600,
+  "per_generation_seconds": 180,
+  "per_metadata_seconds": 10,
+  "retries": 0,
+  "generations_sent": 0,
+  "strict_inventory": 131,
+  "boundary": "Offline freeze and reviewed launch copy; publication HEAD is recorded only after commit/push and verified before execution"
+}

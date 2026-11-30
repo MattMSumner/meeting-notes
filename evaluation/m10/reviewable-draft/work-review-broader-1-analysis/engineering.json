@@ -1,0 +1,38 @@
+{
+  "format": "work-review-broader-engineering-1",
+  "date": "2026-11-30",
+  "source_candidate": "124fd1058949dd72ab68cc805eadd3705d69f0a7",
+  "source_files_sha256": {
+    "prototypes/reviewable_draft/work_review_broader.py": "4c758055815737b2447c10c2bc2a21aeaabf3510822d198002cdd382cd649fee",
+    "prototypes/reviewable_draft/_work_review_broader_http.py": "0b4c8d8274895b87a0d683670786f6018b9d2e195900cbe772a9d8fdf80e35be",
+    "prototypes/reviewable_draft/test_work_review_broader.py": "440acaf2e8bf49efa6dc101fdecbd243663911d06433ad6080e8609c0187936a",
+    "prototypes/reviewable_draft/test_work_review_broader_http.py": "b3c4e1f2e8b53194a688ef68ed59c4abf52040e7a6d663b616bb2f23316d8bb2",
+    "prototypes/reviewable_draft/WORK_REVIEW_BROADER.md": "8be5e11ddf6250a4e99aa5e5a7949e08e52d4ce5015e59a575aa2d95dc86a5d7"
+  },
+  "independent_source_review": "PASS",
+  "source_review_scope_sha256": "572484e0dd5724259992e2cc123ccd8cd42265c108eb1141028db8a5c45a964a",
+  "source_repair_rounds": 0,
+  "launcher_repair_rounds": 1,
+  "initial_launcher_findings_closed": 2,
+  "targeted_tests": {
+    "passed": 135,
+    "seconds": 203.7
+  },
+  "required_checks": {
+    "format": "PASS",
+    "lint": "PASS",
+    "strict_types": "PASS",
+    "unit_tests_passed": 2396,
+    "integration_excluded": 6,
+    "pytest_reported_seconds": 1062.17,
+    "pytest_command_wall_seconds": 1062.526333292015,
+    "all_check_wall_seconds": 1063.0477380839875
+  },
+  "exact_source_before_after": true,
+  "protected_files_unchanged": 2478,
+  "prior_evaluation_prototype_files_unchanged": 2383,
+  "offline_launcher_failure_boundary_cases_passed": 7,
+  "actual_herdr_stdin_probe_passed": true,
+  "model_generation_requests": 0,
+  "quality_claim": "Engineering acceptance only; no semantic quality/saved-effort/production/M10 claim."
+}

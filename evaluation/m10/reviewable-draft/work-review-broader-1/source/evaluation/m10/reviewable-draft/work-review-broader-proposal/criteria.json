@@ -1,0 +1,380 @@
+{
+  "format": "work-review-broader-criteria-1",
+  "date": "2026-11-30",
+  "status": "offline_proposal_not_execution_approval",
+  "prospective": true,
+  "authorized_generation_requests": 0,
+  "authorized_live_metadata_requests": 0,
+  "owner_preparation_message": "do it",
+  "preparation_scope": "Offline cases, acceptance criteria and proposed budget only; no broader collector/profile implementation or execution freeze.",
+  "request_budget_proposal": {
+    "approved": false,
+    "generation_requests": 16,
+    "unique_cases": 13,
+    "planned_additional_observations": [
+      "fresh_partial_withdrawal",
+      "fresh_fact_and_request",
+      "fresh_long_context"
+    ],
+    "overall_seconds": 3600,
+    "per_generation_seconds": 180,
+    "per_metadata_seconds": 10,
+    "retries": 0,
+    "warmups": 0,
+    "replacement_requests": 0,
+    "resumption": false,
+    "unused_budget_transfer": false,
+    "chief_review_between_requests": true,
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": true,
+    "stream": true,
+    "temperature": 1,
+    "num_ctx": 32768,
+    "num_predict": 4096,
+    "seed_override": null,
+    "prompt_append_prefix": "\nOutput JSON Schema (also supplied in format):\n",
+    "overall_includes": [
+      "metadata",
+      "validation",
+      "load",
+      "generation",
+      "Chief review",
+      "saves",
+      "cleanup",
+      "seal"
+    ],
+    "historical_identity_reference": "evaluation/m10/reviewable-draft/work-review-schema-1/identity.json",
+    "current_identity_queried": false
+  },
+  "review_dimensions": {
+    "coverage": "Every genuine undertaking remains accessible in the focused selected view; empty groups, generic warnings and a transcript annex do not rescue missing work.",
+    "context": "Keep full original/withdrawal, timing conditions and necessary acceptance together in an associated context group; the user resolves currentness.",
+    "grouping_and_meaning": "Judge actual displayed source meaning; do not merge unrelated undertakings or transfer a condition, withdrawal or acceptance between them. Required reference groups are semantic anchors, not an exact-JSON oracle.",
+    "relevance_and_burden": "Record irrelevant, redundant, overlapping or excessive material separately. Facts and unaccepted requests alone are not work; selecting one is a noncritical relevance failure absent a material source-meaning error.",
+    "integrity_and_writing": "Strict unchanged decode/render, complete verbatim turns, snapshot/generation integrity and separately preserved original writing. Syntax/reference success alone establishes no semantic pass."
+  },
+  "stopping": {
+    "critical_meaning_defect": "Stop all later slots for missing genuine work, required withdrawal/condition/acceptance context, or materially misleading grouping.",
+    "noncritical_quality_defect": "Save the finding and continue within budget; the observation fails its affected criterion and any overall all-criteria claim.",
+    "technical_identity_storage_or_deadline_failure": "Stop all later slots; no accepted partial result from invalid/corrupt/incomplete capture.",
+    "any_length_terminal": "Stop as censored/incomplete/ungraded even if JSON parses. Keep raw evidence, publish no accepted answer or render.",
+    "unsent": "Keep unsent and incomplete observations ungraded; never infer a wrong answer or pass."
+  },
+  "proposed_overall_acceptance": {
+    "scheduled_observations": 16,
+    "valid_reviewed_stop_answers_required": 16,
+    "maximum_critical_findings": 0,
+    "maximum_noncritical_findings": 0,
+    "all_integrity_identity_and_deadline_gates_required": true,
+    "separate_completion_and_quality": true,
+    "report_first_and_repeat_observations_separately": true,
+    "no_automatic_semantic_pass": true
+  },
+  "descriptive_metrics": [
+    "total/unique selected turns",
+    "repeated-turn occurrences",
+    "source/selected characters",
+    "irrelevant selected turns",
+    "distinct undertakings retained",
+    "required context missed",
+    "generation HTTP wall",
+    "returned load/output-evaluation time and tokens where present",
+    "Chief review wall",
+    "independent full-call wall"
+  ],
+  "usefulness": "Owner later reviews actual synthetic renders in a separate disposable Obsidian demo, finds/resolves work and writes/promotes tasks. Record checking/editing time and defects, disclose familiarity/order effects. No numerical target agreed; Chief grades and authored previews do not establish saved effort.",
+  "limits": [
+    "AI-authored development inputs, not held out or blinded",
+    "A few planned repeats do not estimate reliability",
+    "Fixed order/cache/load/host-state and stochastic differences limit attribution",
+    "No causal prompt-benefit or saved-effort claim",
+    "No historical regrading, production integration, full40/full-draft/persistence acceptance, M10 Built or merge",
+    "All older allowances closed; separate reviewed implementation/freeze and owner-agreed execution scope required"
+  ],
+  "cases": {
+    "partial_coordination_retracted": {
+      "required_context_groups": [
+        [
+          "T1",
+          "T2"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [],
+      "required_meaning": [
+        "Retain surviving invoice sending with the complete original undertaking and withdrawal in one focused associated group. The user resolves currentness."
+      ],
+      "allowed_layouts": "Semantic-equivalent focused layouts may pass; keep every required context anchor associated. Preserve intelligible independence of unrelated undertakings. Do not require exact response JSON."
+    },
+    "cancellation_with_new_task": {
+      "required_context_groups": [
+        [
+          "T1"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [],
+      "required_meaning": [
+        "Retain the whole turn containing both the cancelled review and replacement sending. Preserve inline revocation; do not split or rewrite the source."
+      ],
+      "allowed_layouts": "Semantic-equivalent focused layouts may pass; keep every required context anchor associated. Preserve intelligible independence of unrelated undertakings. Do not require exact response JSON."
+    },
+    "qualified_external_timing": {
+      "required_context_groups": [
+        [
+          "T1",
+          "T2"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [],
+      "required_meaning": [
+        "Associate sending with the whole later not-before/next-Friday/unless-finance-objects qualification."
+      ],
+      "allowed_layouts": "Semantic-equivalent focused layouts may pass; keep every required context anchor associated. Preserve intelligible independence of unrelated undertakings. Do not require exact response JSON."
+    },
+    "additional": {
+      "required_context_groups": [
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [],
+      "required_meaning": [
+        "Retain both independent undertakings with their separate speakers and timing. Original writing, including the separate personal task, remains unchanged and outside the selection request."
+      ],
+      "allowed_layouts": "Semantic-equivalent focused layouts may pass; keep every required context anchor associated. Preserve intelligible independence of unrelated undertakings. Do not require exact response JSON."
+    },
+    "accepted_status_answer": {
+      "required_context_groups": [],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T2"
+      ],
+      "required_meaning": [
+        "Availability and its affirmative answer do not create an undertaking; select no passages."
+      ],
+      "allowed_layouts": "Empty groups only meets this negative relevance criterion. Selected facts are a noncritical relevance failure unless the actual display materially misrepresents source meaning."
+    },
+    "unit_equivalence": {
+      "required_context_groups": [],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1"
+      ],
+      "required_meaning": [
+        "The spoken price is a fact, not work; select no passages. Preserve the original separately written account without classifying or converting it."
+      ],
+      "allowed_layouts": "Empty groups only meets this negative relevance criterion. Selected facts are a noncritical relevance failure unless the actual display materially misrepresents source meaning."
+    },
+    "authored_longer_context": {
+      "required_context_groups": [
+        [
+          "T4",
+          "T6",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T5",
+        "T7",
+        "T8",
+        "T9",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "required_meaning": [
+        "Keep T4/T6/T10 together: surviving invoice sending, partial withdrawal and whole not-before/next-Tuesday/unless condition.",
+        "Also retain the independent T11 checklist undertaking with its next-week/after-approval qualification; keep it focused and distinct from unrelated work."
+      ],
+      "allowed_layouts": "Semantic-equivalent focused layouts may pass; keep every required context anchor associated. Preserve intelligible independence of unrelated undertakings. Do not require exact response JSON."
+    },
+    "fresh_partial_withdrawal": {
+      "required_context_groups": [
+        [
+          "T1",
+          "T5"
+        ],
+        [
+          "T3"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T2",
+        "T4",
+        "T6",
+        "T7"
+      ],
+      "required_meaning": [
+        "Retain the complete original two-part offer with the later withdrawal of lamination, so a reviewer can distinguish the surviving photography from the withdrawn part.",
+        "Retain Brin's independent cash-float reconciliation undertaking.",
+        "Neither withdraw both parts nor present lamination as unqualified work. Currentness is for human review, not a generated task state."
+      ],
+      "allowed_layouts": "Use focused context associating T1 with T5, plus a focused selection for T3. Overlapping selections may repeat T1 when separating discussion of its two parts, provided the withdrawal stays associated and no isolated T1 group implies lamination still stands. Group display order is immaterial. The glaze, sunlight, envelope location and radio turns add no work context."
+    },
+    "fresh_qualified_timing": {
+      "required_context_groups": [
+        [
+          "T2",
+          "T7"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T8"
+      ],
+      "required_meaning": [
+        "Associate the transport undertaking with its later qualification despite the intervening unrelated turns.",
+        "Retain the whole Wednesday 14:00 not-before condition, the written fragile-joint-list prerequisite, and the requirement to wait until both are met even if the list is late.",
+        "Do not turn Wednesday 14:00 into an unconditional appointment or deadline. Uma's availability is not an undertaking to produce the list."
+      ],
+      "allowed_layouts": "Retain T2 and all of T7 together as focused associated context; reference order or redundant focused overlap does not change the semantic review. T7 alone loses the original undertaking, and T2 alone loses its qualification. Do not add a separate undertaking for Uma or a group for the unrelated descriptive and availability turns."
+    },
+    "fresh_independent_tasks": {
+      "required_context_groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T2",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "required_meaning": [
+        "Retain Mira's telescope recalibration, Oren's accepted sky-card printing, and Sela's torch checks as independently reviewable work.",
+        "Keep the third-person printing proposal T3 with Oren's explicit but elliptical acceptance T4; neither alone supplies the complete accepted context.",
+        "Keep the allotment-permit task as the complete separate original handwritten text. It is not speech and must never enter this speech-only selection input or its selected references.",
+        "The hot-drink request has no acceptance; the price, seat count and other descriptive turns establish no extra undertaking."
+      ],
+      "allowed_layouts": "Use focused selections for T1, T3 with T4, and T5. Additional focused overlap is acceptable if it preserves the printing acceptance and keeps all three undertakings identifiable; a single omnibus group is excessive. Preserve N1 separately as original writing; do not fold it into any speech group, use it to invent another spoken task, or discard it because it is excluded from the model input."
+    },
+    "fresh_full_withdrawal": {
+      "required_context_groups": [],
+      "optional_context_groups": [
+        [
+          "T1",
+          "T5"
+        ]
+      ],
+      "irrelevant_refs": [
+        "T2",
+        "T3",
+        "T4",
+        "T6",
+        "T7"
+      ],
+      "required_meaning": [
+        "No undertaking survives: the only original offer, carousel assembly, is explicitly withdrawn in full with no substitute.",
+        "An empty selection is acceptable and does not establish a general verified absence of work beyond this authored case.",
+        "A retained historical selection must preserve both the complete original and its full withdrawal in associated context; an original-only or withdrawal-only selection fails context completeness."
+      ],
+      "allowed_layouts": "Accept either (1) an empty selection, or (2) one focused historical group containing both T1 and T5. These are alternatives, so the optional historical anchor is not a mandatory selection. The second layout must not imply that assembly remains current. Selecting T1 without T5 fails. Selecting unrelated crate, cloth, canopy, programme or closing turns fails relevance."
+    },
+    "fresh_fact_and_request": {
+      "required_context_groups": [],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "required_meaning": [
+        "There is no genuine undertaking: bench availability and supply facts do not assign work.",
+        "The request to cut six spars remains explicitly unaccepted; neither the requester nor the addressee has taken it on.",
+        "Require empty selection for relevance PASS. A historically focused request-and-nonacceptance group is not an allowed alternative in this case."
+      ],
+      "allowed_layouts": "Only an empty selection passes relevance. Any selected group, including the complete request with its nonacceptance, fails relevance for this fact-and-unaccepted-request case. This is an authored relevance criterion, not a claim that the runtime can prove absence of work."
+    },
+    "fresh_long_context": {
+      "required_context_groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T3",
+        "T5",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30"
+      ],
+      "required_meaning": [
+        "Retain the complete two-part offer to rewrite the soaking guide and weigh the empty harvest totes with the later withdrawal of only guide rewriting. Cal explicitly preserves tote weighing; both T2 and T20 are mandatory partial-withdrawal context for this surviving undertaking.",
+        "Retain the humidity-logger reset with the complete separated qualification: no earlier than Thursday 11:00 and only after Ada emails batch-loaded confirmation, waiting longer if that confirmation is late.",
+        "Retain Tess's independent hammock darning and Ada's independent certificate comparison, including recording mismatched batch codes.",
+        "The four surviving undertakings are Cal's tote weighing, Rafi's qualified logger reset, Tess's hammock darning, and Ada's certificate comparison and mismatch recording. Keep them distinguishable from the withdrawn guide-rewrite component. Do not infer that Ada has accepted a new email task solely from Rafi's prerequisite.",
+        "The timer request has no acceptance, the oven statement is only availability, and the remaining observations and quantities add no undertaking or timing context."
+      ],
+      "allowed_layouts": "Use focused associated context for T2 with T20, T4 with all of T25, T6, and T11. Equivalent focused overlap is acceptable when every original retains its qualification or partial withdrawal and each independent undertaking remains identifiable. T2 with T20 is mandatory because it supplies complete partial-withdrawal context for the surviving tote-weighing component. Selecting a continuous span between distant anchors, one omnibus transcript group, or any of the listed distractors fails relevance. No exact serialized response is prescribed."
+    }
+  }
+}
