@@ -21,7 +21,7 @@ preparation (at most3metadata exchanges/10seconds each/0retries/0generations), e
 source review/checks, freeze and publication, once-only execution and per-output
 meaning review. No inference until the reviewed exact source/wires/criteria/identity/
 snapshot/generation freeze is committed and pushed. Do not modify historical
-collectors or reuse any old allowance. No source/runtime/service/model/config change,
+collectors or reuse any old allowance. No production runtime/service/model/config change,
 historical regrading, production integration, M10 Built or merge follows from approval.
 
 Local task state and verified terminal/worktree/evidence addresses live in ignored
