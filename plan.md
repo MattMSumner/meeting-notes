@@ -1986,3 +1986,50 @@ transfer. Fresh AI-authored development cases and a few planned repeats establis
 no reliability, causal prompt benefit or saved effort. Production V11, historical
 grades, full40/full-draft/persistence/edit protection, owner actual-output Obsidian
 usefulness, M10 unbuilt status and the owner's shipit gate remain unchanged.
+
+
+**Broader passage-selection run stopped (2026-11-30; M10 remains unbuilt).** The
+approved once-only schedule stopped at its third request under the prospective
+length rule. Two valid actual answers met their criteria: fresh partial withdrawal
+with independent work, and the familiar partial-withdrawal control. The fresh
+fact-and-unaccepted-request case reached 4,096 output tokens with zero answer
+characters; it is incomplete/ungraded, with no accepted result, render or meaning
+verdict. Thirteen slots, including all three planned repeats, were unsent/ungraded.
+The required sixteen-answer all-criteria condition was not met. Zero critical and
+noncritical findings concerns only the two reviewed answers, not the missing ones.
+
+Source candidate124fd1058949dd72ab68cc805eadd3705d69f0a7, published freeze
+4fb476e49add7a3df58925a9b6fba634a3c4e2a3. Freeze130artifacts+manifest131,
+SHAaf2810d57e579e8620bab5d28e2dbb675280eda9463bb693f69afb0c57f564f8;
+capture184artifacts+manifest185,
+SHA61317c386375c8421a7751f623de129cdfbf9336458b41458a8712e9972986b5.
+Three generation attempts, zero retries/warmups/replacements,419.551395292seconds
+through post-audit save. All21execution HTTP exchanges200/owned children reaped,
+six before/after identity/default gates matched, no technical failure/timeout/overrun.
+Separate preparation used3metadata exchanges/0.149420seconds/0generations.
+[Report](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/report.md),
+[verification](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/verification.json)
+and [closure](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/closure.json)
+keep integrity, completion and semantic acceptance separate.
+
+The additive collector passed independent source/freeze review,135targeted tests
+and required full2396pass/6integration-excluded, format/lint/strict types passing.
+All2478protected files, including2383historical evaluation/prototype files, stayed
+unchanged. Actual synthetic output copies and complete sources are available in a
+fresh disposable scratch preview; owner usefulness is still unassessed. AI-authored
+development inputs, missing broader/negative/long-context coverage and no completed
+repeats establish no reliability, causal prompt benefit or saved effort.
+
+This allowance and all earlier allowances are CLOSED. Unused requests/time authorize
+no retry, resumption, replacement or later slot. Keep the stopping policy and saved
+evidence; any further model experiment needs fresh agreed scope and budget. No cap,
+prompt/model/configuration change, historical regrade, production integration or
+real-meeting pilot follows. ProductionV11, full40/full-draft/persistence/edit safeguards,
+owner usefulness, M10 unbuilt status and owner shipit gate remain unchanged.
+
+Independent primary-capture integrity PASS and separate source-meaning review
+agree with both Chief criteria passes, with0critical/noncritical findings among
+the2reviewed answers and0divergences. One censored and13unsent observations
+remain ungraded. No derivative correction was required; the run stays incomplete.
+See [independent review](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/independent-review.md)
+and [joined assessment](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/assessment.json).
