@@ -1915,3 +1915,37 @@ files remain byte-exact. Historical grades and production V11 are unchanged. Bro
 regression, fresh examples/repetitions, full-draft quality, persistence/edit protection,
 review effort and current synthetic Obsidian usefulness remain separate gates before
 M10 Built or the owner's merge approval. Further model work needs fresh agreed scope.
+
+
+**Broader passage-selection preparation (2026-11-30; offline only).** The owner said
+"do it" to preparing cases, acceptance criteria and a proposed budget following the
+three-control success. The [reviewable proposal](evaluation/m10/reviewable-draft/work-review-broader-proposal/README.md)
+retains all seven existing authored-preview inputs and adds six fresh synthetic
+inputs independently authored by a Codex worker from the accepted contract and abstract
+coverage requirements, without reading historical evaluation content. The new cases
+cover separated partial withdrawal, conditional timing, multiple/accepted undertakings,
+full withdrawal, fact/unaccepted-request negatives and longer distracting discussion.
+They are AI-authored development cases, not blinded or held out; manual reference groups
+and offline source/render checks are not model-quality or saved-effort evidence.
+
+The proposal fixes thirteen complete snapshots, their source/input hashes, thirteen
+unchanged-profile request bodies, semantic criteria with acceptable layout variants,
+and sixteen scheduled observations: all thirteen once, then one additional observation
+each of fresh partial withdrawal, negative facts/requests and long context. Proposed
+limits are16generation requests/3600seconds overall/180seconds each/10seconds metadata/
+0retries, with the schema-grounded prompt, Qwen3.5, temperature1, thinking/streaming true,
+context32768 and num_predict4096 fixed. Review every actual valid render before continuing;
+stop at a critical meaning defect, technical/identity/storage/deadline failure or any
+length censor. Record noncritical relevance/burden findings separately; later passes
+cannot erase earlier failures. An all-criteria outcome requires all16reviewed valid
+stop answers, zero critical/noncritical findings and all integrity/deadline gates;
+completion and quality are separate.
+
+This task spends and authorizes zero evaluation generation or live metadata requests.
+All prior allowances stay closed. Its preparation inventory is not an execution freeze;
+no current identity was queried and no broader collector/profile was implemented. Later
+execution needs a separately reviewed implementation, required checks, current identity/
+default preparation, a committed/published exact source/wire/generation freeze and
+owner-agreed execution scope/budget. Historical results and production V11 are unchanged;
+M10 remains unbuilt. Full40/full-draft quality, persistence/edit protection, owner review
+of actual synthetic Obsidian outputs and the owner's shipit gate remain separate work.
