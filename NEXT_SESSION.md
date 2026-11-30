@@ -1,3 +1,39 @@
+# M10 handoff — 2026-11-30, broader run AUTHORIZED; preparation active
+
+Continue m10/notes-guided-enhancement, PR16. The owner said **"Do it"** to the
+published broader proposal: implement/review/freeze and run once, up to16generation
+requests within3600seconds,180seconds per generation,10seconds metadata, zero retries.
+Use the exact sixteen slots from the immutable proposal (13cases once plus3named
+planned repeats); unchanged prompt/model/settings/decoder/renderer. Chief source-
+meaning review follows every valid render; critical/technical/identity/storage/
+deadline failure or any length censor stops later slots and closes the allowance.
+Noncritical findings remain separately reported criterion failures; no later pass
+can erase an earlier one. All old allowances stay closed.
+
+Read the [execution criteria](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/criteria.json)
+and [authorization](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/authorization.json).
+The historical nine-file offline proposal remains immutable and unapproved *at its
+original preparation boundary*; these new documents record the later owner approval.
+Do not reinterpret its old approved:false fields as an instruction to ask again.
+
+Workers have zero live metadata/inference. Chief owns current read-only identity
+preparation (at most3metadata exchanges/10seconds each/0retries/0generations), exact
+source review/checks, freeze and publication, once-only execution and per-output
+meaning review. No inference until the reviewed exact source/wires/criteria/identity/
+snapshot/generation freeze is committed and pushed. Do not modify historical
+collectors or reuse any old allowance. No source/runtime/service/model/config change,
+historical regrading, production integration, M10 Built or merge follows from approval.
+
+Local task state and verified terminal/worktree/evidence addresses live in ignored
+.chief/STATE.md and .chief/runs/work-review-broader-run-20261130. Reconcile actual Git,
+worktrees and live core state before any launch. Previous proposal head651ec46 has
+2261offline tests passing and hosted Python/Swift CI46437520809 succeeded. New source
+will require its own exact-source checks and independent review. Real meetings are
+out of scope; synthetic inputs only. Later full40/full-draft/persistence/edit protection
+and owner usefulness from actual outputs remain separate gates before Built/shipit.
+
+---
+
 # M10 handoff — 2026-11-30, broader selection check prepared offline
 
 Continue `m10/notes-guided-enhancement`, [PR 16](https://github.com/MattMSumner/meeting-notes/pull/16).
