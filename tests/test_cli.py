@@ -544,7 +544,8 @@ def test_an_unreadable_summary_still_renders_with_a_warning(config: Config):
 
 
 def test_the_note_flags_numbers_nobody_said(config: Config):
-    priced = SUMMARY.model_copy(update={"key_points": ["Ninety for the build, $30,000 support."]})
+    # A non-round amount cannot match date/time metadata through scale tolerance.
+    priced = SUMMARY.model_copy(update={"key_points": ["Ninety for the build, $30,125 support."]})
 
     class PricingSummarizer(FakeSummarizer):
         def summarize(
@@ -569,7 +570,7 @@ def test_the_note_flags_numbers_nobody_said(config: Config):
         )
         == 0
     )
-    assert "key point: $30,000 (transcript; found in neither source" in only_note(config)
+    assert "key point: $30,125 (transcript; found in neither source" in only_note(config)
 
 
 def test_handwritten_notes_survive_reruns_and_are_separate_model_input(config: Config):
