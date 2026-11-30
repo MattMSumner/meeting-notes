@@ -1949,3 +1949,40 @@ default preparation, a committed/published exact source/wire/generation freeze a
 owner-agreed execution scope/budget. Historical results and production V11 are unchanged;
 M10 remains unbuilt. Full40/full-draft quality, persistence/edit protection, owner review
 of actual synthetic Obsidian outputs and the owner's shipit gate remain separate work.
+
+
+**Broader passage-selection run authorized (2026-11-30).** The owner said "Do it"
+after publication of the thirteen-input/sixteen-observation proposal. Implement and
+independently review an additive bounded collector, pass required offline checks,
+prepare current identity/default evidence and publish the exact execution freeze,
+then execute the fixed schedule once. The original nine proposal artifacts, all
+thirteen inputs and per-case meaning criteria stay unchanged. The new
+[execution criteria](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/criteria.json)
+and [authorization](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/authorization.json)
+record this allowance separately from the historical offline-only preparation.
+
+Limits are16generation requests maximum/3600seconds overall/180seconds each/
+10seconds per metadata exchange/0retries; thirteen cases once, then the three
+already named planned repeats. Same Qwen3.5 digest, schema-grounded prompt, strict
+schema/decoder/renderer, temperature1, thinking/streaming true, context32768 and
+num_predict4096, no seed override. Loading, metadata, validation, bounded Chief meaning
+review, saving, cleanup and sealing share the execution deadline. A separate bounded
+preparation performs at most three read-only identity/default exchanges, ten seconds
+each, zero retries or generations; no model/service/configuration changes.
+
+Review every valid actual render before continuation. Stop and close later slots at
+a critical source-meaning defect, technical/identity/storage/deadline failure or any
+length censor; preserve incomplete evidence without an accepted partial answer.
+Noncritical relevance/burden findings remain separately reported failures of their
+criteria. Planned repeats are not retries, and later passes cannot erase earlier
+failures. All sixteen valid reviewed stop answers with zero critical/noncritical
+findings and all integrity/deadline gates are required for the declared all-criteria
+outcome, separate from completion. Raw thinking remains machine-only evidence.
+
+Workers have zero inference/live metadata allowance. The Chief owns publication,
+execution, in-run meaning review and evidence assessment. All older allowances stay
+closed; no warm-up, replacement, resumption, extra observation or unused-budget
+transfer. Fresh AI-authored development cases and a few planned repeats establish
+no reliability, causal prompt benefit or saved effort. Production V11, historical
+grades, full40/full-draft/persistence/edit protection, owner actual-output Obsidian
+usefulness, M10 unbuilt status and the owner's shipit gate remain unchanged.
