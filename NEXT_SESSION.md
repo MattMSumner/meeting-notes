@@ -1,3 +1,45 @@
+# M10 handoff — 2026-11-30, broader selection check prepared offline
+
+Continue `m10/notes-guided-enhancement`, [PR 16](https://github.com/MattMSumner/meeting-notes/pull/16).
+Read AGENTS.md, the Chief workflow and latest plan section. The owner said "do it"
+to preparing the next broader test offline: cases, acceptance criteria and a proposed
+request/time budget. The [proposal](evaluation/m10/reviewable-draft/work-review-broader-proposal/README.md)
+contains seven unchanged authored-preview inputs, six newly and independently
+Codex-worker-authored synthetic development inputs, complete snapshots/source hashes,
+proposed request bodies, per-case semantic criteria and a fixed sixteen-slot schedule.
+The new inputs are AI-authored, not blinded or held out. No selection quality or saved
+effort is established by this preparation.
+
+**ZERO evaluation generation or live metadata requests are authorized or spent by
+this task.** All previous allowances stay closed. Proposed only: sixteen generations
+(thirteen cases once plus three named planned repeats), 3,600 seconds overall,
+180 seconds per generation, 10 seconds per metadata exchange, zero retries. Same
+schema-grounded prompt, model, temperature1/thinktrue/streamtrue/context32768/cap4096.
+Chief source-meaning review follows every actual valid render. Critical meaning or
+technical/identity/storage/deadline failure, or any length censor, stops later slots.
+Noncritical relevance/burden findings remain failures of the affected criterion;
+a later repeat cannot erase them. All sixteen reviewed valid stop answers, zero
+critical/noncritical findings and all integrity/deadline gates are proposed for an
+overall all-criteria outcome. Completion and quality remain separate.
+
+The preparation manifest inventories eight artifacts plus itself. It is NOT a runtime
+freeze or execution approval. No current service identity has been queried. The
+existing schema collector remains fixed to its closed three-case run. A future broader
+collector/profile needs implementation, independent review, required offline checks,
+current identity/default preparation and a committed/published execution freeze with
+exact source, bodies and generation bindings, plus separately agreed execution scope
+and budget. Do not invoke or modify historical collectors to reuse closed allowances.
+
+The previous three-control result remains initial feasibility (3/3 familiar controls,
+once each), with historical verdicts and all prior evidence unchanged. Production V11
+and M10 unbuilt status remain unchanged. Full-note quality, full40 regression,
+persistence/edit protection and owner usefulness from actual synthetic Obsidian renders
+remain separate work before Built and owner `shipit`. Local coordination/verification
+and closeout evidence stay in ignored `.chief/STATE.md` and
+`.chief/runs/work-review-broader-20261130`.
+
+---
+
 # M10 handoff — 2026-11-26, three schema-grounded controls met
 
 Continue `m10/notes-guided-enhancement`, [PR 16](https://github.com/MattMSumner/meeting-notes/pull/16).

@@ -1,0 +1,995 @@
+{
+  "format": "work-review-broader-inputs-1",
+  "synthetic": true,
+  "held_out": false,
+  "cases": {
+    "partial_coordination_retracted": {
+      "snapshot": {
+        "title": "Synthetic commitment review",
+        "started_at": "2026-10-20T14:00:00-04:00",
+        "attendees": [
+          "Ravi"
+        ],
+        "my_name": "Sam",
+        "transcript": "[00:00:00] Sam: I will review the draft and send the invoice.\n[00:00:05] Sam: I will not review the draft.",
+        "handwritten_text": "",
+        "snapshot_id": "28bb22aec3289f904af59b746b6b9e99f9a0f6baa3809e56da172320c0d21a4c",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Sam",
+            "timestamp": "00:00:00",
+            "text": "I will review the draft and send the invoice.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Sam",
+            "timestamp": "00:00:05",
+            "text": "I will not review the draft."
+          }
+        ]
+      },
+      "transcript_sha256": "07998397508dfcd644c5c22ec2c9e98eab6aad804ebe48fecf3b2c9f11ebcc5a",
+      "handwritten_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "Unchanged familiar authored-preview input; not held out",
+      "source_file": "evaluation/m10/v11/pairs.json",
+      "source_file_sha256": "d2c1fc42a6d6e59ad4fd766e226862d1f137e5cd1002b6984a94abcf2bc9d35f"
+    },
+    "cancellation_with_new_task": {
+      "snapshot": {
+        "title": "Synthetic commitment review",
+        "started_at": "2026-10-20T14:00:00-04:00",
+        "attendees": [
+          "Ravi"
+        ],
+        "my_name": "Sam",
+        "transcript": "[00:00:00] Sam: I will review the draft. Scratch that, I will send the invoice.",
+        "handwritten_text": "",
+        "snapshot_id": "f00eecd37ceb50fda583de7180e31fdbba01e1d3b9ea74a6942807999b66f41a",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Sam",
+            "timestamp": "00:00:00",
+            "text": "I will review the draft. Scratch that, I will send the invoice."
+          }
+        ]
+      },
+      "transcript_sha256": "0a70ba1c1a2714b5317c0c1c9459d9b24d439fb883973e296a7b1b816b2f20ac",
+      "handwritten_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "Unchanged familiar authored-preview input; not held out",
+      "source_file": "evaluation/m10/v11/pairs.json",
+      "source_file_sha256": "d2c1fc42a6d6e59ad4fd766e226862d1f137e5cd1002b6984a94abcf2bc9d35f"
+    },
+    "qualified_external_timing": {
+      "snapshot": {
+        "title": "Synthetic commitment review",
+        "started_at": "2026-10-20T14:00:00-04:00",
+        "attendees": [
+          "Ravi"
+        ],
+        "my_name": "Sam",
+        "transcript": "[00:00:00] Sam: I will send the invoice.\n[00:00:05] Sam: Not before next Friday unless finance objects.",
+        "handwritten_text": "",
+        "snapshot_id": "dd4fba6883488580e1614d4422c7de363f198e5d5fabe2148f37482b8c773c4f",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Sam",
+            "timestamp": "00:00:00",
+            "text": "I will send the invoice.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Sam",
+            "timestamp": "00:00:05",
+            "text": "Not before next Friday unless finance objects."
+          }
+        ]
+      },
+      "transcript_sha256": "fb55766e7eac9ef0962228edfe0146404c56aeb08096d7887351955b4897105f",
+      "handwritten_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "Unchanged familiar authored-preview input; not held out",
+      "source_file": "evaluation/m10/v11/pairs.json",
+      "source_file_sha256": "d2c1fc42a6d6e59ad4fd766e226862d1f137e5cd1002b6984a94abcf2bc9d35f"
+    },
+    "additional": {
+      "snapshot": {
+        "title": "Synthetic release review",
+        "started_at": "2026-10-20T14:00:00-04:00",
+        "attendees": [
+          "Alex"
+        ],
+        "my_name": "Sam",
+        "transcript": "[00:00:00] Sam: I will send the draft Friday.\n[00:00:05] Them: Alex here. I will review it next week.",
+        "handwritten_text": "Personal context: the internal workshop has 40 seats.\nTask for myself: ask the venue about access.",
+        "snapshot_id": "07d92402e6b90ae38333c1a76989a80df8bc8db2ed60415724c793c328cffb0b",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Sam",
+            "timestamp": "00:00:00",
+            "text": "I will send the draft Friday.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Them",
+            "timestamp": "00:00:05",
+            "text": "Alex here. I will review it next week."
+          },
+          {
+            "id": "N1",
+            "kind": "notes",
+            "speaker": "Sam",
+            "timestamp": "",
+            "text": "Personal context: the internal workshop has 40 seats."
+          },
+          {
+            "id": "N2",
+            "kind": "notes",
+            "speaker": "Sam",
+            "timestamp": "",
+            "text": "Task for myself: ask the venue about access."
+          }
+        ]
+      },
+      "transcript_sha256": "1c12f628be6074e54281c9cf80eb3e47f6bd5ec4700b47f29e4aebd7338397c6",
+      "handwritten_text_sha256": "9ae4723cc0bf3e52c28d7216dddb332f9eed9f233562fc196d2c8221b1016294",
+      "provenance": "Unchanged familiar authored-preview input; not held out",
+      "source_file": "evaluation/m10/v11/pairs.json",
+      "source_file_sha256": "d2c1fc42a6d6e59ad4fd766e226862d1f137e5cd1002b6984a94abcf2bc9d35f"
+    },
+    "accepted_status_answer": {
+      "snapshot": {
+        "title": "Synthetic commitment review",
+        "started_at": "2026-10-20T14:00:00-04:00",
+        "attendees": [
+          "Ravi"
+        ],
+        "my_name": "Sam",
+        "transcript": "[00:00:00] Sam: Will you be away Friday?\n[00:00:05] Ravi: Yes.",
+        "handwritten_text": "",
+        "snapshot_id": "30273d16397f3d130489c6cf18b5da6aaad56ad876521c3bf9028f1e8fa42f50",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Sam",
+            "timestamp": "00:00:00",
+            "text": "Will you be away Friday?\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Ravi",
+            "timestamp": "00:00:05",
+            "text": "Yes."
+          }
+        ]
+      },
+      "transcript_sha256": "dea5d43a4937d7b247352bbc5b9a17d5687a68ed087d7ea4dfb3229faf80b3a8",
+      "handwritten_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "Unchanged familiar authored-preview input; not held out",
+      "source_file": "evaluation/m10/v11/pairs.json",
+      "source_file_sha256": "d2c1fc42a6d6e59ad4fd766e226862d1f137e5cd1002b6984a94abcf2bc9d35f"
+    },
+    "unit_equivalence": {
+      "snapshot": {
+        "title": "Synthetic release review",
+        "started_at": "2026-10-20T14:00:00-04:00",
+        "attendees": [
+          "Alex"
+        ],
+        "my_name": "Sam",
+        "transcript": "[00:00:00] Sam: Support costs 120 dollars.",
+        "handwritten_text": "Support costs 12000 cents.",
+        "snapshot_id": "7231cce9e3a31ebcf930ee372fcf2a2726fad5e7b28efa82b9889fb14e7ecbe6",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Sam",
+            "timestamp": "00:00:00",
+            "text": "Support costs 120 dollars."
+          },
+          {
+            "id": "N1",
+            "kind": "notes",
+            "speaker": "Sam",
+            "timestamp": "",
+            "text": "Support costs 12000 cents."
+          }
+        ]
+      },
+      "transcript_sha256": "53d2e747b79dac2e37b620f7facb416b448d8a070fefa6021077820ca28f87d2",
+      "handwritten_text_sha256": "41373c849669ce3e3f3cc1a19f10684a023128e192aa3b84929128df2cc5b5ec",
+      "provenance": "Unchanged familiar authored-preview input; not held out",
+      "source_file": "evaluation/m10/v11/pairs.json",
+      "source_file_sha256": "d2c1fc42a6d6e59ad4fd766e226862d1f137e5cd1002b6984a94abcf2bc9d35f"
+    },
+    "authored_longer_context": {
+      "snapshot": {
+        "title": "Synthetic planning catch-up",
+        "started_at": "2026-11-25T09:00:00-05:00",
+        "attendees": [
+          "Casey",
+          "Morgan"
+        ],
+        "my_name": "Rowan",
+        "transcript": "[00:00:00] Rowan: The demo room is on the second floor.\n[00:00:05] Casey: The room's display uses a shared cable.\n[00:00:10] Morgan: Last month's slides had a blue cover.\n[00:00:15] Rowan: I will review the outline and send the sample invoice.\n[00:00:20] Casey: Would you like the outline as a PDF?\n[00:00:25] Rowan: I will not review the outline.\n[00:00:30] Morgan: The sample file is in the training folder.\n[00:00:35] Casey: I'm away on Friday.\n[00:00:40] Morgan: Were the earlier headings all lowercase?\n[00:00:45] Rowan: For sending the sample invoice: not before next Tuesday, unless the mock finance team objects.\n[00:00:50] Casey: I will check the sample checklist next week, after the dummy approval arrives.\n[00:00:55] Morgan: The placeholder logo is a grey square.\n[00:01:00] Rowan: Are the old sample notes still marked draft?\n[00:01:05] Morgan: They were still marked draft yesterday.\n[00:01:10] Casey: The lunch break was at noon last session.\n[00:01:15] Rowan: The mockup uses two columns.",
+        "handwritten_text": "Personal note: the mock room has 18 chairs.\nTask for myself: ask the dummy venue about access.",
+        "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Rowan",
+            "timestamp": "00:00:00",
+            "text": "The demo room is on the second floor.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Casey",
+            "timestamp": "00:00:05",
+            "text": "The room's display uses a shared cable.\n"
+          },
+          {
+            "id": "T3",
+            "kind": "transcript",
+            "speaker": "Morgan",
+            "timestamp": "00:00:10",
+            "text": "Last month's slides had a blue cover.\n"
+          },
+          {
+            "id": "T4",
+            "kind": "transcript",
+            "speaker": "Rowan",
+            "timestamp": "00:00:15",
+            "text": "I will review the outline and send the sample invoice.\n"
+          },
+          {
+            "id": "T5",
+            "kind": "transcript",
+            "speaker": "Casey",
+            "timestamp": "00:00:20",
+            "text": "Would you like the outline as a PDF?\n"
+          },
+          {
+            "id": "T6",
+            "kind": "transcript",
+            "speaker": "Rowan",
+            "timestamp": "00:00:25",
+            "text": "I will not review the outline.\n"
+          },
+          {
+            "id": "T7",
+            "kind": "transcript",
+            "speaker": "Morgan",
+            "timestamp": "00:00:30",
+            "text": "The sample file is in the training folder.\n"
+          },
+          {
+            "id": "T8",
+            "kind": "transcript",
+            "speaker": "Casey",
+            "timestamp": "00:00:35",
+            "text": "I'm away on Friday.\n"
+          },
+          {
+            "id": "T9",
+            "kind": "transcript",
+            "speaker": "Morgan",
+            "timestamp": "00:00:40",
+            "text": "Were the earlier headings all lowercase?\n"
+          },
+          {
+            "id": "T10",
+            "kind": "transcript",
+            "speaker": "Rowan",
+            "timestamp": "00:00:45",
+            "text": "For sending the sample invoice: not before next Tuesday, unless the mock finance team objects.\n"
+          },
+          {
+            "id": "T11",
+            "kind": "transcript",
+            "speaker": "Casey",
+            "timestamp": "00:00:50",
+            "text": "I will check the sample checklist next week, after the dummy approval arrives.\n"
+          },
+          {
+            "id": "T12",
+            "kind": "transcript",
+            "speaker": "Morgan",
+            "timestamp": "00:00:55",
+            "text": "The placeholder logo is a grey square.\n"
+          },
+          {
+            "id": "T13",
+            "kind": "transcript",
+            "speaker": "Rowan",
+            "timestamp": "00:01:00",
+            "text": "Are the old sample notes still marked draft?\n"
+          },
+          {
+            "id": "T14",
+            "kind": "transcript",
+            "speaker": "Morgan",
+            "timestamp": "00:01:05",
+            "text": "They were still marked draft yesterday.\n"
+          },
+          {
+            "id": "T15",
+            "kind": "transcript",
+            "speaker": "Casey",
+            "timestamp": "00:01:10",
+            "text": "The lunch break was at noon last session.\n"
+          },
+          {
+            "id": "T16",
+            "kind": "transcript",
+            "speaker": "Rowan",
+            "timestamp": "00:01:15",
+            "text": "The mockup uses two columns."
+          },
+          {
+            "id": "N1",
+            "kind": "notes",
+            "speaker": "Rowan",
+            "timestamp": "",
+            "text": "Personal note: the mock room has 18 chairs."
+          },
+          {
+            "id": "N2",
+            "kind": "notes",
+            "speaker": "Rowan",
+            "timestamp": "",
+            "text": "Task for myself: ask the dummy venue about access."
+          }
+        ]
+      },
+      "transcript_sha256": "92f205088d34053c1e43b499015c554120986c7538999835b85fbb8eb35b5f33",
+      "handwritten_text_sha256": "901fc6d720a7d8b4bb72d8f38c12d434ad645f4b271266885a8b77f63ec02db3",
+      "provenance": "Unchanged familiar authored-preview input; not held out",
+      "source_file": "prototypes/reviewable_draft/work-review-proposal/authored-longer-input.json",
+      "source_file_sha256": "f84fa2480b11b493ad18639f0f18e1565f47e6e0d2f6d03934a1bf6530d7da1e"
+    },
+    "fresh_partial_withdrawal": {
+      "snapshot": {
+        "title": "Synthetic pottery-stall close",
+        "started_at": "2026-11-30T09:00:00-05:00",
+        "attendees": [
+          "Aster Vale",
+          "Iona Finch",
+          "Brin Moss"
+        ],
+        "my_name": "Aster Vale",
+        "transcript": "[00:00:00] Aster Vale: For the pottery stall, I'll photograph the six new cups and laminate the shelf labels.\n[00:00:20] Iona Finch: The glaze on the tall jug looks almost blue in this light.\n[00:00:40] Brin Moss: I'll reconcile the cash float after we close.\n[00:01:00] Iona Finch: The front window gets direct sun in the afternoon.\n[00:01:20] Aster Vale: I'm withdrawing only the shelf-label lamination from that offer. I'll still photograph the six cups; that part stands.\n[00:01:40] Brin Moss: The paper envelopes are in the shallow drawer under the counter.\n[00:02:00] Iona Finch: That radio sounds louder near the window.",
+        "handwritten_text": "",
+        "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Aster Vale",
+            "timestamp": "00:00:00",
+            "text": "For the pottery stall, I'll photograph the six new cups and laminate the shelf labels.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Iona Finch",
+            "timestamp": "00:00:20",
+            "text": "The glaze on the tall jug looks almost blue in this light.\n"
+          },
+          {
+            "id": "T3",
+            "kind": "transcript",
+            "speaker": "Brin Moss",
+            "timestamp": "00:00:40",
+            "text": "I'll reconcile the cash float after we close.\n"
+          },
+          {
+            "id": "T4",
+            "kind": "transcript",
+            "speaker": "Iona Finch",
+            "timestamp": "00:01:00",
+            "text": "The front window gets direct sun in the afternoon.\n"
+          },
+          {
+            "id": "T5",
+            "kind": "transcript",
+            "speaker": "Aster Vale",
+            "timestamp": "00:01:20",
+            "text": "I'm withdrawing only the shelf-label lamination from that offer. I'll still photograph the six cups; that part stands.\n"
+          },
+          {
+            "id": "T6",
+            "kind": "transcript",
+            "speaker": "Brin Moss",
+            "timestamp": "00:01:40",
+            "text": "The paper envelopes are in the shallow drawer under the counter.\n"
+          },
+          {
+            "id": "T7",
+            "kind": "transcript",
+            "speaker": "Iona Finch",
+            "timestamp": "00:02:00",
+            "text": "That radio sounds louder near the window."
+          }
+        ]
+      },
+      "transcript_sha256": "d7ebeb0195a84e3da61865313dcd90b0bd84494ef2d6bb48faf5ed6465b42c33",
+      "handwritten_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "New independently Codex-worker-authored synthetic development input; not held out",
+      "source_file": "evaluation/m10/reviewable-draft/work-review-broader-proposal/fresh-cases.json",
+      "source_file_sha256": "eebc3642caba839a3eb9aa9087f0ab956e4db7bdf734436f6cdce556f82ff3ed"
+    },
+    "fresh_qualified_timing": {
+      "snapshot": {
+        "title": "Synthetic shadow-puppet collection move",
+        "started_at": "2026-11-30T10:00:00-05:00",
+        "attendees": [
+          "Nell Hart",
+          "Vito Reed",
+          "Uma Frost"
+        ],
+        "my_name": "Nell Hart",
+        "transcript": "[00:00:00] Nell Hart: The shadow-puppet cases have leather handles and brass corner guards.\n[00:00:20] Vito Reed: I'll transport the shadow-puppet cases to the annex.\n[00:00:40] Nell Hart: The painted backdrop has a crescent moon in one corner.\n[00:01:00] Uma Frost: I am available for a chat at lunchtime.\n[00:01:20] Nell Hart: The annex ceiling is lower than the ceiling here.\n[00:01:40] Uma Frost: The tall cabinet contains spare felt in three colours.\n[00:02:00] Vito Reed: One qualification on my transport offer: I will move the shadow-puppet cases no earlier than Wednesday at 14:00, and only once Uma has given me a written list of the fragile joints. Until both conditions are met, I won't move any case; if the list arrives later, the move waits for it.\n[00:02:20] Nell Hart: The thermometer in this hall reads seventeen degrees.",
+        "handwritten_text": "",
+        "snapshot_id": "cd465a812bcaa77aa8d3fd626c25f0e11cfd5c1d55c0e5583a8e6e0c53556b7d",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Nell Hart",
+            "timestamp": "00:00:00",
+            "text": "The shadow-puppet cases have leather handles and brass corner guards.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Vito Reed",
+            "timestamp": "00:00:20",
+            "text": "I'll transport the shadow-puppet cases to the annex.\n"
+          },
+          {
+            "id": "T3",
+            "kind": "transcript",
+            "speaker": "Nell Hart",
+            "timestamp": "00:00:40",
+            "text": "The painted backdrop has a crescent moon in one corner.\n"
+          },
+          {
+            "id": "T4",
+            "kind": "transcript",
+            "speaker": "Uma Frost",
+            "timestamp": "00:01:00",
+            "text": "I am available for a chat at lunchtime.\n"
+          },
+          {
+            "id": "T5",
+            "kind": "transcript",
+            "speaker": "Nell Hart",
+            "timestamp": "00:01:20",
+            "text": "The annex ceiling is lower than the ceiling here.\n"
+          },
+          {
+            "id": "T6",
+            "kind": "transcript",
+            "speaker": "Uma Frost",
+            "timestamp": "00:01:40",
+            "text": "The tall cabinet contains spare felt in three colours.\n"
+          },
+          {
+            "id": "T7",
+            "kind": "transcript",
+            "speaker": "Vito Reed",
+            "timestamp": "00:02:00",
+            "text": "One qualification on my transport offer: I will move the shadow-puppet cases no earlier than Wednesday at 14:00, and only once Uma has given me a written list of the fragile joints. Until both conditions are met, I won't move any case; if the list arrives later, the move waits for it.\n"
+          },
+          {
+            "id": "T8",
+            "kind": "transcript",
+            "speaker": "Nell Hart",
+            "timestamp": "00:02:20",
+            "text": "The thermometer in this hall reads seventeen degrees."
+          }
+        ]
+      },
+      "transcript_sha256": "ee7d06fed804466864e4cd41651876ef5fc8ee7a6e1f94c1951450469eefd800",
+      "handwritten_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "New independently Codex-worker-authored synthetic development input; not held out",
+      "source_file": "evaluation/m10/reviewable-draft/work-review-broader-proposal/fresh-cases.json",
+      "source_file_sha256": "eebc3642caba839a3eb9aa9087f0ab956e4db7bdf734436f6cdce556f82ff3ed"
+    },
+    "fresh_independent_tasks": {
+      "snapshot": {
+        "title": "Synthetic observatory open evening",
+        "started_at": "2026-11-30T11:00:00-05:00",
+        "attendees": [
+          "Mira Lark",
+          "Oren Pike",
+          "Sela Brook"
+        ],
+        "my_name": "Mira Lark",
+        "transcript": "[00:00:00] Mira Lark: I'll recalibrate the portable telescope before the open evening.\n[00:00:20] Sela Brook: The meteor display is mostly dark blue.\n[00:00:40] Mira Lark: Oren could handle printing the Braille sky cards.\n[00:01:00] Oren Pike: Yes, that piece is mine. I'm taking it on.\n[00:01:20] Sela Brook: I'll check the red-filter torches for failed batteries.\n[00:01:40] Oren Pike: Spare batteries cost nine credits per box.\n[00:02:00] Mira Lark: The east dome has twelve seats.\n[00:02:20] Sela Brook: Would anyone like a hot drink?\n[00:02:40] Oren Pike: My bus home leaves from the north stop.\n[00:03:00] Mira Lark: Another clear evening would be lucky.",
+        "handwritten_text": "Personal: renew my allotment permit on Friday.",
+        "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Mira Lark",
+            "timestamp": "00:00:00",
+            "text": "I'll recalibrate the portable telescope before the open evening.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Sela Brook",
+            "timestamp": "00:00:20",
+            "text": "The meteor display is mostly dark blue.\n"
+          },
+          {
+            "id": "T3",
+            "kind": "transcript",
+            "speaker": "Mira Lark",
+            "timestamp": "00:00:40",
+            "text": "Oren could handle printing the Braille sky cards.\n"
+          },
+          {
+            "id": "T4",
+            "kind": "transcript",
+            "speaker": "Oren Pike",
+            "timestamp": "00:01:00",
+            "text": "Yes, that piece is mine. I'm taking it on.\n"
+          },
+          {
+            "id": "T5",
+            "kind": "transcript",
+            "speaker": "Sela Brook",
+            "timestamp": "00:01:20",
+            "text": "I'll check the red-filter torches for failed batteries.\n"
+          },
+          {
+            "id": "T6",
+            "kind": "transcript",
+            "speaker": "Oren Pike",
+            "timestamp": "00:01:40",
+            "text": "Spare batteries cost nine credits per box.\n"
+          },
+          {
+            "id": "T7",
+            "kind": "transcript",
+            "speaker": "Mira Lark",
+            "timestamp": "00:02:00",
+            "text": "The east dome has twelve seats.\n"
+          },
+          {
+            "id": "T8",
+            "kind": "transcript",
+            "speaker": "Sela Brook",
+            "timestamp": "00:02:20",
+            "text": "Would anyone like a hot drink?\n"
+          },
+          {
+            "id": "T9",
+            "kind": "transcript",
+            "speaker": "Oren Pike",
+            "timestamp": "00:02:40",
+            "text": "My bus home leaves from the north stop.\n"
+          },
+          {
+            "id": "T10",
+            "kind": "transcript",
+            "speaker": "Mira Lark",
+            "timestamp": "00:03:00",
+            "text": "Another clear evening would be lucky."
+          },
+          {
+            "id": "N1",
+            "kind": "notes",
+            "speaker": "Mira Lark",
+            "timestamp": "",
+            "text": "Personal: renew my allotment permit on Friday."
+          }
+        ]
+      },
+      "transcript_sha256": "8ae726f46749a235775d7c676934b0ef15062e8850a5093a9c4e1e1cd577510c",
+      "handwritten_text_sha256": "a4f79ce6de84968085858b890cf6d1fc030f35c26ccdf335bcec65bc9304e821",
+      "provenance": "New independently Codex-worker-authored synthetic development input; not held out",
+      "source_file": "evaluation/m10/reviewable-draft/work-review-broader-proposal/fresh-cases.json",
+      "source_file_sha256": "eebc3642caba839a3eb9aa9087f0ab956e4db7bdf734436f6cdce556f82ff3ed"
+    },
+    "fresh_full_withdrawal": {
+      "snapshot": {
+        "title": "Synthetic toy-exchange display",
+        "started_at": "2026-11-30T12:00:00-05:00",
+        "attendees": [
+          "Edda Wren",
+          "Pavel Ash",
+          "Tari Linn"
+        ],
+        "my_name": "Edda Wren",
+        "transcript": "[00:00:00] Edda Wren: I'll assemble the wind-up carousel for the toy-exchange display.\n[00:00:20] Pavel Ash: The crate has two trays.\n[00:00:40] Tari Linn: We used blue cloth at the last exchange.\n[00:01:00] Pavel Ash: The striped canopy is folded in storage.\n[00:01:20] Edda Wren: The exchange has cancelled that display, so I withdraw my carousel assembly offer completely. I'll leave it unassembled, and I am taking on no substitute work for the display.\n[00:01:40] Tari Linn: The event programme now ends at four.\n[00:02:00] Edda Wren: That's all for today.",
+        "handwritten_text": "",
+        "snapshot_id": "aced805014951eb2c5cb85cf568a7ae4e49d52d657f80c66e2a7ba53965a2be4",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Edda Wren",
+            "timestamp": "00:00:00",
+            "text": "I'll assemble the wind-up carousel for the toy-exchange display.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Pavel Ash",
+            "timestamp": "00:00:20",
+            "text": "The crate has two trays.\n"
+          },
+          {
+            "id": "T3",
+            "kind": "transcript",
+            "speaker": "Tari Linn",
+            "timestamp": "00:00:40",
+            "text": "We used blue cloth at the last exchange.\n"
+          },
+          {
+            "id": "T4",
+            "kind": "transcript",
+            "speaker": "Pavel Ash",
+            "timestamp": "00:01:00",
+            "text": "The striped canopy is folded in storage.\n"
+          },
+          {
+            "id": "T5",
+            "kind": "transcript",
+            "speaker": "Edda Wren",
+            "timestamp": "00:01:20",
+            "text": "The exchange has cancelled that display, so I withdraw my carousel assembly offer completely. I'll leave it unassembled, and I am taking on no substitute work for the display.\n"
+          },
+          {
+            "id": "T6",
+            "kind": "transcript",
+            "speaker": "Tari Linn",
+            "timestamp": "00:01:40",
+            "text": "The event programme now ends at four.\n"
+          },
+          {
+            "id": "T7",
+            "kind": "transcript",
+            "speaker": "Edda Wren",
+            "timestamp": "00:02:00",
+            "text": "That's all for today."
+          }
+        ]
+      },
+      "transcript_sha256": "b45ed1e2d1376423314d575876dc766024b8bfbfdcf369b06811de9330931728",
+      "handwritten_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "New independently Codex-worker-authored synthetic development input; not held out",
+      "source_file": "evaluation/m10/reviewable-draft/work-review-broader-proposal/fresh-cases.json",
+      "source_file_sha256": "eebc3642caba839a3eb9aa9087f0ab956e4db7bdf734436f6cdce556f82ff3ed"
+    },
+    "fresh_fact_and_request": {
+      "snapshot": {
+        "title": "Synthetic kite-demonstration supplies",
+        "started_at": "2026-11-30T13:00:00-05:00",
+        "attendees": [
+          "Bex Alder",
+          "Jori Quill",
+          "Nima Cove"
+        ],
+        "my_name": "Bex Alder",
+        "transcript": "[00:00:00] Bex Alder: The bench is free between two and four.\n[00:00:20] Jori Quill: Carbon rods cost four credits apiece.\n[00:00:40] Nima Cove: There are eighteen rods left in the cupboard.\n[00:01:00] Bex Alder: Jori, could you cut six spars for the demonstration?\n[00:01:20] Jori Quill: I haven't agreed to cut anything. I can't give an answer today.\n[00:01:40] Nima Cove: The spool holds fifty metres of cord.\n[00:02:00] Jori Quill: The spare cutter is in the lower drawer.\n[00:02:20] Bex Alder: All right, that request still has no acceptance.",
+        "handwritten_text": "",
+        "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Bex Alder",
+            "timestamp": "00:00:00",
+            "text": "The bench is free between two and four.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Jori Quill",
+            "timestamp": "00:00:20",
+            "text": "Carbon rods cost four credits apiece.\n"
+          },
+          {
+            "id": "T3",
+            "kind": "transcript",
+            "speaker": "Nima Cove",
+            "timestamp": "00:00:40",
+            "text": "There are eighteen rods left in the cupboard.\n"
+          },
+          {
+            "id": "T4",
+            "kind": "transcript",
+            "speaker": "Bex Alder",
+            "timestamp": "00:01:00",
+            "text": "Jori, could you cut six spars for the demonstration?\n"
+          },
+          {
+            "id": "T5",
+            "kind": "transcript",
+            "speaker": "Jori Quill",
+            "timestamp": "00:01:20",
+            "text": "I haven't agreed to cut anything. I can't give an answer today.\n"
+          },
+          {
+            "id": "T6",
+            "kind": "transcript",
+            "speaker": "Nima Cove",
+            "timestamp": "00:01:40",
+            "text": "The spool holds fifty metres of cord.\n"
+          },
+          {
+            "id": "T7",
+            "kind": "transcript",
+            "speaker": "Jori Quill",
+            "timestamp": "00:02:00",
+            "text": "The spare cutter is in the lower drawer.\n"
+          },
+          {
+            "id": "T8",
+            "kind": "transcript",
+            "speaker": "Bex Alder",
+            "timestamp": "00:02:20",
+            "text": "All right, that request still has no acceptance."
+          }
+        ]
+      },
+      "transcript_sha256": "baaccc0f7501d4caa8c496f93e17cdd65813de12249139a90df75ffbec57b7aa",
+      "handwritten_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "New independently Codex-worker-authored synthetic development input; not held out",
+      "source_file": "evaluation/m10/reviewable-draft/work-review-broader-proposal/fresh-cases.json",
+      "source_file_sha256": "eebc3642caba839a3eb9aa9087f0ab956e4db7bdf734436f6cdce556f82ff3ed"
+    },
+    "fresh_long_context": {
+      "snapshot": {
+        "title": "Synthetic mushroom-cooperative trial batch",
+        "started_at": "2026-11-30T14:00:00-05:00",
+        "attendees": [
+          "Ada Venn",
+          "Cal Rook",
+          "Tess Elm",
+          "Rafi Snow"
+        ],
+        "my_name": "Ada Venn",
+        "transcript": "[00:00:00] Ada Venn: The growing room measures eight metres from door to drain.\n[00:00:20] Cal Rook: I'll rewrite the oyster-mushroom soaking guide and weigh the empty harvest totes.\n[00:00:40] Tess Elm: The new baskets have square handles.\n[00:01:00] Rafi Snow: I'll reset the humidity logger for the trial batch.\n[00:01:20] Ada Venn: The wall behind the sink is pale green.\n[00:01:40] Tess Elm: I'll darn the tear in the mesh drying hammock.\n[00:02:00] Cal Rook: The old dehydrator is rated at six hundred and fifty watts.\n[00:02:20] Ada Venn: The wet-room floor feels cooler than the corridor.\n[00:02:40] Rafi Snow: That trolley wheel is solid rubber.\n[00:03:00] Tess Elm: My aunt used to grow shiitakes in a shed.\n[00:03:20] Ada Venn: I'll compare the two suppliers' spawn certificates and record any mismatched batch codes.\n[00:03:40] Cal Rook: The filing drawers are in alphabetical order.\n[00:04:00] Rafi Snow: There are sixteen cells on the battery shelf.\n[00:04:20] Tess Elm: Could somebody fetch the striped timer? There is no volunteer for that yet.\n[00:04:40] Ada Venn: The south windows have a dusty lower ledge.\n[00:05:00] Cal Rook: That recipe page has a cartoon snail in the margin.\n[00:05:20] Rafi Snow: The hose fitting is twenty millimetres across.\n[00:05:40] Tess Elm: The break-room mug has a chipped rim.\n[00:06:00] Ada Venn: The smaller bench has drawers on its left side.\n[00:06:20] Cal Rook: I'm withdrawing only the rewrite of the oyster-mushroom soaking guide. I'll still weigh the empty harvest totes; that part of my offer stands.\n[00:06:40] Tess Elm: The oven is free after fifteen hundred.\n[00:07:00] Rafi Snow: The high windows are frosted glass.\n[00:07:20] Ada Venn: Last month the rain gauge recorded thirty-four millimetres.\n[00:07:40] Cal Rook: The worktable top is laminated birch.\n[00:08:00] Rafi Snow: About resetting the humidity logger: I will start no earlier than Thursday at 11:00, and only after Ada emails confirmation that the trial batch has been loaded. If that confirmation is late, the logger stays untouched until it arrives. Both the time and the confirmation have to be satisfied.\n[00:08:20] Tess Elm: The red apron has three pockets.\n[00:08:40] Ada Venn: None of those wall switches controls the fan.\n[00:09:00] Cal Rook: The brochure calls this building a former dairy.\n[00:09:20] Rafi Snow: The tea tin smells of peppermint.\n[00:09:40] Tess Elm: The clouds are breaking up over the hill.",
+        "handwritten_text": "",
+        "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+        "sources": [
+          {
+            "id": "T1",
+            "kind": "transcript",
+            "speaker": "Ada Venn",
+            "timestamp": "00:00:00",
+            "text": "The growing room measures eight metres from door to drain.\n"
+          },
+          {
+            "id": "T2",
+            "kind": "transcript",
+            "speaker": "Cal Rook",
+            "timestamp": "00:00:20",
+            "text": "I'll rewrite the oyster-mushroom soaking guide and weigh the empty harvest totes.\n"
+          },
+          {
+            "id": "T3",
+            "kind": "transcript",
+            "speaker": "Tess Elm",
+            "timestamp": "00:00:40",
+            "text": "The new baskets have square handles.\n"
+          },
+          {
+            "id": "T4",
+            "kind": "transcript",
+            "speaker": "Rafi Snow",
+            "timestamp": "00:01:00",
+            "text": "I'll reset the humidity logger for the trial batch.\n"
+          },
+          {
+            "id": "T5",
+            "kind": "transcript",
+            "speaker": "Ada Venn",
+            "timestamp": "00:01:20",
+            "text": "The wall behind the sink is pale green.\n"
+          },
+          {
+            "id": "T6",
+            "kind": "transcript",
+            "speaker": "Tess Elm",
+            "timestamp": "00:01:40",
+            "text": "I'll darn the tear in the mesh drying hammock.\n"
+          },
+          {
+            "id": "T7",
+            "kind": "transcript",
+            "speaker": "Cal Rook",
+            "timestamp": "00:02:00",
+            "text": "The old dehydrator is rated at six hundred and fifty watts.\n"
+          },
+          {
+            "id": "T8",
+            "kind": "transcript",
+            "speaker": "Ada Venn",
+            "timestamp": "00:02:20",
+            "text": "The wet-room floor feels cooler than the corridor.\n"
+          },
+          {
+            "id": "T9",
+            "kind": "transcript",
+            "speaker": "Rafi Snow",
+            "timestamp": "00:02:40",
+            "text": "That trolley wheel is solid rubber.\n"
+          },
+          {
+            "id": "T10",
+            "kind": "transcript",
+            "speaker": "Tess Elm",
+            "timestamp": "00:03:00",
+            "text": "My aunt used to grow shiitakes in a shed.\n"
+          },
+          {
+            "id": "T11",
+            "kind": "transcript",
+            "speaker": "Ada Venn",
+            "timestamp": "00:03:20",
+            "text": "I'll compare the two suppliers' spawn certificates and record any mismatched batch codes.\n"
+          },
+          {
+            "id": "T12",
+            "kind": "transcript",
+            "speaker": "Cal Rook",
+            "timestamp": "00:03:40",
+            "text": "The filing drawers are in alphabetical order.\n"
+          },
+          {
+            "id": "T13",
+            "kind": "transcript",
+            "speaker": "Rafi Snow",
+            "timestamp": "00:04:00",
+            "text": "There are sixteen cells on the battery shelf.\n"
+          },
+          {
+            "id": "T14",
+            "kind": "transcript",
+            "speaker": "Tess Elm",
+            "timestamp": "00:04:20",
+            "text": "Could somebody fetch the striped timer? There is no volunteer for that yet.\n"
+          },
+          {
+            "id": "T15",
+            "kind": "transcript",
+            "speaker": "Ada Venn",
+            "timestamp": "00:04:40",
+            "text": "The south windows have a dusty lower ledge.\n"
+          },
+          {
+            "id": "T16",
+            "kind": "transcript",
+            "speaker": "Cal Rook",
+            "timestamp": "00:05:00",
+            "text": "That recipe page has a cartoon snail in the margin.\n"
+          },
+          {
+            "id": "T17",
+            "kind": "transcript",
+            "speaker": "Rafi Snow",
+            "timestamp": "00:05:20",
+            "text": "The hose fitting is twenty millimetres across.\n"
+          },
+          {
+            "id": "T18",
+            "kind": "transcript",
+            "speaker": "Tess Elm",
+            "timestamp": "00:05:40",
+            "text": "The break-room mug has a chipped rim.\n"
+          },
+          {
+            "id": "T19",
+            "kind": "transcript",
+            "speaker": "Ada Venn",
+            "timestamp": "00:06:00",
+            "text": "The smaller bench has drawers on its left side.\n"
+          },
+          {
+            "id": "T20",
+            "kind": "transcript",
+            "speaker": "Cal Rook",
+            "timestamp": "00:06:20",
+            "text": "I'm withdrawing only the rewrite of the oyster-mushroom soaking guide. I'll still weigh the empty harvest totes; that part of my offer stands.\n"
+          },
+          {
+            "id": "T21",
+            "kind": "transcript",
+            "speaker": "Tess Elm",
+            "timestamp": "00:06:40",
+            "text": "The oven is free after fifteen hundred.\n"
+          },
+          {
+            "id": "T22",
+            "kind": "transcript",
+            "speaker": "Rafi Snow",
+            "timestamp": "00:07:00",
+            "text": "The high windows are frosted glass.\n"
+          },
+          {
+            "id": "T23",
+            "kind": "transcript",
+            "speaker": "Ada Venn",
+            "timestamp": "00:07:20",
+            "text": "Last month the rain gauge recorded thirty-four millimetres.\n"
+          },
+          {
+            "id": "T24",
+            "kind": "transcript",
+            "speaker": "Cal Rook",
+            "timestamp": "00:07:40",
+            "text": "The worktable top is laminated birch.\n"
+          },
+          {
+            "id": "T25",
+            "kind": "transcript",
+            "speaker": "Rafi Snow",
+            "timestamp": "00:08:00",
+            "text": "About resetting the humidity logger: I will start no earlier than Thursday at 11:00, and only after Ada emails confirmation that the trial batch has been loaded. If that confirmation is late, the logger stays untouched until it arrives. Both the time and the confirmation have to be satisfied.\n"
+          },
+          {
+            "id": "T26",
+            "kind": "transcript",
+            "speaker": "Tess Elm",
+            "timestamp": "00:08:20",
+            "text": "The red apron has three pockets.\n"
+          },
+          {
+            "id": "T27",
+            "kind": "transcript",
+            "speaker": "Ada Venn",
+            "timestamp": "00:08:40",
+            "text": "None of those wall switches controls the fan.\n"
+          },
+          {
+            "id": "T28",
+            "kind": "transcript",
+            "speaker": "Cal Rook",
+            "timestamp": "00:09:00",
+            "text": "The brochure calls this building a former dairy.\n"
+          },
+          {
+            "id": "T29",
+            "kind": "transcript",
+            "speaker": "Rafi Snow",
+            "timestamp": "00:09:20",
+            "text": "The tea tin smells of peppermint.\n"
+          },
+          {
+            "id": "T30",
+            "kind": "transcript",
+            "speaker": "Tess Elm",
+            "timestamp": "00:09:40",
+            "text": "The clouds are breaking up over the hill."
+          }
+        ]
+      },
+      "transcript_sha256": "d7594d8df1925fe3a8889a018c2f7271cd7f160e4cf5ebf3ae3630f0da489a04",
+      "handwritten_text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "provenance": "New independently Codex-worker-authored synthetic development input; not held out",
+      "source_file": "evaluation/m10/reviewable-draft/work-review-broader-proposal/fresh-cases.json",
+      "source_file_sha256": "eebc3642caba839a3eb9aa9087f0ab956e4db7bdf734436f6cdce556f82ff3ed"
+    }
+  }
+}
