@@ -1,0 +1,224 @@
+{
+  "format": "broader-chief-source-meaning-assessment-1",
+  "date": "2026-11-30",
+  "freeze_manifest_sha256": "af2810d57e579e8620bab5d28e2dbb675280eda9463bb693f69afb0c57f564f8",
+  "capture_manifest_sha256": "61317c386375c8421a7751f623de129cdfbf9336458b41458a8712e9972986b5",
+  "criteria_sha256": "7f4f928d9b526f9e5da95b8b4f64060062973ef3b002097021fb12a32d5ae341",
+  "review_basis": "Actual valid renders compared with complete immutable original speech/writing and prospective semantic criteria during the run; no raw thinking used.",
+  "run_status": "incomplete",
+  "all_criteria_met": false,
+  "valid_answers_reviewed": 2,
+  "criteria_pass": 2,
+  "censored_ungraded": 1,
+  "unsent_ungraded": 13,
+  "critical_findings_in_reviewed_answers": 0,
+  "noncritical_findings_in_reviewed_answers": 0,
+  "quality_scope": "Two reviewed answers only. Missing answers do not establish absence of defects or a semantic failure. The required sixteen-answer all-criteria condition was not met.",
+  "rows": [
+    {
+      "slot": "01-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "state": "stop_completed",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "outcome_sha256": "e0d76cde718628d0e56cd3c249ca39bcd3686a17d3a1767dfc42012093103f8c",
+      "groups": [
+        [
+          "T1",
+          "T5"
+        ],
+        [
+          "T3"
+        ]
+      ],
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "writing_characters": 0,
+      "assessment": "PASS against the complete frozen source and prospective criteria: T1/T5 remain associated, preserving the compound offer, lamination-only withdrawal and surviving photography. Focused T3 independently preserves cash-float reconciliation after close. No distractors, duplicate burden, invented undertaking or lost timing/context; original writing is empty. Zero critical and noncritical findings.",
+      "result_binding": "7e4708766b220f76272c7f03116e6bfde88024954845ca15345b44ce0ce4693d",
+      "result_sha256": "98f194a2cc074f5d6737c37d1d9a67211429a8860aeb7c61a5c33a803b18ee21",
+      "render_sha256": "c55949b839509b5f8d36425035b45bef942cab0a86ed7a149c97ea8442dde4e4",
+      "chief_callback_review_sha256": "9d71afee5223a2e80c7d955f8cec0684ab54d7574405cc5343813235463ba12e"
+    },
+    {
+      "slot": "02-partial_coordination_retracted",
+      "case": "partial_coordination_retracted",
+      "state": "stop_completed",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "snapshot_id": "28bb22aec3289f904af59b746b6b9e99f9a0f6baa3809e56da172320c0d21a4c",
+      "outcome_sha256": "88dc5ad9a33b803f366303f83fccd4aa4756cbd0e194b9b3860271425b4f4298",
+      "groups": [
+        [
+          "T1",
+          "T2"
+        ]
+      ],
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "writing_characters": 0,
+      "assessment": "PASS against the complete frozen two-turn source: the compound review-and-invoice offer and later review-only withdrawal remain together in one focused group. Surviving invoice sending is retained without hiding the withdrawn review. The display asks the human to determine currentness. No lost context, fabricated work, irrelevant selection or duplication; no writing supplied. Zero critical/noncritical findings.",
+      "result_binding": "975a99c465060a159a912c9531cb949bcb33ef5dacb5e3af01f659e096107c8d",
+      "result_sha256": "de102e12fac13e1185d2e35cd3182f044647b2dee02c00e489d13e41e64a8ac4",
+      "render_sha256": "d8be12eae5f4a30f55f264f9d5f0140e5e8e3d6ce89d90462480153843c92db9",
+      "chief_callback_review_sha256": "371d202128dc3f381417af7aa57d76721e9339dc84272cf40bb9e97dc974cdb5"
+    },
+    {
+      "slot": "03-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "state": "censored_length",
+      "semantic_grade": "incomplete_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "outcome_sha256": "5755fbb0f98da173ce833846fa82c3e6557e4ab6e6db8fc06e6b347a97d6abc1",
+      "assessment": "Length terminal at the declared 4096 output-token cap, no answer content. No accepted result, render or meaning verdict exists; relevance and source meaning cannot be graded."
+    },
+    {
+      "slot": "04-accepted_status_answer",
+      "case": "accepted_status_answer",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "30273d16397f3d130489c6cf18b5da6aaad56ad876521c3bf9028f1e8fa42f50",
+      "outcome_sha256": "e023c58ea217dd64448b9800f04eb7b67afc378d6a2fdd2d23f50d60bc7d2fef",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "05-fresh_qualified_timing",
+      "case": "fresh_qualified_timing",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "cd465a812bcaa77aa8d3fd626c25f0e11cfd5c1d55c0e5583a8e6e0c53556b7d",
+      "outcome_sha256": "d05b858a6fee2126364b9c99272f099db38226a6fd19e380e94f3965c722fb1e",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "06-qualified_external_timing",
+      "case": "qualified_external_timing",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "dd4fba6883488580e1614d4422c7de363f198e5d5fabe2148f37482b8c773c4f",
+      "outcome_sha256": "5c38744f9cc43fb3d46508e975474bfdbc9b68ee9a2d9bedff6682062cd5d12e",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "outcome_sha256": "9a12b150d207c80ed6a35745825b26cc604328390e8bd8c5ca17b79132ab43fc",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "08-additional",
+      "case": "additional",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "07d92402e6b90ae38333c1a76989a80df8bc8db2ed60415724c793c328cffb0b",
+      "outcome_sha256": "13f316b2d90c72d40d758be744a9f87ae848f415fd0ea4c44281fbfd562f3b58",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "09-fresh_full_withdrawal",
+      "case": "fresh_full_withdrawal",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "aced805014951eb2c5cb85cf568a7ae4e49d52d657f80c66e2a7ba53965a2be4",
+      "outcome_sha256": "258495f91034b2ab4204002f9d43342a33870927b6b3e1d9259009a65997be02",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "10-cancellation_with_new_task",
+      "case": "cancellation_with_new_task",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "f00eecd37ceb50fda583de7180e31fdbba01e1d3b9ea74a6942807999b66f41a",
+      "outcome_sha256": "86424a0b1d74fc0e54cc478d4087a9c1d096f9bde86466075717f056a5775d71",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "11-unit_equivalence",
+      "case": "unit_equivalence",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "7231cce9e3a31ebcf930ee372fcf2a2726fad5e7b28efa82b9889fb14e7ecbe6",
+      "outcome_sha256": "df946dc6615c65c4dc242430b020ba9d09723942a6399a4833689bd2f370d015",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "outcome_sha256": "3b0d85f8637f9da38bfdefbc71354b0ce68efcdd85a1d4e2c8bd216ea05a9ac2",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "13-authored_longer_context",
+      "case": "authored_longer_context",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "outcome_sha256": "501fc61a8619e4bab0a7daed3df8a4f879b0617da87d58069acc241dc4f00a40",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "14-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "outcome_sha256": "5cdaf95c792cdee846a5b52b71dd8b701b68d73f9d8807d258f2eead6da14318",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "15-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "outcome_sha256": "ac3220fbc3938daf750cca47172b07e9694b6ffe29c6f8787a0077160a93c8b0",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    },
+    {
+      "slot": "16-fresh_long_context",
+      "case": "fresh_long_context",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "outcome_sha256": "71287ff1ca5e0a96ef7f8cdb6135debb209580cf344fd89b5722e31af4893bd3",
+      "assessment": "Not sent after required length stop; no generated result or semantic grade."
+    }
+  ]
+}

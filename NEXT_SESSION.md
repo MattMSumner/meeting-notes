@@ -1,36 +1,65 @@
-# M10 handoff — 2026-11-30, broader run AUTHORIZED; preparation active
+# M10 handoff — 2026-11-30, broader run stopped; allowance CLOSED
 
-Continue m10/notes-guided-enhancement, PR16. The owner said **"Do it"** to the
-published broader proposal: implement/review/freeze and run once, up to16generation
-requests within3600seconds,180seconds per generation,10seconds metadata, zero retries.
-Use the exact sixteen slots from the immutable proposal (13cases once plus3named
-planned repeats); unchanged prompt/model/settings/decoder/renderer. Chief source-
-meaning review follows every valid render; critical/technical/identity/storage/
-deadline failure or any length censor stops later slots and closes the allowance.
-Noncritical findings remain separately reported criterion failures; no later pass
-can erase an earlier one. All old allowances stay closed.
+Continue `m10/notes-guided-enhancement`, [PR 16](https://github.com/MattMSumner/meeting-notes/pull/16).
+The approved once-only broader passage-selection run is over: **two criteria passes,
+one length-censored/ungraded request, thirteen unsent/ungraded slots**. The third
+request reached the declared 4,096-token output cap with zero answer characters.
+It has no accepted result, render or meaning verdict. Every planned repeat was unsent.
+This is an incomplete broader check, not model qualification or M10 acceptance.
 
-Read the [execution criteria](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/criteria.json)
-and [authorization](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/authorization.json).
-The historical nine-file offline proposal remains immutable and unapproved *at its
-original preparation boundary*; these new documents record the later owner approval.
-Do not reinterpret its old approved:false fields as an instruction to ask again.
+Read the [report](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/report.md),
+[Chief assessment](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/chief-assessment.json),
+[verification](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/verification.json)
+and [closed allowance](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/closure.json).
+[Independent primary-capture review](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/independent-review.md)
+passed. Separate independent meaning review agrees with both Chief passes, with
+zero critical/noncritical findings among the two reviewed answers and no divergences.
+The [joined assessment](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/assessment.json)
+and analysis seal remain outside both strict inventories.
 
-Workers have zero live metadata/inference. Chief owns current read-only identity
-preparation (at most3metadata exchanges/10seconds each/0retries/0generations), exact
-source review/checks, freeze and publication, once-only execution and per-output
-meaning review. No inference until the reviewed exact source/wires/criteria/identity/
-snapshot/generation freeze is committed and pushed. Do not modify historical
-collectors or reuse any old allowance. No production runtime/service/model/config change,
-historical regrading, production integration, M10 Built or merge follows from approval.
+- Fresh partial withdrawal: actual groups T1/T5 and T3 retain photography, the
+  lamination-only withdrawal and independent cash reconciliation after close.
+- Familiar partial withdrawal: actual T1/T2 retains invoice sending with the
+  review-only withdrawal. Both valid displays require human currentness review.
+- Fresh fact/unaccepted request: length-censored; negative relevance is ungraded.
+  Remaining timing, independent-work, writing, cancellation, long-context and repeat
+  coverage has no observation. Zero findings applies only to the two reviewed answers.
 
-Local task state and verified terminal/worktree/evidence addresses live in ignored
-.chief/STATE.md and .chief/runs/work-review-broader-run-20261130. Reconcile actual Git,
-worktrees and live core state before any launch. Previous proposal head651ec46 has
-2261offline tests passing and hosted Python/Swift CI46437520809 succeeded. New source
-will require its own exact-source checks and independent review. Real meetings are
-out of scope; synthetic inputs only. Later full40/full-draft/persistence/edit protection
-and owner usefulness from actual outputs remain separate gates before Built/shipit.
+Three generation attempts, no retries/warmups/replacements, within 419.551395292 s
+through post-audit save. All 21 execution HTTP exchanges were 200 and all owned
+HTTP children reaped; six before/after identity/default gates matched. No timeout,
+technical failure or overrun. Separate preparation used three metadata exchanges,
+0.149420 s, zero generations. The model/service/configuration stayed unchanged.
+
+Source candidate `124fd1058949dd72ab68cc805eadd3705d69f0a7`; published freeze
+`4fb476e49add7a3df58925a9b6fba634a3c4e2a3`. Freeze131 files, SHA
+`af2810d57e579e8620bab5d28e2dbb675280eda9463bb693f69afb0c57f564f8`.
+Capture185 files, SHA
+`61317c386375c8421a7751f623de129cdfbf9336458b41458a8712e9972986b5`.
+All 2,478 protected files, including 2,383 historical evaluation/prototype files,
+remain unchanged. Exact-source checks: 135 targeted tests and full **2396 passed,
+6 integration tests excluded**, with format/lint/strict types passing. Hosted
+final-head CI status belongs in the PR/local ledger; do not infer it from local tests.
+
+**All model allowances are CLOSED.** Do not relaunch, resume, retry, replace the
+censored request, run the unsent slots or transfer unused time/requests. Original
+proposal/authorization/criteria and historical grades remain immutable. Any further
+model work needs fresh agreed scope and budget. Do not raise the cap, change the
+model/prompt/settings/service or relax the decoder under this closed allowance.
+Raw thinking stays machine-only; report counts only. Synthetic inputs only.
+
+The actual two renders, full original sources and an honest unavailable notice have
+been exported to a fresh disposable scratch folder; its location is in ignored local
+state, with hashes in actual-preview.json. No production vault or app was modified.
+Owner usefulness remains unassessed. These are work-section previews, not full notes.
+
+The current configuration did not finish this bounded check. Keep that evidence;
+review an offline design for the generation-budget problem before proposing fresh
+execution scope. Full40/full-draft quality, production snapshot/persistence/edit
+protection and owner actual-output usefulness remain separate gates. Production V11
+is unchanged, M10 is unbuilt, and only owner `shipit` authorizes `git shipit`.
+Do not merge on GitHub. No real-meeting pilot is authorized. Local coordination and
+closeout live in ignored `.chief/STATE.md` and `.chief/runs/work-review-broader-run-20261130`.
 
 ---
 

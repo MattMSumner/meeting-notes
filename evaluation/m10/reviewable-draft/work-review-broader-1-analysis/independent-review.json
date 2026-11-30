@@ -1,0 +1,194 @@
+{
+  "format": "broader-independent-review-normalized-1",
+  "normalization": "Structured from actual final handoff; full text preserved in independent-review.md",
+  "handoff_sha256": "9fcd1428d37653c47b1dad3ba458e0c181e41c108c415a599583cc0e86145618",
+  "private_full_terminal_sha256": "75e239206d9a26a81ffe4e6e657054832c293bcb408f980c0c4b5e1b5ddeb69b",
+  "primary_capture_integrity": "PASS",
+  "run": "INCOMPLETE",
+  "reviewed_valid_answers": 2,
+  "criteria_pass": 2,
+  "criteria_fail": 0,
+  "censored_ungraded": 1,
+  "unsent_ungraded": 13,
+  "critical_findings_in_reviewed_answers": 0,
+  "noncritical_findings_in_reviewed_answers": 0,
+  "chief_divergences": 0,
+  "derivative_corrections_required": 0,
+  "meaning_grades_recorded_before_consulting_chief_verdicts": true,
+  "blinded": false,
+  "held_out": false,
+  "model_calls": 0,
+  "live_metadata_calls": 0,
+  "source_edits": 0,
+  "additional_suites": 0,
+  "freeze_manifest_sha256": "af2810d57e579e8620bab5d28e2dbb675280eda9463bb693f69afb0c57f564f8",
+  "capture_manifest_sha256": "61317c386375c8421a7751f623de129cdfbf9336458b41458a8712e9972986b5",
+  "evidence_pins": {
+    "criteria.json": "7f4f928d9b526f9e5da95b8b4f64060062973ef3b002097021fb12a32d5ae341",
+    "launch.json": "ffb27666ea856769198814fcd4fe694e30f2dba93cc64c9a7cb74165c9f4d66a",
+    "launch-final-observation.json": "91b7fcc485e5a02db160c48304fe8e7cc5861bd1b8b18e9e40005041d8f0d1d6",
+    "verification.json": "8771cf04f4c7bc0f88ce31bf8392bb6b01883b34658d53dffbaba01782df1893"
+  },
+  "rows": [
+    {
+      "slot": "01-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "state": "stop_completed",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "02-partial_coordination_retracted",
+      "case": "partial_coordination_retracted",
+      "state": "stop_completed",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "03-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "state": "censored_length",
+      "semantic_grade": "incomplete_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "04-accepted_status_answer",
+      "case": "accepted_status_answer",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "05-fresh_qualified_timing",
+      "case": "fresh_qualified_timing",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "06-qualified_external_timing",
+      "case": "qualified_external_timing",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "08-additional",
+      "case": "additional",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "09-fresh_full_withdrawal",
+      "case": "fresh_full_withdrawal",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "10-cancellation_with_new_task",
+      "case": "cancellation_with_new_task",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "11-unit_equivalence",
+      "case": "unit_equivalence",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "13-authored_longer_context",
+      "case": "authored_longer_context",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "14-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 2,
+      "planned_repeat": true
+    },
+    {
+      "slot": "15-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 2,
+      "planned_repeat": true
+    },
+    {
+      "slot": "16-fresh_long_context",
+      "case": "fresh_long_context",
+      "state": "unsent",
+      "semantic_grade": "unsent_ungraded",
+      "critical_findings": null,
+      "noncritical_findings": null,
+      "observation": 2,
+      "planned_repeat": true
+    }
+  ]
+}

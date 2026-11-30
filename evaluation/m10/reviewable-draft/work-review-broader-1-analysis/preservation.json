@@ -1,0 +1,8 @@
+{
+  "protected_files": 2478,
+  "prior_evaluation_prototype_files": 2383,
+  "all_unchanged": true,
+  "source_files_match_required_check_snapshot": true,
+  "required_checks_reused": "2396 pass / 6 excluded; source bytes unchanged, later additions evidence/docs only",
+  "calls": 0
+}

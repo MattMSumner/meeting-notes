@@ -1,0 +1,19 @@
+{
+  "format": "broader-allowance-closure-1",
+  "owner_message": "Do it",
+  "status": "CLOSED",
+  "reason": "Length terminal censored/incomplete; later slots remain unsent",
+  "generation_requests_maximum": 16,
+  "generation_requests_possibly_sent": 3,
+  "generations_remaining_authorized": 0,
+  "unused_scheduled_slots": 13,
+  "execution_seconds_maximum": 3600,
+  "execution_seconds_through_post_audit": 419.5513952920446,
+  "retries": 0,
+  "resumption": false,
+  "replacements": false,
+  "warmups": 0,
+  "unused_budget_transfer": false,
+  "all_prior_allowances": "CLOSED",
+  "requires_fresh_agreed_scope_for_new_model_work": true
+}

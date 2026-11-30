@@ -1,0 +1,19 @@
+{
+  "format": "broader-joined-assessment-1",
+  "run_status": "incomplete",
+  "allowance": "CLOSED",
+  "all_criteria_met": false,
+  "primary_capture_integrity": "PASS",
+  "valid_stop_answers": 2,
+  "answers_reviewed_by_chief_and_independent_reviewer": 2,
+  "criteria_pass": 2,
+  "criteria_fail": 0,
+  "censored_incomplete_ungraded": 1,
+  "unsent_ungraded": 13,
+  "critical_findings_in_reviewed_answers": 0,
+  "noncritical_findings_in_reviewed_answers": 0,
+  "divergences": 0,
+  "chief_assessment_sha256": "216d44de920217a25842bec58125cb6b54a70dd155c663abd4ae8313cf100c4a",
+  "independent_review_sha256": "1064e9d120cbb1c90db62cdbb8a99c35752c4337eedb9bfca897749a82405ad9",
+  "quality_scope": "Only two actual valid answers were semantically reviewed. Missing answers are ungraded; overall sixteen-answer condition unmet. No model qualification, reliability, saved-effort, production or M10 acceptance."
+}
