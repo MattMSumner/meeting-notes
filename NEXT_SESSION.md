@@ -1,3 +1,80 @@
+# M10 handoff — 2026-12-01, offline full-note and persistence prototype complete
+
+The isolated full-note prototype now combines Summary/key points, Suggested decisions,
+focused complete work passages and exact separately attributed writing. It validates
+one complete saved snapshot and host generation across all sections. Available ambiguity
+remains **Needs review**; unavailable prose or incomplete/unavailable work clearly marks
+the draft incomplete while preserving independent usable content.
+
+Read the [API/design](prototypes/reviewable_draft/FULL_NOTE.md),
+[six authored full-note previews](prototypes/reviewable_draft/full-note-previews/index.md),
+[engineering report](evaluation/m10/reviewable-draft/full-note-persistence-1/report.md),
+[verification](evaluation/m10/reviewable-draft/full-note-persistence-1/verification.json)
+and [scratch saving proof](evaluation/m10/reviewable-draft/full-note-persistence-1/preview-export.json).
+
+The explicit scratch archive saves every generation separately, validates its snapshot,
+structured record, generated baseline and manifest before atomic no-replace publication,
+and never rewrites published Markdown. Loading returns current editable bytes plus a
+changed flag. A new incomplete draft coexists with prior complete or edited notes;
+duplicate generations are refused. There is no current/accepted pointer or automatic
+cross-generation reuse. Cooperative writer locking and native filesystem support are
+required. External-editor races and power-loss limits are documented; an error after
+publication can leave a committed generation, with no automatic rollback or resumption.
+macOS was exercised; Linux is not runtime-qualified. Production V11 is unchanged.
+
+Source `4ad98d2d01da35bfa85fc385cf2668d8c3fd9c45` passed independent review after one repair cycle. The two findings
+were corrected: ambiguity no longer implies unfinished analysis, and Python examples
+inside Markdown now pass Ruff formatting. Exact source passed **3306 unit tests**,
+6 integration tests excluded, plus format/lint/strict types; the new targeted suite
+passed **216 tests**. All 6344 older protected paths and historical grades/seals remain
+exact. The initial Root unit attempt was deliberately interrupted for the repairs, not
+reported as a pass; original snapshots, failures and raw logs are retained.
+
+All forty original inputs passed mechanical serialize/render/store/load checks, which
+are not full40 semantic/model-quality evidence. Six full-note samples are explicitly
+**AUTHORED**, not fresh model output or relabelled captured generations. The real scratch
+API demo preserved an exact simulated manual edit when saving a newer incomplete note,
+kept both generations and rejected a duplicate. Its location is in private Chief state;
+the checked-in authored preview index is durable. No app or production vault was changed.
+
+The owner approved the earlier actual work-section previews. Full-note and complete-
+workflow usefulness, fresh full-note semantic quality, full forty-case semantic coverage,
+and production persistence integration remain open. **M10 remains unbuilt. All model and
+live-metadata allowances remain CLOSED, with zero calls remaining.** Another model
+experiment needs fresh agreed scope and request/time ceilings; no inference or merge
+follows from this offline checkpoint. Only owner `shipit` authorizes `git shipit`.
+Continue `m10/notes-guided-enhancement` / [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
+Private task evidence: `.chief/runs/full-note-persistence-20261201`.
+
+---
+
+# M10 handoff — 2026-12-01, offline full-note and persistence prototype in progress
+
+The owner said **do it** to the next full-note quality and persistence/edit-protection
+work after positive feedback on the actual work-section previews. The current bounded
+implementation is an isolated offline full-note model/renderer and generation archive,
+with authored synthetic examples, all-forty-input mechanical roundtrips and storage
+failure/edit tests. Summary and suggested decisions join the approved focused-work
+presentation, with separate original writing and explicit section outcomes.
+
+Every saved draft must bind one complete snapshot and host generation. Optional-section
+failure preserves independent valid content; incomplete drafts coexist with earlier
+complete or edited drafts. Save/readback validation and atomic publication must preserve
+previous results and detect edited Markdown without treating edits as generated truth.
+This prototype has no mutable latest/accepted pointer, production pipeline/store changes,
+vault migration or app writes. Existing source contracts and sealed evidence stay exact.
+Authored full-note examples and forty-case mechanical checks establish no fresh model
+quality or complete-workflow usefulness acceptance. M10 remains unbuilt.
+
+Implementation, independent exact-byte review, required offline checks and a fresh
+scratch full-note preview precede publication on `m10/notes-guided-enhancement` / PR16.
+**All model and live-metadata allowances remain CLOSED, with zero calls remaining.**
+Any fresh full-note model experiment needs a separate reviewed scope and request/time
+budget; no inference or merge follows from this offline task. Only owner `shipit`
+authorizes `git shipit`. Local contract/evidence: `.chief/runs/full-note-persistence-20261201`.
+
+---
+
 # M10 handoff — 2026-12-01, full-suite relevance regression finished; allowance CLOSED
 
 Continue `m10/notes-guided-enhancement`, [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
@@ -50,14 +127,15 @@ the PR/private ledger, outside the sealed analysis.
 A fresh 49-file disposable preview holds sixteen byte-exact actual work-section renders,
 complete source notes and snapshots, plus an index. Its location is in ignored Chief
 state; [export hashes](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/actual-preview.json)
-bind the files. Owner usefulness remains pending; the app and production vault were
-not opened or modified. These are work sections, not complete notes.
+bind the files. Owner feedback on these previews (2026-12-01): **“They look good!”**
+Preview review is positive; complete-note usefulness remains unassessed. The app and
+production vault were not opened or modified. These are work sections, not complete notes.
 
 **This and every older local-model allowance are CLOSED, with zero calls remaining.**
 Further model or live metadata work needs fresh agreed scope and budget. These familiar
 AI-authored inputs and three repeats establish no held-out performance, reliability,
 causal prompt benefit or saved effort. Full forty-case/complete-note quality,
-persistence/edit protection and owner usefulness remain gates before M10 Built.
+persistence/edit protection and complete-note usefulness remain gates before M10 Built.
 Only owner `shipit` authorizes `git shipit`; no real-meeting pilot or merge is authorized.
 Private evidence: `.chief/runs/work-review-relevance-broader-20261201`.
 
