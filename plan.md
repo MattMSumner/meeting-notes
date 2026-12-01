@@ -2283,3 +2283,51 @@ inputs and three repeats establish no reliability, causal benefit or saved effor
 This and all older allowances are CLOSED with zero remaining. Full forty-case/complete-note
 quality, persistence/edit protection, owner usefulness, M10 Built and owner `shipit`
 remain gates. Production V11 is unchanged; no new model work, real meetings or merge.
+
+
+**Owner preview feedback (2026-12-01).**
+The owner reviewed the exported actual work-section previews and said, “They look good!”
+This records positive feedback on those previews. Complete-note quality and usefulness,
+full forty-case coverage, and persistence/edit protection remain open before M10 Built.
+The sealed regression evidence and grades remain unchanged.
+
+
+**Offline full-note and persistence prototype authorized (2026-12-01).**
+After positive actual work-section preview feedback, the owner said “do it” to the
+remaining full-note quality and persistence/edit-protection work. The bounded next
+implementation adds an isolated complete-note model/renderer and immutable generation
+archive, authored synthetic examples and all-forty-input mechanical roundtrips. It must
+bind sections to one complete snapshot/generation, preserve independent valid content
+on optional failure, save atomically without replacing prior complete/incomplete/edited
+generations, detect edited Markdown, and fail closed on damaged immutable inputs.
+Independent review and required offline checks precede accepted publication. This is
+not production integration or fresh model-quality evidence; all model/metadata budgets
+remain CLOSED, and full-note semantic quality, complete-workflow usefulness, M10 Built
+and owner shipit remain separate gates. Existing contracts and sealed evidence stay exact.
+
+
+**Offline full-note and persistence checkpoint (2026-12-01; M10 remains unbuilt).**
+Source `4ad98d2d01da35bfa85fc385cf2668d8c3fd9c45` adds complete-note assembly with Summary/key points, Suggested decisions,
+focused work passages and exact original writing, bound to one snapshot/generation.
+A separate scratch archive validates and atomically publishes distinct generations,
+retains prior complete/incomplete/edited notes, refuses duplicates and reports current
+editable Markdown separately from its immutable generated baseline. There is no mutable
+current pointer, automatic promotion or production pipeline/storage migration.
+
+Independent source review passed after one repair cycle closing ambiguity/completion
+and Markdown-format findings. Exact source passed 3306 unit tests / 6 integration
+excluded, plus format/lint/strict types; targeted tests 216 PASS. Initial failures and
+the intentionally interrupted first Root suite remain documented. All 6344 older
+protected paths and prior grades/seals are unchanged. Actual-process races/crash,
+pre/post-publication faults, strict schemas, corrupted-input listing and edit preservation
+are tested. Native filesystem, cooperative-writer, external-editor and durability limits
+remain explicit; macOS exercised, Linux runtime unqualified.
+
+[Six authored full-note examples](prototypes/reviewable_draft/full-note-previews/index.md)
+reproduce exactly, and a fresh scratch saving demo preserves simulated edits across a
+new incomplete generation. Forty original inputs exercise mechanical roundtrips, not
+full40 semantics. See the [report](evaluation/m10/reviewable-draft/full-note-persistence-1/report.md)
+and [verification](evaluation/m10/reviewable-draft/full-note-persistence-1/verification.json).
+Full-note model quality, complete-workflow usefulness and production integration remain
+open. All model/live-metadata budgets remain CLOSED with zero remaining; no real-meeting
+pilot, M10 Built or merge follows. Only owner `shipit` authorizes merging.
