@@ -2121,3 +2121,47 @@ completion/required stop. No production/service/model/global changes, historical
 regrade, real meetings, M10 Built or merge. Development inputs and3planned repeats
 establish no reliability, causal cap benefit or saved effort. Full40/full-note,
 persistence/edit protection, owner actual-output usefulness and owner shipit remain.
+
+
+**Broader8192 check finished (2026-12-01; M10 remains unbuilt).** All16 scheduled
+requests completed as valid stop answers with required Chief review. Chief and
+independent source-meaning review agree14PASS/2relevanceFAIL/0critical defects.
+Independent grades were locked before Chief-grade/accounting exposure; primary
+capture integrity and completion PASS. The all-criteria target was not met.
+See the [report](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/report.md)
+and [joined assessment](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/assessment.json).
+
+One longer case adds2unnecessary passages despite preserving its required meaning.
+The planned facts/unaccepted-request repeat selects a complete unaccepted-request
+group instead of the required empty selection; its first observation was empty.
+Chief counts3passage/context findings; independent review consolidates them into2.
+Both locked counts remain unchanged, with0grade/severity/source-reason differences
+and0derivative corrections. Independent proposal/acceptance, withdrawal, timing and
+both30-turn observations pass;4observations preserve nonempty writing separately.
+
+Sixteen attempts/13unique cases/3named repeats;0failed/censored/unsent/retries/
+timeouts/overruns,112HTTP200/owned children reaped and32matching identity/default
+gates.0separate live preparation calls. Fullpre-audit wall2805.821181666s and
+post-audit2805.821936833s (about46m46s), within5400s. HTTP walls47.494–332.192s,
+output603–6897tokens below8192. Callback waits include operational delays, not pure
+reading time. No agreed latency/saved-effort acceptance target exists.
+
+Sourcecbdf9f42178f3d9e849ab4b100c35b8608052e86; freeze
+d9254008ca377cf43574e8262e06c33fc36fe366,151files inclmanifest,
+SHAd334a3051f1bbcd1c15d769eb02eca56472aa8b61144ead0905c8e7e66c5abc8.
+Capture916files inclmanifest,
+SHAd4a0a0bf53606890edd3556aa6d68617938630854d7416fdfeed7e19e2edbef7.
+Exact-source source/freeze/publication reviewsPASS; format/lint/strict types and
+2659unit tests/6integration-excluded pass1202.87s. All3191protected files, including
+3046prior evaluation/prototype files, stay exact. Source formal repair rounds0;
+one fake-clock test assertion corrected beforeS1. Source-freeze hosted CI passed
+on its sole infrastructure retry after no runners/steps on attempt1;0model retries.
+
+This and all older allowances are CLOSED. No further requests, repeats, warmups,
+resumption, replacements or unused-budget transfer. Further model work requires
+fresh agreed scope and budget. Historical evidence/grades and productionV11 remain
+unchanged. AI-authored development cases and3planned repeats establish no held-out
+performance, reliability, causal cap benefit or saved effort. Actual outputs and
+complete sources are in a disposable preview; owner usefulness remains unassessed.
+Focus/relevance, full40/full-note quality, production persistence/edit protection,
+M10 unbuilt status and owner shipit remain gates. No real-meeting pilot or merge.
