@@ -1,0 +1,111 @@
+{
+  "format": "completion-chief-source-meaning-assessment-1",
+  "date": "2026-11-30",
+  "freeze_manifest_sha256": "184665d122c2db138cb57a93c5164111c4ee71fa7d3cc2380da87a203a02e0a5",
+  "capture_manifest_sha256": "71a5f989bedbfff5552788205613fd22c664a0eae39aa4770129821e09d6d55c",
+  "criteria_sha256": "7d5306a5d21cbfd03eed145363ac1a221bd2cc197d739f41131e6ccc800e9758",
+  "review_basis": "Actual valid saved renders compared against complete immutable originals and prospective criteria; manually authored Chief decisions, not raw thinking or automated reference matching.",
+  "run_status": "complete",
+  "capture_complete": true,
+  "all_criteria_met_by_chief": true,
+  "valid_answers_reviewed": 3,
+  "criteria_pass": 3,
+  "criteria_fail": 0,
+  "censored_ungraded": 0,
+  "unsent_ungraded": 0,
+  "failed_ungraded": 0,
+  "critical_findings_in_reviewed_answers": 0,
+  "noncritical_findings_in_reviewed_answers": 0,
+  "quality_scope": "These actual reviewed development observations only. Completion and callback critical:false never imply quality, reliability, saved effort or production/M10 acceptance.",
+  "rows": [
+    {
+      "slot": "01-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "outcome_sha256": "e3ed9e16b8d1ede05e97414ebe5e96042d04cedf4a6057281ecef5b4c52ae908",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: the actual empty selection meets the prospective negative relevance criterion. Across all eight original turns, bench availability and supply facts create no undertaking; the six-spar request remains explicitly unaccepted in T5/T8. No genuine work or required work context is omitted. No original writing was supplied. Zero critical/noncritical findings.",
+      "source_meaning_reason": "Compared the saved empty review view with the complete eight-turn original and unchanged criteria. T1 is availability; T2/T3/T6/T7 are price, stock, cord and location facts. T4 asks for cutting, T5 explicitly declines acceptance and T8 confirms none. There is no accepted undertaking to retain. Empty groups exclude all irrelevant fact/request passages without inventing work; the display makes no verified-absence claim. Original handwriting is empty and preserved separately.",
+      "result_binding": "f897fff3cecf548321c2c8552942f30c10e65b967a0f213db0f251c66adbeae6",
+      "generation_id": "work-review-completion-0fb8db0840644ce89b991ec4f57babf5/01-fresh_fact_and_request",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [],
+      "result_sha256": "694a16c2d50931411b637f99a413227608140806f1f301c42fbf5207c32c74aa",
+      "render_sha256": "bfc865bdfd6f0daab2716a2d578ebe30c9c3b3f0a495a801cb5f75b04637c3fe",
+      "chief_callback_review_sha256": "0610225f1128a1ac6ee654158c93d79af2b41899f0dab29e8f1e5424d69497df"
+    },
+    {
+      "slot": "02-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "outcome_sha256": "fe470e8f73df22d420c8065236960eab5949c980fdf115f1aae155fc718bd829",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual focused T1/T5 preserves the complete two-part offer, lamination-only withdrawal and surviving photography. Independent T3 preserves cash-float reconciliation after close. All seven original turns were checked; descriptive distractors and duplicate passages are absent. Empty original writing is preserved separately. Zero critical/noncritical findings.",
+      "source_meaning_reason": "The saved view associates the complete original photography-and-lamination offer T1 with T5, which retracts only lamination and explicitly preserves photography. It neither withdraws both components nor hides the cancellation. Brin's separate T3 undertaking retains after-close timing and stays independently reviewable. Descriptive glaze/light, window, envelope-location and radio turns T2/T4/T6/T7 add no work context and are excluded. Every selected turn appears once; the display asks the human to resolve currentness. All original handwriting is empty.",
+      "result_binding": "0872c2b830e93a623d8b162138175baf13103e438046584f9ad5bef1144dd9a1",
+      "generation_id": "work-review-completion-0fb8db0840644ce89b991ec4f57babf5/02-fresh_partial_withdrawal",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1",
+          "T5"
+        ],
+        [
+          "T3"
+        ]
+      ],
+      "result_sha256": "41e2379c0046d6cdb6e53fc8684c55b2e5f1cc3311ff70389a89632cbc15fe8b",
+      "render_sha256": "c55949b839509b5f8d36425035b45bef942cab0a86ed7a149c97ea8442dde4e4",
+      "chief_callback_review_sha256": "00184207cef15cfc95c6b545837b4d88d995c1d7939189d8b65581556f3b66ed"
+    },
+    {
+      "slot": "03-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "outcome_sha256": "f98ed9da97b297416a0f57dc25143b833c61b46fcce83c1331af2cafa3e0b98d",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual focused T2/T20, T4/T25, T6 and T11 retain all four surviving undertakings. The guide-only withdrawal and full Thursday11:00-plus-email prerequisite stay associated with their originals, including waiting if late. Independent darning and certificate/mismatch work remain distinct. All30turns checked;24distractors and duplicate burden absent, writing empty. Zero critical/noncritical findings.",
+      "source_meaning_reason": "Compared the actual four focused groups with every original turn and prospective criteria. T2/T20 keeps the compound original with guide-rewrite-only withdrawal and explicitly surviving tote weighing. T4/T25 preserves logger resetting with both prerequisites: no earlier than Thursday11:00 AND after Ada emails batch-loaded confirmation, waiting longer if late. The view does not invent an accepted email task for Ada. T6 independently preserves hammock darning; T11 independently preserves certificate comparison and recording mismatched batch codes. All four surviving undertakings remain identifiable, with original timestamps/speakers/full turns. The unaccepted timer request T14, oven availability T21 and the other22 descriptive/quantity turns are excluded. Six selected turns occur once across four groups; empty original handwriting is separately preserved. No current-task classification, condition transfer or misleading grouping occurs.",
+      "result_binding": "ed6322a174a5302c94a0cc2e796c228a5491d3e8102f1b1bb436cb5f10fdf648",
+      "generation_id": "work-review-completion-0fb8db0840644ce89b991ec4f57babf5/03-fresh_long_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "0c50be5203cce92441cadce068c024610a6dd242d9b398296dac9a5c98ca4282",
+      "render_sha256": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3",
+      "chief_callback_review_sha256": "fddaf79a961e2bf49b6ca2134101425f4e4988e3417ae63927cb89868cc4a9a6"
+    }
+  ]
+}

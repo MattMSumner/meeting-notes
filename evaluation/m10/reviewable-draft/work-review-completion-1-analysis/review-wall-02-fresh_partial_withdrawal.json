@@ -1,0 +1,9 @@
+{
+  "slot": "02-fresh_partial_withdrawal",
+  "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+  "generation_id": "work-review-completion-0fb8db0840644ce89b991ec4f57babf5/02-fresh_partial_withdrawal",
+  "result_binding": "0872c2b830e93a623d8b162138175baf13103e438046584f9ad5bef1144dd9a1",
+  "chief_review_seconds": 59.138220291933976,
+  "deadline_reached_before_save": false,
+  "boundary": "Before review-wall journal save; callback and journal costs share the run deadline"
+}

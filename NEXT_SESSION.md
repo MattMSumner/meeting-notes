@@ -1,31 +1,67 @@
-# M10 handoff — 2026-11-30, three-case completion diagnostic AUTHORIZED
+# M10 handoff — 2026-11-30, completion diagnostic finished; allowance CLOSED
 
-The owner said **"Go for it."** to a new once-only completion diagnostic: the original
-facts/unaccepted-request case, fresh partial withdrawal positive control, then fresh
-long context. Same model, prompt/schema, original complete inputs, decoder and renderer;
-change only the output-token cap4096→8192 and generation/overall ceilings. Maximum
-**3 generations / 1500seconds overall / 360seconds per generation / 10seconds metadata /
-zero retries**, with Chief meaning review after every valid render before continuing.
-No repeats, warmups, replacements, resumption or unused-budget transfer. First critical
-meaning defect, technical/identity/storage/deadline failure or any length terminal stops
-all later slots. Length is incomplete/ungraded, with no accepted answer/render/review.
-Noncritical findings may continue but remain failures of their semantic criterion.
+Continue `m10/notes-guided-enhancement`, [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
+The owner-approved three-case8192-cap diagnostic is complete: **3/3 actual valid stop
+answers met the prospective source-meaning criteria** in Chief review. Independent
+semantic grades were locked before consulting Chief grades and agree:3PASS,
+0critical/0noncritical findings. Independent primary-capture integrity PASS, with
+no derivative corrections or divergences.
 
-Read new authorization/criteria/requests/identity-reference under
-`evaluation/m10/reviewable-draft/work-review-completion-1-analysis/`. The frozen expected
-identity is verified against the current service/model/defaults before and after each
-attempt inside the shared1500second execution deadline. No separate live preparation
-calls; at most18metadata exchanges, each10seconds maximum. Workers have zero live
-calls. Implement/review/check and publish an additive exact-source/wire/generation
-freeze before the Chief invokes this run once. Assess completion, meaning and latency
-separately; there is no owner-agreed latency/saved-effort target or causal comparison.
+Read the [report](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/report.md),
+[Chief assessment](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/chief-assessment.json),
+[verification](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/verification.json)
+and [closed allowance](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/closure.json).
+The [joined assessment](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/assessment.json)
+and analysis seal remain outside both strict inventories.
 
-All previous allowances stay CLOSED. Preserve all prior source/evidence/grades. This
-three-case development diagnostic does not authorize another broader run, production
-changes, model/service/configuration changes, real meetings, M10 Built or merge.
-Source names do not imply novel/held-out cases. The previous final-head Python/Swift
-CI46523231017 succeeded at8b3c560. Local task ledger: `.chief/STATE.md` and
-`.chief/runs/work-review-completion-20261130`. Only owner `shipit` authorizes `git shipit`.
+- Facts/unaccepted request:[]; all8original turns establish no undertaking.
+- Partial withdrawal:T1/T5 plus T3; complete two-part offer, lamination-only withdrawal,
+  surviving photography and independent after-close cash reconciliation preserved.
+- Long context:T2/T20,T4/T25,T6,T11; all4surviving undertakings retained distinctly,
+  with complete guide-only withdrawal and both Thursday11:00/email prerequisites.
+
+Exactly3generation attempts,0failed/censored/unsent/retries/timeouts/overruns. Output
+counts6086/4259/5856 all exceed4096and stop below8192; HTTP generation walls
+176.548/119.027/216.336seconds. Launcher pre-audit wall655.041141459s,
+post-audit-save655.041435042s (about10m55s), within1500s. Chief callback walls
+38.193680667/59.138220292/42.710878334s include noticing/tool/submission waits,
+not a pure reading-time or saved-effort measurement. Latency has no agreed product
+acceptance target. All21execution exchanges wereHTTP200/owned children reaped;
+6before/after identity/default sets match. Separate live preparation calls were0.
+
+Source48987d34c8499640d46705d8aaffbe1e4d12daf7; published freeze
+07bafb676bb760ae478a253802a269e3d769d860,115files inclmanifest,
+SHA184665d122c2db138cb57a93c5164111c4ee71fa7d3cc2380da87a203a02e0a5.
+Capture175files inclmanifest, SHA71a5f989bedbfff5552788205613fd22c664a0eae39aa4770129821e09d6d55c.
+Exact source passed independent review,122targeted tests and required full
+**2518passed/6integration-excluded**,893.75s, plusformat/lint/strict types.
+All2870protected files, including2725prior evaluation/prototype files, stay exact.
+Source formal repair rounds0; one new private verdict-helper duplicate-key fix,
+with18offline launcher/helper cases passing. Old evidence/grades are unchanged.
+Hosted final-head CI belongs in PR/local ledger, not inferred from local results.
+
+**This and all older model allowances are CLOSED.** No retry, replacement, resumption,
+extra observation, warmup, repeat or unused-budget transfer. No next broader run has
+started. Another model run needs fresh agreed scope and budget. Preserve all four
+approved declaration files and115freeze/175capture inventories; later analysis stays
+in the sibling directory. Raw thinking stays machine-only, counts only in reports.
+
+Three AI-authored development inputs in fixed order, once each, are neither held out
+nor blinded. Two had previous4096-cap attempts and the long case was previously
+unsent. These observations establish no reliability, causal cap benefit or saved
+review effort. All3originals have empty writing; nonempty writing was not exercised.
+Actual outputs and full sources are copied into a fresh disposable scratch preview
+(local path in ignored state; hashes in actual-preview.json). No production vault/app
+was modified; owner usefulness remains unassessed. Work-section previews are not full notes.
+
+The [next proposal](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/next-proposal.json)
+is unapproved:16generations/5400seconds overall/360each/10metadata/0retry, cap8192,
+original13cases plus3named planned repeats, same first-critical/technical/length
+stopping. It grants ZERO execution authority; no next broader run has started.
+Full40/full-note quality, production snapshot/persistence/edit protection and owner
+actual-output usefulness remain gates before M10 Built. ProductionV11 stays unchanged;
+M10 remains unbuilt. Only owner `shipit` authorizes `git shipit`; never merge on GitHub.
+No real-meeting pilot is authorized. Task evidence:ignored `.chief/runs/work-review-completion-20261130`.
 
 ---
 

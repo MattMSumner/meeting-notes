@@ -1,0 +1,23 @@
+{
+  "format": "completion-actual-disposable-preview-1",
+  "synthetic_only": true,
+  "actual_model_render_copies": 3,
+  "unavailable_notices": 0,
+  "complete_source_notes": 3,
+  "exact_snapshot_copies": 3,
+  "owner_usefulness": "pending; export is not owner assessment",
+  "production_vault_modified": false,
+  "app_opened": false,
+  "files": {
+    "01 actual work review.md": "bfc865bdfd6f0daab2716a2d578ebe30c9c3b3f0a495a801cb5f75b04637c3fe",
+    "01 snapshot.json": "8103b2fce3edaa15a65b5fad05cd740d42fba4b49d8d0fa67e94a33483a81097",
+    "01 source.md": "959629cc51b8c4a599b59b26692fe78579fc56fa5405dfeabdea4324ab2ab342",
+    "02 actual work review.md": "c55949b839509b5f8d36425035b45bef942cab0a86ed7a149c97ea8442dde4e4",
+    "02 snapshot.json": "2953698db977e2917e33f5e1d94910c516072d951a04551d54fdb6d733ab3259",
+    "02 source.md": "fdf81a30827124cd46feca4d2df21e82424d0ccbb7e7e490c4e4a3e06b4a2047",
+    "03 actual work review.md": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3",
+    "03 snapshot.json": "7056a14dce9922d24bd93f27629610b669e460d7801779e9fea21c2e75266462",
+    "03 source.md": "f76034a1feae2bad12c4ca1d0057d5ba5e25ebeddb8f1dd690a015e733e2e19b",
+    "Start here.md": "c917d40b4935ce2c9437704df2ebe6e02396ec0efa526356ab7daf3b36d35504"
+  }
+}

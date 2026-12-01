@@ -1,0 +1,122 @@
+{
+  "format": "broader-8192-next-proposal-1",
+  "status": "PROPOSED_ONLY",
+  "approved": false,
+  "generation_requests_authorized": 0,
+  "reason": "The three-case completion diagnostic produced three criteria passes; broader coverage at the larger cap remains unobserved.",
+  "schedule": [
+    {
+      "slot": "01-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "02-partial_coordination_retracted",
+      "case": "partial_coordination_retracted",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "03-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "04-accepted_status_answer",
+      "case": "accepted_status_answer",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "05-fresh_qualified_timing",
+      "case": "fresh_qualified_timing",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "06-qualified_external_timing",
+      "case": "qualified_external_timing",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "08-additional",
+      "case": "additional",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "09-fresh_full_withdrawal",
+      "case": "fresh_full_withdrawal",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "10-cancellation_with_new_task",
+      "case": "cancellation_with_new_task",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "11-unit_equivalence",
+      "case": "unit_equivalence",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "13-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "planned_repeat": false
+    },
+    {
+      "slot": "14-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 2,
+      "planned_repeat": true
+    },
+    {
+      "slot": "15-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "planned_repeat": true
+    },
+    {
+      "slot": "16-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "planned_repeat": true
+    }
+  ],
+  "proposed_budget": {
+    "generation_requests_maximum": 16,
+    "unique_cases": 13,
+    "overall_seconds": 5400,
+    "per_generation_seconds": 360,
+    "per_metadata_seconds": 10,
+    "retries": 0,
+    "metadata_exchanges_maximum": 96,
+    "warmups": 0,
+    "replacements": 0,
+    "resumption": false,
+    "unused_budget_transfer": false
+  },
+  "model_request": "Same original complete inputs/schema-grounded prompt/model/digest/temp1/thinktrue/streamtrue/context32768/strictdecoder-renderer; cap8192, no seed override. Independently derive/review exact new wires before any later approval-backed freeze.",
+  "stopping": "Required Chief meaning review after every valid saved render. First critical meaning/technical/identity/storage/deadline or ANYlength stops later slots; length incomplete/ungraded. Noncritical findings may continue but fail their criterion.",
+  "limitations": "AI-authored development cases, not held out/blinded; three named planned repeats do not establish reliability. No old budget transfer/regrade, broader acceptance, production/M10 Built or merge.",
+  "prerequisites": "Fresh owner agreement to this scope/budget, reviewed additive collector/profile, exact-source required checks, immutable published freeze. This proposal grants no execution authority."
+}

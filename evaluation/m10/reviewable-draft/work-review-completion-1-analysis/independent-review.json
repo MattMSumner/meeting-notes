@@ -1,0 +1,56 @@
+{
+  "format": "completion-independent-review-normalized-1",
+  "normalization": "Structured from actual final handoff in independent-review.md",
+  "handoff_sha256": "e721a625d38fc092f4e79e1c9d8fe40af27f499f78f61ae313ebc16377f01f95",
+  "private_terminal_sha256": "1c3b9f3668d53b5ac704f10d8975b4af05619ae13f04111f31604067577b5214",
+  "primary_capture_integrity": "PASS",
+  "completion": true,
+  "criteria_pass": 3,
+  "criteria_fail": 0,
+  "critical_findings": 0,
+  "noncritical_findings": 0,
+  "chief_divergences": 0,
+  "grades_locked_before_chief_grade_or_accounting_exposure": true,
+  "blinded": false,
+  "held_out": false,
+  "derivative_corrections_required": 0,
+  "model_requests": 0,
+  "live_metadata_requests": 0,
+  "extra_suites": 0,
+  "edits": 0,
+  "freeze_manifest_sha256": "184665d122c2db138cb57a93c5164111c4ee71fa7d3cc2380da87a203a02e0a5",
+  "capture_manifest_sha256": "71a5f989bedbfff5552788205613fd22c664a0eae39aa4770129821e09d6d55c",
+  "evidence_pins": {
+    "criteria.json": "7d5306a5d21cbfd03eed145363ac1a221bd2cc197d739f41131e6ccc800e9758",
+    "verification.json": "2867d0e9d4377de3e2a5b5a512d01ec8f2c9006648e9fe84295eef13868e343a"
+  },
+  "rows": [
+    {
+      "slot": "01-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0
+    },
+    {
+      "slot": "02-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0
+    },
+    {
+      "slot": "03-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0
+    }
+  ]
+}

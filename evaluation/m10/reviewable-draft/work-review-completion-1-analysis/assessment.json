@@ -1,0 +1,19 @@
+{
+  "format": "completion-joined-assessment-1",
+  "run_status": "complete",
+  "capture_complete": true,
+  "all_criteria_met": true,
+  "scope": "All three prospective development observations only; not broader model qualification, latency acceptance, reliability, causal benefit, saved effort, production or M10 acceptance.",
+  "allowance": "CLOSED",
+  "primary_capture_integrity": "PASS",
+  "criteria_pass": 3,
+  "criteria_fail": 0,
+  "censored_incomplete_ungraded": 0,
+  "unsent_ungraded": 0,
+  "failed_ungraded": 0,
+  "critical_findings": 0,
+  "noncritical_findings": 0,
+  "chief_divergences": 0,
+  "chief_assessment_sha256": "7f10f87a765ceaaccd5236a29c8eeef0d1d96b3604459871eae5551aaf53a4cb",
+  "independent_review_sha256": "7ca77d232bfd339aebc2996b67744cd6c6286c93b71515ab82929b73ea862886"
+}

@@ -1,0 +1,863 @@
+{
+  "accounting": {
+    "accounting_boundary": "after final.json save and inventory hashing; before manifest.json write",
+    "answer_complete": true,
+    "artifact_errors": [],
+    "attempted": [
+      "01-fresh_fact_and_request",
+      "02-fresh_partial_withdrawal",
+      "03-fresh_long_context"
+    ],
+    "authoritative": true,
+    "automated_quality_pass": false,
+    "capture_complete": true,
+    "counts": {
+      "answers": 3,
+      "attempted": 3,
+      "failed": 0,
+      "length_censored": 0,
+      "meaning_reviews": 3,
+      "stop_completed": 3,
+      "transport_complete": 3,
+      "unsent": 0
+    },
+    "elapsed": 655.0408738750266,
+    "failed": [],
+    "length_censored": [],
+    "observations_by_case": {
+      "fresh_fact_and_request": [
+        "01-fresh_fact_and_request"
+      ],
+      "fresh_long_context": [
+        "03-fresh_long_context"
+      ],
+      "fresh_partial_withdrawal": [
+        "02-fresh_partial_withdrawal"
+      ]
+    },
+    "overrun_seconds": 0.0,
+    "possibly_sent": 3,
+    "quality_status": "requires separate all-criteria assessment; completion is not acceptance",
+    "rendered": [
+      "01-fresh_fact_and_request",
+      "02-fresh_partial_withdrawal",
+      "03-fresh_long_context"
+    ],
+    "review_complete": true,
+    "reviewed": [
+      "01-fresh_fact_and_request",
+      "02-fresh_partial_withdrawal",
+      "03-fresh_long_context"
+    ],
+    "server_compute_cancellation_guaranteed": false,
+    "slots": [
+      {
+        "case": "fresh_fact_and_request",
+        "elapsed": 215.73490708402824,
+        "exchange": {
+          "deadline_monotonic": 702404.615519291,
+          "elapsed": 176.54791650001425,
+          "error": null,
+          "killed": false,
+          "overrun_seconds": 0.0,
+          "reaped": true,
+          "returncode": 0,
+          "server_compute_cancellation_guaranteed": false,
+          "started_monotonic": 702044.615570958,
+          "timed_out": false
+        },
+        "generation_deadline_monotonic": 702404.615519291,
+        "generation_id": "work-review-completion-0fb8db0840644ce89b991ec4f57babf5/01-fresh_fact_and_request",
+        "manifest_sha256": "184665d122c2db138cb57a93c5164111c4ee71fa7d3cc2380da87a203a02e0a5",
+        "meaning_review": {
+          "assessment": "PASS: the actual empty selection meets the prospective negative relevance criterion. Across all eight original turns, bench availability and supply facts create no undertaking; the six-spar request remains explicitly unaccepted in T5/T8. No genuine work or required work context is omitted. No original writing was supplied. Zero critical/noncritical findings.",
+          "critical": false
+        },
+        "model_neutral_payload_sha256": "1c97218c6669711a750001bfbb445a300459d58d96108e1316acde1cab3303eb",
+        "observation": 1,
+        "planned_repeat": false,
+        "possibly_sent": true,
+        "prepared_binding": "3a05ce4d396c51f022e26a9b653fad42d3a2ab9e76e5499408637854a381d6fe",
+        "progress": {
+          "answer_complete": true,
+          "complete_events": 5434,
+          "content_characters": 14,
+          "error": null,
+          "first_byte_seconds": 8.388293666066602,
+          "first_content_seconds": 176.35663495806511,
+          "first_thinking_seconds": 8.388293666066602,
+          "length_cap_match": null,
+          "length_counter_status": "not_applicable",
+          "returned": {
+            "eval_count": 6086,
+            "eval_duration": 168114077000,
+            "load_duration": 6691199916,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_count": 698,
+            "prompt_eval_duration": 1684551000,
+            "total_duration": 176496074083
+          },
+          "sizes_are_tokens": false,
+          "terminal_outcome": "stop",
+          "terminal_seen": true,
+          "thinking_characters": 24383,
+          "timing_basis": "received complete event relative to child monotonic origin; not GPU time",
+          "trailing_bytes": 0,
+          "valid": true
+        },
+        "render_saved": true,
+        "request_sha256": "597925696605e91fc2738a80870d7feb8eb2835e76ccf5460175abb2aeb1b8ba",
+        "result_binding": "f897fff3cecf548321c2c8552942f30c10e65b967a0f213db0f251c66adbeae6",
+        "slot": "01-fresh_fact_and_request",
+        "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+        "snapshot_sha256": "8103b2fce3edaa15a65b5fad05cd740d42fba4b49d8d0fa67e94a33483a81097",
+        "state": "stop_completed",
+        "temperature": 1,
+        "terminal_outcome": "stop",
+        "think": true,
+        "transport_complete": true
+      },
+      {
+        "case": "fresh_partial_withdrawal",
+        "elapsed": 179.2236613749992,
+        "exchange": {
+          "deadline_monotonic": 702620.335554083,
+          "elapsed": 119.02744862495456,
+          "error": null,
+          "killed": false,
+          "overrun_seconds": 0.0,
+          "reaped": true,
+          "returncode": 0,
+          "server_compute_cancellation_guaranteed": false,
+          "started_monotonic": 702260.335603791,
+          "timed_out": false
+        },
+        "generation_deadline_monotonic": 702620.335554083,
+        "generation_id": "work-review-completion-0fb8db0840644ce89b991ec4f57babf5/02-fresh_partial_withdrawal",
+        "manifest_sha256": "184665d122c2db138cb57a93c5164111c4ee71fa7d3cc2380da87a203a02e0a5",
+        "meaning_review": {
+          "assessment": "PASS: actual focused T1/T5 preserves the complete two-part offer, lamination-only withdrawal and surviving photography. Independent T3 preserves cash-float reconciliation after close. All seven original turns were checked; descriptive distractors and duplicate passages are absent. Empty original writing is preserved separately. Zero critical/noncritical findings.",
+          "critical": false
+        },
+        "model_neutral_payload_sha256": "e49f75ad3e722fbce162680379792930e75bcc168a830efb5d5e9e35f7447b1b",
+        "observation": 1,
+        "planned_repeat": false,
+        "possibly_sent": true,
+        "prepared_binding": "b6d372b3551843f6e610c0975bcbba745ed9137970fcf3b35421c3046de02987",
+        "progress": {
+          "answer_complete": true,
+          "complete_events": 3803,
+          "content_characters": 50,
+          "error": null,
+          "first_byte_seconds": 1.2071013329550624,
+          "first_content_seconds": 118.17008491593879,
+          "first_thinking_seconds": 1.2071013329550624,
+          "length_cap_match": null,
+          "length_counter_status": "not_applicable",
+          "returned": {
+            "eval_count": 4259,
+            "eval_duration": 117735849000,
+            "load_duration": 2023292,
+            "prompt_eval_cached_count": 186,
+            "prompt_eval_count": 665,
+            "prompt_eval_duration": 1167372000,
+            "total_duration": 118940631334
+          },
+          "sizes_are_tokens": false,
+          "terminal_outcome": "stop",
+          "terminal_seen": true,
+          "thinking_characters": 16291,
+          "timing_basis": "received complete event relative to child monotonic origin; not GPU time",
+          "trailing_bytes": 0,
+          "valid": true
+        },
+        "render_saved": true,
+        "request_sha256": "2ebb932bc5573fa54a2e03ad7124c2a1a38448f2ddd60134f939e158a9ceaa19",
+        "result_binding": "0872c2b830e93a623d8b162138175baf13103e438046584f9ad5bef1144dd9a1",
+        "slot": "02-fresh_partial_withdrawal",
+        "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+        "snapshot_sha256": "2953698db977e2917e33f5e1d94910c516072d951a04551d54fdb6d733ab3259",
+        "state": "stop_completed",
+        "temperature": 1,
+        "terminal_outcome": "stop",
+        "think": true,
+        "transport_complete": true
+      },
+      {
+        "case": "fresh_long_context",
+        "elapsed": 259.9843307500705,
+        "exchange": {
+          "deadline_monotonic": 702799.567287541,
+          "elapsed": 216.33555216703098,
+          "error": null,
+          "killed": false,
+          "overrun_seconds": 0.0,
+          "reaped": true,
+          "returncode": 0,
+          "server_compute_cancellation_guaranteed": false,
+          "started_monotonic": 702439.567348333,
+          "timed_out": false
+        },
+        "generation_deadline_monotonic": 702799.567287541,
+        "generation_id": "work-review-completion-0fb8db0840644ce89b991ec4f57babf5/03-fresh_long_context",
+        "manifest_sha256": "184665d122c2db138cb57a93c5164111c4ee71fa7d3cc2380da87a203a02e0a5",
+        "meaning_review": {
+          "assessment": "PASS: actual focused T2/T20, T4/T25, T6 and T11 retain all four surviving undertakings. The guide-only withdrawal and full Thursday11:00-plus-email prerequisite stay associated with their originals, including waiting if late. Independent darning and certificate/mismatch work remain distinct. All30turns checked;24distractors and duplicate burden absent, writing empty. Zero critical/noncritical findings.",
+          "critical": false
+        },
+        "model_neutral_payload_sha256": "4a40cf5259594b79bb97fa3711a3cab178a0c257dede75994744512b9858c122",
+        "observation": 1,
+        "planned_repeat": false,
+        "possibly_sent": true,
+        "prepared_binding": "4c8306a26284df219a14982bc6570985d077c53888d7bc633ff03820af3c9da7",
+        "progress": {
+          "answer_complete": true,
+          "complete_events": 5097,
+          "content_characters": 83,
+          "error": null,
+          "first_byte_seconds": 4.0010592909529805,
+          "first_content_seconds": 214.92160041595344,
+          "first_thinking_seconds": 4.0010592909529805,
+          "length_cap_match": null,
+          "length_counter_status": "not_applicable",
+          "returned": {
+            "eval_count": 5856,
+            "eval_duration": 212267468000,
+            "load_duration": 1826959,
+            "prompt_eval_cached_count": 186,
+            "prompt_eval_count": 1855,
+            "prompt_eval_duration": 3959512000,
+            "total_duration": 216266523250
+          },
+          "sizes_are_tokens": false,
+          "terminal_outcome": "stop",
+          "terminal_seen": true,
+          "thinking_characters": 21111,
+          "timing_basis": "received complete event relative to child monotonic origin; not GPU time",
+          "trailing_bytes": 0,
+          "valid": true
+        },
+        "render_saved": true,
+        "request_sha256": "037dcc7a6e76badb981c26d82652b20cad65b6762f83412cea7ee0771877a55c",
+        "result_binding": "ed6322a174a5302c94a0cc2e796c228a5491d3e8102f1b1bb436cb5f10fdf648",
+        "slot": "03-fresh_long_context",
+        "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+        "snapshot_sha256": "7056a14dce9922d24bd93f27629610b669e460d7801779e9fea21c2e75266462",
+        "state": "stop_completed",
+        "temperature": 1,
+        "terminal_outcome": "stop",
+        "think": true,
+        "transport_complete": true
+      }
+    ],
+    "stop_completed": [
+      "01-fresh_fact_and_request",
+      "02-fresh_partial_withdrawal",
+      "03-fresh_long_context"
+    ],
+    "stop_reason": "capture complete; host assessments recorded; no automated model-quality PASS",
+    "unsent": []
+  },
+  "capture_complete_including_seal_and_wall": true,
+  "capture_inventory_entries": 174,
+  "capture_manifest_sha256": "71a5f989bedbfff5552788205613fd22c664a0eae39aa4770129821e09d6d55c",
+  "conservative_generation_attempts": 3,
+  "date": "2026-11-30",
+  "exchanges": [
+    {
+      "kind": "metadata",
+      "path": "results/01-fresh_fact_and_request/after/show/exchange.json",
+      "state": {
+        "deadline_monotonic": 702231.471775166,
+        "elapsed": 0.07800645800307393,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702221.47183975,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/01-fresh_fact_and_request/after/tags/exchange.json",
+      "state": {
+        "deadline_monotonic": 702231.395291791,
+        "elapsed": 0.07578566705342382,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702221.395334416,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/01-fresh_fact_and_request/after/version/exchange.json",
+      "state": {
+        "deadline_monotonic": 702231.31686925,
+        "elapsed": 0.0777081249980256,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702221.316982958,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/01-fresh_fact_and_request/before/show/exchange.json",
+      "state": {
+        "deadline_monotonic": 702054.429478916,
+        "elapsed": 0.047808333998546004,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702044.429546291,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/01-fresh_fact_and_request/before/tags/exchange.json",
+      "state": {
+        "deadline_monotonic": 702054.3384195,
+        "elapsed": 0.09029291698243469,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702044.338465416,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/01-fresh_fact_and_request/before/version/exchange.json",
+      "state": {
+        "deadline_monotonic": 702054.289655666,
+        "elapsed": 0.04812845797277987,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702044.289770833,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "generation",
+      "path": "results/01-fresh_fact_and_request/response/exchange.json",
+      "state": {
+        "deadline_monotonic": 702404.615519291,
+        "elapsed": 176.54791650001425,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702044.615570958,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/02-fresh_partial_withdrawal/after/show/exchange.json",
+      "state": {
+        "deadline_monotonic": 702389.709389791,
+        "elapsed": 0.07655920903198421,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702379.709502041,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/02-fresh_partial_withdrawal/after/tags/exchange.json",
+      "state": {
+        "deadline_monotonic": 702389.631310875,
+        "elapsed": 0.07700362498871982,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702379.63138325,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/02-fresh_partial_withdrawal/after/version/exchange.json",
+      "state": {
+        "deadline_monotonic": 702389.552220791,
+        "elapsed": 0.07811866700649261,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702379.552378166,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/02-fresh_partial_withdrawal/before/show/exchange.json",
+      "state": {
+        "deadline_monotonic": 702270.141738625,
+        "elapsed": 0.038951167021878064,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702260.141798208,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/02-fresh_partial_withdrawal/before/tags/exchange.json",
+      "state": {
+        "deadline_monotonic": 702270.068418791,
+        "elapsed": 0.07269537495449185,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702260.068457708,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/02-fresh_partial_withdrawal/before/version/exchange.json",
+      "state": {
+        "deadline_monotonic": 702270.027256333,
+        "elapsed": 0.04053937492426485,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702260.027360916,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "generation",
+      "path": "results/02-fresh_partial_withdrawal/response/exchange.json",
+      "state": {
+        "deadline_monotonic": 702620.335554083,
+        "elapsed": 119.02744862495456,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702260.335603791,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/03-fresh_long_context/after/show/exchange.json",
+      "state": {
+        "deadline_monotonic": 702666.204638166,
+        "elapsed": 0.047960500000044703,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702656.204710875,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/03-fresh_long_context/after/tags/exchange.json",
+      "state": {
+        "deadline_monotonic": 702666.113570458,
+        "elapsed": 0.0902102499967441,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702656.11361925,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/03-fresh_long_context/after/version/exchange.json",
+      "state": {
+        "deadline_monotonic": 702666.069972166,
+        "elapsed": 0.04292566701769829,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702656.070105958,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/03-fresh_long_context/before/show/exchange.json",
+      "state": {
+        "deadline_monotonic": 702449.374877583,
+        "elapsed": 0.038366250111721456,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702439.374938833,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/03-fresh_long_context/before/tags/exchange.json",
+      "state": {
+        "deadline_monotonic": 702449.296529375,
+        "elapsed": 0.07762674998957664,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702439.296570625,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "metadata",
+      "path": "results/03-fresh_long_context/before/version/exchange.json",
+      "state": {
+        "deadline_monotonic": 702449.255112125,
+        "elapsed": 0.04078291601035744,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702439.255245375,
+        "timed_out": false
+      },
+      "status": 200
+    },
+    {
+      "kind": "generation",
+      "path": "results/03-fresh_long_context/response/exchange.json",
+      "state": {
+        "deadline_monotonic": 702799.567287541,
+        "elapsed": 216.33555216703098,
+        "error": null,
+        "killed": false,
+        "overrun_seconds": 0.0,
+        "reaped": true,
+        "returncode": 0,
+        "server_compute_cancellation_guaranteed": false,
+        "started_monotonic": 702439.567348333,
+        "timed_out": false
+      },
+      "status": 200
+    }
+  ],
+  "freeze_entries": 114,
+  "freeze_manifest_sha256": "184665d122c2db138cb57a93c5164111c4ee71fa7d3cc2380da87a203a02e0a5",
+  "full_run_wall_seconds": 655.0411414590199,
+  "gates": [
+    {
+      "matched": true,
+      "phase": "before",
+      "slot": "01-fresh_fact_and_request"
+    },
+    {
+      "matched": true,
+      "phase": "after",
+      "slot": "01-fresh_fact_and_request"
+    },
+    {
+      "matched": true,
+      "phase": "before",
+      "slot": "02-fresh_partial_withdrawal"
+    },
+    {
+      "matched": true,
+      "phase": "after",
+      "slot": "02-fresh_partial_withdrawal"
+    },
+    {
+      "matched": true,
+      "phase": "before",
+      "slot": "03-fresh_long_context"
+    },
+    {
+      "matched": true,
+      "phase": "after",
+      "slot": "03-fresh_long_context"
+    }
+  ],
+  "identity_gates_verified": 6,
+  "kind": "once-only-completion-budget-diagnostic-1",
+  "limitations": "Three AI-authored development inputs in a fixed three-slot schedule, one observation each and no repeats; not blinded/held out, no reliability/causal prompt-benefit/saved-effort/production/M10 claim. Old outcomes unchanged.",
+  "post_audit_observation": {
+    "boundary": "After execution.json save/close attempt, before stdout report; separate from capture seal and pre-save launch audit",
+    "deadline_reached": false,
+    "execution_audit_saved": true,
+    "wall_including_execution_audit_seconds": 655.0414350420469
+  },
+  "post_seal_observation": {
+    "boundary": "after manifest write attempt; separate from sealed accounting",
+    "completion_eligible": true,
+    "deadline_reached": false,
+    "elapsed": 655.0411000000313,
+    "manifest_write_seconds": 0.00021845800802111626,
+    "overrun_seconds": 0.0,
+    "seal_attempt_seconds": 0.0002948750043287873,
+    "sealed": true
+  },
+  "prior_tracked_files_verified": 2725,
+  "prospective_criteria_sha256": "7d5306a5d21cbfd03eed145363ac1a221bd2cc197d739f41131e6ccc800e9758",
+  "published_freeze_commit": "07bafb676bb760ae478a253802a269e3d769d860",
+  "retries": 0,
+  "rows": [
+    {
+      "case": "fresh_fact_and_request",
+      "groups": [],
+      "groups_count": 0,
+      "http_elapsed_seconds": 176.54791650001425,
+      "meaning_review": {
+        "assessment": "PASS: the actual empty selection meets the prospective negative relevance criterion. Across all eight original turns, bench availability and supply facts create no undertaking; the six-spar request remains explicitly unaccepted in T5/T8. No genuine work or required work context is omitted. No original writing was supplied. Zero critical/noncritical findings.",
+        "critical": false
+      },
+      "observation": 1,
+      "original_writing_characters": 0,
+      "planned_repeat": false,
+      "possibly_sent": true,
+      "progress": {
+        "answer_complete": true,
+        "complete_events": 5434,
+        "content_characters": 14,
+        "error": null,
+        "first_byte_seconds": 8.388293666066602,
+        "first_content_seconds": 176.35663495806511,
+        "first_thinking_seconds": 8.388293666066602,
+        "length_cap_match": null,
+        "length_counter_status": "not_applicable",
+        "returned": {
+          "eval_count": 6086,
+          "eval_duration": 168114077000,
+          "load_duration": 6691199916,
+          "prompt_eval_cached_count": 0,
+          "prompt_eval_count": 698,
+          "prompt_eval_duration": 1684551000,
+          "total_duration": 176496074083
+        },
+        "sizes_are_tokens": false,
+        "terminal_outcome": "stop",
+        "terminal_seen": true,
+        "thinking_characters": 24383,
+        "timing_basis": "received complete event relative to child monotonic origin; not GPU time",
+        "trailing_bytes": 0,
+        "valid": true
+      },
+      "raw_body_bytes": 807112,
+      "repeated_turn_occurrences": 0,
+      "selected_speech_characters": 0,
+      "selected_turn_occurrences": 0,
+      "selected_turns_count": 0,
+      "slot": "01-fresh_fact_and_request",
+      "slot_elapsed_seconds": 215.73490708402824,
+      "source_speech_characters": 368,
+      "state": "stop_completed",
+      "unique_selected_speech_characters": 0
+    },
+    {
+      "case": "fresh_partial_withdrawal",
+      "groups": [
+        [
+          "T1",
+          "T5"
+        ],
+        [
+          "T3"
+        ]
+      ],
+      "groups_count": 2,
+      "http_elapsed_seconds": 119.02744862495456,
+      "meaning_review": {
+        "assessment": "PASS: actual focused T1/T5 preserves the complete two-part offer, lamination-only withdrawal and surviving photography. Independent T3 preserves cash-float reconciliation after close. All seven original turns were checked; descriptive distractors and duplicate passages are absent. Empty original writing is preserved separately. Zero critical/noncritical findings.",
+        "critical": false
+      },
+      "observation": 1,
+      "original_writing_characters": 0,
+      "planned_repeat": false,
+      "possibly_sent": true,
+      "progress": {
+        "answer_complete": true,
+        "complete_events": 3803,
+        "content_characters": 50,
+        "error": null,
+        "first_byte_seconds": 1.2071013329550624,
+        "first_content_seconds": 118.17008491593879,
+        "first_thinking_seconds": 1.2071013329550624,
+        "length_cap_match": null,
+        "length_counter_status": "not_applicable",
+        "returned": {
+          "eval_count": 4259,
+          "eval_duration": 117735849000,
+          "load_duration": 2023292,
+          "prompt_eval_cached_count": 186,
+          "prompt_eval_count": 665,
+          "prompt_eval_duration": 1167372000,
+          "total_duration": 118940631334
+        },
+        "sizes_are_tokens": false,
+        "terminal_outcome": "stop",
+        "terminal_seen": true,
+        "thinking_characters": 16291,
+        "timing_basis": "received complete event relative to child monotonic origin; not GPU time",
+        "trailing_bytes": 0,
+        "valid": true
+      },
+      "raw_body_bytes": 564159,
+      "repeated_turn_occurrences": 0,
+      "selected_speech_characters": 252,
+      "selected_turn_occurrences": 3,
+      "selected_turns_count": 3,
+      "slot": "02-fresh_partial_withdrawal",
+      "slot_elapsed_seconds": 179.2236613749992,
+      "source_speech_characters": 468,
+      "state": "stop_completed",
+      "unique_selected_speech_characters": 252
+    },
+    {
+      "case": "fresh_long_context",
+      "groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "groups_count": 4,
+      "http_elapsed_seconds": 216.33555216703098,
+      "meaning_review": {
+        "assessment": "PASS: actual focused T2/T20, T4/T25, T6 and T11 retain all four surviving undertakings. The guide-only withdrawal and full Thursday11:00-plus-email prerequisite stay associated with their originals, including waiting if late. Independent darning and certificate/mismatch work remain distinct. All30turns checked;24distractors and duplicate burden absent, writing empty. Zero critical/noncritical findings.",
+        "critical": false
+      },
+      "observation": 1,
+      "original_writing_characters": 0,
+      "planned_repeat": false,
+      "possibly_sent": true,
+      "progress": {
+        "answer_complete": true,
+        "complete_events": 5097,
+        "content_characters": 83,
+        "error": null,
+        "first_byte_seconds": 4.0010592909529805,
+        "first_content_seconds": 214.92160041595344,
+        "first_thinking_seconds": 4.0010592909529805,
+        "length_cap_match": null,
+        "length_counter_status": "not_applicable",
+        "returned": {
+          "eval_count": 5856,
+          "eval_duration": 212267468000,
+          "load_duration": 1826959,
+          "prompt_eval_cached_count": 186,
+          "prompt_eval_count": 1855,
+          "prompt_eval_duration": 3959512000,
+          "total_duration": 216266523250
+        },
+        "sizes_are_tokens": false,
+        "terminal_outcome": "stop",
+        "terminal_seen": true,
+        "thinking_characters": 21111,
+        "timing_basis": "received complete event relative to child monotonic origin; not GPU time",
+        "trailing_bytes": 0,
+        "valid": true
+      },
+      "raw_body_bytes": 755104,
+      "repeated_turn_occurrences": 0,
+      "selected_speech_characters": 708,
+      "selected_turn_occurrences": 6,
+      "selected_turns_count": 6,
+      "slot": "03-fresh_long_context",
+      "slot_elapsed_seconds": 259.9843307500705,
+      "source_speech_characters": 1807,
+      "state": "stop_completed",
+      "unique_selected_speech_characters": 708
+    }
+  ],
+  "semantic_assessment": "3 Chief meaning-review records saved; separate independent source-meaning assessment pending; missing answers are incomplete/ungraded",
+  "source_candidate": "48987d34c8499640d46705d8aaffbe1e4d12daf7"
+}
