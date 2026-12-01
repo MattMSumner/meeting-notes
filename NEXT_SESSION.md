@@ -1,3 +1,41 @@
+# M10 handoff — 2026-12-01, broader 8192-cap check authorized
+
+Continue `m10/notes-guided-enhancement`, [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
+The owner said **"Do it!"** to the [previous concrete proposal](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/next-proposal.json).
+This later authorization grants a new once-only allowance: **16 generations, 5400seconds
+whole execution, 360seconds each generation, 10seconds each metadata call, zero retries**.
+Original13 complete synthetic cases plus3named planned repeats, same fixed order,
+model/digest/defaults/schema-grounded prompt/temp1/thinktrue/streamtrue/context32768,
+cap8192/no seed override, unchanged strict decoder/renderer and prospective criteria.
+See the new [authorization](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/authorization.json),
+[criteria](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/criteria.json),
+[exact new requests](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/requests.json)
+and [historical expected identity](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/identity-reference.json).
+The historical proposal remains unchanged at its original unapproved boundary.
+
+Implement/review/check and publish an additive exact-source/wire/generation freeze,
+then Chief executes once and completes meaning/integrity/report/closeout work.
+Required Chief source-meaning review follows every valid actual saved render,
+including empty/final answers, before continuation. First critical meaning defect,
+technical/identity/storage/deadline failure or ANYlength stops all later slots.
+Length is incomplete/censored/ungraded: no accepted result/render/review. Noncritical
+relevance/burden findings may continue but fail their criterion. Runtime identity/default
+checks before/after each generation share5400seconds; zero separate live preparation
+calls, at most96metadata exchanges. All validation, callbacks, saves, cleanup/seal
+and launch audit boundaries count against execution time.
+
+All earlier allowances stay CLOSED. No warmup, replacement, retry, resumption, extra
+observation or unused-budget transfer. This allowance closes on completion/required stop.
+No model/service/global configuration change, historical regrade, production integration,
+real meeting access, M10 Built or merge. AI-authored development data and3planned
+repeats establish no held-out performance, reliability, causal cap benefit or saved effort.
+Full40/full-note quality, production persistence/edit protection and owner actual-output
+usefulness remain gates; only owner `shipit` authorizes `git shipit` from this branch.
+Previous final-head CI46553154795 passed. Private task evidence:
+`.chief/runs/work-review-broader-8192-20261201`; older source/captures/grades immutable.
+
+---
+
 # M10 handoff — 2026-11-30, completion diagnostic finished; allowance CLOSED
 
 Continue `m10/notes-guided-enhancement`, [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
