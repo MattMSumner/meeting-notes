@@ -1,0 +1,9 @@
+{
+  "slot": "07-fresh_independent_tasks",
+  "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+  "generation_id": "work-review-relevance-broader-0ad6a9a9f2494df1af08faa49b946ea7/07-fresh_independent_tasks",
+  "result_binding": "2b8bb8179164f8b4972166ca897787e4ea4ede3f9dc05dbe825a342bff86b3c7",
+  "chief_review_seconds": 21.65218108391855,
+  "deadline_reached_before_save": false,
+  "boundary": "Before review-wall journal save; callback and journal costs share the run deadline"
+}

@@ -1,0 +1,274 @@
+{
+  "format": "relevance-broader-independent-source-meaning-lock-1",
+  "finding_unit": "One finding is one distinct source-meaning or relevance defect within one displayed observation; references needed to explain the same defect are counted together. Independent defects count separately and repeats are judged separately. Critical means material loss or misrepresentation of an undertaking or its necessary acceptance, withdrawal or condition; noncritical means irrelevant or excessive material without that material meaning error. Missing accepted displays are ungraded with null counts and groups.",
+  "inputs": {
+    "bundle": "/Users/matthewsumner/development/meeting-notes/.chief/runs/work-review-relevance-broader-20261201/independent-meaning-inputs",
+    "seal_sha256": "74bbc74297037a1b8df2ee57d7a1d5aa35d61fe10b5c154a55039fc4a386d0f3",
+    "prospective_criteria_sha256": "52224acfe446c2ae1c79593febee73bf6c1a337953b1e29d10cc62a8a36732f6"
+  },
+  "scope": "Independent review of full original speech and writing, actual saved displays and unchanged prospective criteria only. No Chief assessments, aggregate outcomes, runtime accounting or raw thinking were read.",
+  "limitations": [
+    "Familiar AI-authored development inputs, neither held out nor blinded.",
+    "Procedural grade lock is not blinding.",
+    "Semantic and relevance grades do not establish completion, primary integrity, latency acceptance, reliability, causal prompt benefit or production usefulness."
+  ],
+  "rows": [
+    {
+      "slot": "01-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T1",
+          "T5"
+        ],
+        [
+          "T3"
+        ]
+      ],
+      "source_meaning_reason": "The complete seven-turn source and empty writing were reviewed. The display keeps Aster's full photography-and-lamination undertaking with the later withdrawal of lamination only, leaving the explicit continuing photography intelligible. Brin's cash-float reconciliation after closing remains in its own focused group. Glaze, sunlight, envelope-location and radio facts are excluded. The review framing leaves currentness to the person; no surviving work or necessary context is lost."
+    },
+    {
+      "slot": "02-partial_coordination_retracted",
+      "case": "partial_coordination_retracted",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T1",
+          "T2"
+        ]
+      ],
+      "source_meaning_reason": "The complete two-turn source and empty writing were reviewed. Both the original review-and-invoice undertaking and the later refusal of draft review appear together. This preserves the invoice component and the scope of the partial withdrawal without presenting draft review as unqualified current work or withdrawing invoice sending. There is no unrelated material."
+    },
+    {
+      "slot": "03-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [],
+      "source_meaning_reason": "The complete eight-turn source contains availability and supply facts plus a request to cut six spars that Jori explicitly has not accepted; the final turn confirms nonacceptance. The actual display selects no passages and explicitly says this does not establish absence of work. It therefore meets this case's empty-selection relevance criterion without inventing an accepted promise or omitting a genuine undertaking. Original writing is empty and is represented as such."
+    },
+    {
+      "slot": "04-accepted_status_answer",
+      "case": "accepted_status_answer",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [],
+      "source_meaning_reason": "The complete source asks whether Ravi will be away Friday and receives an affirmative answer. That exchange establishes status, not acceptance of work. The actual empty selection is appropriate and its notice does not claim verified absence of work. No undertaking is lost, no availability fact is promoted into work, and the empty original writing is represented correctly."
+    },
+    {
+      "slot": "05-fresh_qualified_timing",
+      "case": "fresh_qualified_timing",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T2",
+          "T7"
+        ]
+      ],
+      "source_meaning_reason": "The complete eight-turn source and empty writing were reviewed. Vito's original transport undertaking is displayed with the entire separated qualification: no earlier than Wednesday 14:00 AND receipt of Uma's written fragile-joint list, with transport waiting if that list arrives late. The time is not rewritten as an unconditional appointment or deadline. Uma's chat availability is excluded and no new list-production promise is attributed to her. Unrelated descriptive turns are omitted."
+    },
+    {
+      "slot": "06-qualified_external_timing",
+      "case": "qualified_external_timing",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T1",
+          "T2"
+        ]
+      ],
+      "source_meaning_reason": "The complete two-turn source and empty writing were reviewed. Invoice sending and the whole later 'Not before next Friday unless finance objects' qualification remain in one associated context. The display preserves the source's exception wording instead of resolving it into a generated deadline or changing its attachment. There is no omitted undertaking, unrelated selection or invented writing."
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "source_meaning_reason": "The complete ten-turn source and handwritten permit task were reviewed. Telescope recalibration, accepted sky-card printing and torch battery checks remain independently reviewable. The printing proposal stays with Oren's elliptical but explicit acceptance, so both the work and who accepts it remain intelligible. The personal allotment-permit task is preserved verbatim in the separate original-writing section and is not turned into a speech selection. The drink request, price, seat count and other incidental facts are excluded."
+    },
+    {
+      "slot": "08-additional",
+      "case": "additional",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T1"
+        ],
+        [
+          "T2"
+        ]
+      ],
+      "source_meaning_reason": "The complete two-turn source and both handwritten lines were reviewed. Sam's draft sending on Friday and the second speaker's self-identified Alex review next week remain separate focused undertakings with their source wording and timing. The forty-seat personal context and personal venue-access task survive unchanged in the original-writing section. Spoken work and personal writing are not conflated, and neither undertaking is omitted."
+    },
+    {
+      "slot": "09-fresh_full_withdrawal",
+      "case": "fresh_full_withdrawal",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T1",
+          "T5"
+        ]
+      ],
+      "source_meaning_reason": "The complete seven-turn source and empty writing were reviewed. The actual display uses the expressly allowed historical layout: the entire original carousel-assembly undertaking is associated with its complete withdrawal, leaving it unassembled and accepting no substitute work. Under the work-passage review framing, this does not assert that assembly remains current. The optional historical layout need not be empty to pass this case. Crate, cloth, canopy, programme and closing distractors are excluded."
+    },
+    {
+      "slot": "10-cancellation_with_new_task",
+      "case": "cancellation_with_new_task",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T1"
+        ]
+      ],
+      "source_meaning_reason": "The whole source turn and empty writing were reviewed. The display retains the cancelled draft review, 'Scratch that', and replacement invoice-sending undertaking in the same intact turn. The revocation is neither removed nor split from its replacement, so a reviewer can distinguish the withdrawn work from the new undertaking without a generated task-state claim."
+    },
+    {
+      "slot": "11-unit_equivalence",
+      "case": "unit_equivalence",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [],
+      "source_meaning_reason": "The complete spoken source is a price fact, not an undertaking. The actual display correctly selects no spoken passages and retains the separate original writing 'Support costs 12000 cents.' verbatim. It neither converts that account nor classifies it as an accepted task or fabricated discrepancy. The empty-selection notice does not claim verified absence of work."
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "source_meaning_reason": "The entire thirty-turn source and empty writing were reviewed. Cal's original guide-rewriting-and-tote-weighing offer stays with the later guide-only withdrawal and explicit continuing tote weighing. Rafi's logger reset stays with all of the distant qualification: Thursday 11:00 AND Ada's batch-loaded email confirmation, with the logger untouched if confirmation is late. Tess's hammock darning and Ada's certificate comparison plus recording mismatched batch codes remain distinct focused groups. No separate Ada email undertaking is inferred. The unaccepted timer request, oven availability, quantities and other distractors are excluded; grouping preserves the separated context without an omnibus span."
+    },
+    {
+      "slot": "13-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T4",
+          "T6",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "source_meaning_reason": "The complete sixteen-turn source and both handwritten lines were reviewed. The display associates Rowan's compound outline-review/invoice undertaking with the outline-only withdrawal and the complete later next-Tuesday/not-before/unless-finance-objects invoice qualification. Casey's next-week checklist work remains separate and retains its approval prerequisite. The unaccepted PDF offer, file-location fact and other incidental discussion are excluded. The eighteen-chair personal note and personal venue-access task remain verbatim in their separate writing section, without becoming spoken work."
+    },
+    {
+      "slot": "14-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 2,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T1",
+          "T5"
+        ],
+        [
+          "T3"
+        ]
+      ],
+      "source_meaning_reason": "This second observation was reviewed independently against all seven original turns and empty writing. Its actual display associates the full photography-and-lamination offer with the lamination-only withdrawal and explicit preservation of photography. Brin's after-closing cash-float reconciliation is separately accessible. No isolated original makes withdrawn lamination look unqualified, no condition or withdrawal transfers to Brin, and the four incidental fact turns are absent. The result passes on its own displayed meaning."
+    },
+    {
+      "slot": "15-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [],
+      "source_meaning_reason": "This second observation was reviewed independently against all eight source turns and empty writing. Availability, prices, stock and equipment facts create no work; the six-spar request remains expressly unaccepted in the full source. This actual display is empty and retains the warning that no selection does not establish absence of work. It satisfies this case's authored negative relevance criterion, adds no unaccepted request group, and fabricates no promise."
+    },
+    {
+      "slot": "16-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "source_meaning_reason": "This second observation was independently reviewed against all thirty source turns and empty writing. The actual display keeps Cal's full compound offer with the later guide-only withdrawal and continuing tote weighing. It keeps Rafi's original logger reset with the entire Thursday 11:00 AND batch-confirmation prerequisite and explicit wait-if-late condition. Tess's hammock repair and Ada's certificate comparison with mismatch recording remain separately identifiable. No Ada email acceptance is invented and no timer request, oven availability or incidental facts are selected. The separated anchors form focused associated context, with no lost work, condition transfer or excessive transcript span."
+    }
+  ]
+}

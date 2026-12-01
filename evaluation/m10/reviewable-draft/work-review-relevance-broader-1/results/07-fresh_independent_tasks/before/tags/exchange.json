@@ -1,0 +1,1 @@
+{"deadline_monotonic": 768784.414863708, "elapsed": 0.07183483301196247, "error": null, "killed": false, "overrun_seconds": 0.0, "reaped": true, "returncode": 0, "server_compute_cancellation_guaranteed": false, "started_monotonic": 768774.414911708, "timed_out": false}

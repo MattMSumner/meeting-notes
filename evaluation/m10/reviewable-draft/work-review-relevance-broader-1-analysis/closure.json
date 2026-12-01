@@ -1,0 +1,21 @@
+{
+  "format": "relevance-allowance-closure-1",
+  "owner_message": "do it",
+  "status": "CLOSED",
+  "reason": "capture complete; host assessments recorded; no automated model-quality PASS",
+  "generation_requests_maximum": 16,
+  "generation_requests_possibly_sent": 16,
+  "generations_remaining_authorized": 0,
+  "unused_scheduled_slots": 0,
+  "execution_seconds_maximum": 5400,
+  "execution_seconds_through_post_audit": 2563.918774541933,
+  "retries": 0,
+  "warmups": 0,
+  "planned_repeats": 3,
+  "planned_repeat_attempts": 3,
+  "resumption": false,
+  "replacements": false,
+  "unused_budget_transfer": false,
+  "all_prior_allowances": "CLOSED",
+  "fresh_agreed_scope_required_for_further_model_work": true
+}

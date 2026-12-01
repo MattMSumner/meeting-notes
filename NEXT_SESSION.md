@@ -1,3 +1,68 @@
+# M10 handoff — 2026-12-01, full-suite relevance regression finished; allowance CLOSED
+
+Continue `m10/notes-guided-enhancement`, [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
+The approved regression completed **16/16 strict valid stop answers**, saved renders
+and required Chief reviews. Chief and independently locked source-meaning review each
+recorded **16 PASS, zero critical or noncritical findings**, with no grade, severity,
+finding-count or material source-reason disagreement. Independent primary-capture
+integrity passed with zero findings. All prospective criteria were met for this
+development regression. **M10 remains unbuilt; production V11 is unchanged.**
+
+Read the [report](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/report.md),
+[joined assessment](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/assessment.json),
+[independent review](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/independent-review.md),
+[grade-lock proof](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/independent-grade-lock-proof.json)
+and [closed allowance](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/closure.json).
+
+All thirteen original complete synthetic cases ran once, followed by the three named
+partial-withdrawal, facts/unaccepted-request and long-context repeats. The revised
+prompt is byte-identical to the focused diagnostic. Complete inputs, original writing,
+criteria, schema, decoder/renderer and model settings remain exact. Only the system
+prefix differs from the old 8192-cap requests; the four overlapping wires equal the
+focused run. Sixteen host bindings cover thirteen canonical wires. No historical
+grades or evidence changed.
+
+All sixteen attempts completed: zero failed, censored or unsent. All 112 HTTP exchanges
+returned 200 and owned children were reaped; 96 metadata exchanges produced 32 matching
+before/after identity/default sets. No separate live preparation, warmup, retry,
+replacement, resumption, extra observation or unused transfer occurred. Launcher wall
+was 2563.917950958 seconds; post-audit-save wall was 2563.918774542 seconds (about 42m44),
+within 5400. Generation exchanges took 18.285–241.417 seconds and reported 289–7740
+output tokens, below 8192. Callback waits totalled 664.061 seconds, including noticing,
+tools and submission; they are not pure reading time or saved effort. No latency
+acceptance target exists. The report preserves all four separate accounting boundaries.
+
+Source `3df69a353ca231d86a9580066a8b0cc1c2c1f0e1`; published freeze
+`c2f03fb55b25ed4a81fcc140194b93729fd8bf1d`. Freeze and capture have 171 and 916
+files including manifests; verification counters 170/915 exclude them. Sibling analysis
+has a separate seal. Exact source passed 280 targeted and **3090 unit tests / 6 integration
+tests excluded**, plus format/lint/strict types. Initial failures and raw logs remain
+documented. Source review required zero formal repairs. All 5196 older protected files
+and five S1 source files remain exact. All 317 published-map files were verified after
+the run; this handoff and Plan are intentionally updated afterward.
+
+The actual 14,758-byte independent JSON was locked before Chief or aggregate exposure;
+no semantic revision or terminal-wrap reconstruction occurred. Hosted source-freeze
+CI [46727940544](https://github.com/MattMSumner/meeting-notes/actions/runs/46727940544)
+passed Python and Swift on attempt 1, with zero reruns. Later final-head CI belongs in
+the PR/private ledger, outside the sealed analysis.
+
+A fresh 49-file disposable preview holds sixteen byte-exact actual work-section renders,
+complete source notes and snapshots, plus an index. Its location is in ignored Chief
+state; [export hashes](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/actual-preview.json)
+bind the files. Owner usefulness remains pending; the app and production vault were
+not opened or modified. These are work sections, not complete notes.
+
+**This and every older local-model allowance are CLOSED, with zero calls remaining.**
+Further model or live metadata work needs fresh agreed scope and budget. These familiar
+AI-authored inputs and three repeats establish no held-out performance, reliability,
+causal prompt benefit or saved effort. Full forty-case/complete-note quality,
+persistence/edit protection and owner usefulness remain gates before M10 Built.
+Only owner `shipit` authorizes `git shipit`; no real-meeting pilot or merge is authorized.
+Private evidence: `.chief/runs/work-review-relevance-broader-20261201`.
+
+---
+
 # M10 handoff — 2026-12-01, full-suite relevance regression authorized; not yet run
 
 The owner said **do it** to the proposed unchanged-prompt regression: all original

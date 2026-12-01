@@ -1,0 +1,83 @@
+"""Join separately locked semantic grades after independent primary-capture acceptance."""
+import hashlib
+import json
+from pathlib import Path
+
+root = Path.cwd()
+audit = Path(__file__).parent
+analysis = root / 'evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis'
+load = lambda name: json.loads((analysis / name).read_bytes())
+chief = load('chief-assessment.json')
+independent = load('independent-grade-lock.json')
+lock = load('independent-grade-lock-proof.json')
+verification = load('verification.json')
+primary = json.loads((audit / 'independent-primary-review-accepted.json').read_bytes())
+assert primary['status'] == 'PASS'
+assert lock['before_chief_or_aggregate_exposure'] and not lock['semantic_revision']
+canonical = json.dumps(independent, sort_keys=True, ensure_ascii=False, separators=(',', ':')).encode()
+assert hashlib.sha256(canonical).hexdigest() == lock['canonical_sha256']
+assert lock['reviewer_chief_or_aggregate_exposure_before_lock'] is False
+assert independent['scope'] == lock['reviewer_exposure_attestation']
+assert len(chief['rows']) == len(independent['rows']) == len(verification['rows']) == 16
+
+def h(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+joined = []
+for c, i, actual in zip(chief['rows'], independent['rows'], verification['rows'], strict=True):
+    assert c['slot'] == i['slot'] == actual['slot'] and c['case'] == i['case'] == actual['case']
+    assert i['groups'] == c.get('groups') == actual.get('groups')
+    assert c['observation'] == i['observation'] == actual['observation']
+    joined.append(dict(slot=c['slot'], case=c['case'], observation=c['observation'],
+        actual_groups=actual.get('groups'), chief_grade=c['semantic_grade'],
+        independent_grade=i['semantic_grade'],
+        chief_critical_findings=c['critical_findings'], independent_critical_findings=i['critical_findings'],
+        chief_noncritical_findings=c['noncritical_findings'], independent_noncritical_findings=i['noncritical_findings'],
+        grade_divergence=(c['semantic_grade'] in ('PASS','FAIL') or i['semantic_grade'] in ('PASS','FAIL')) and c['semantic_grade'] != i['semantic_grade'],
+        severity_divergence=bool(c['critical_findings']) != bool(i['critical_findings']),
+        finding_count_difference=(c['critical_findings'], c['noncritical_findings']) != (i['critical_findings'], i['noncritical_findings']),
+        result_sha256=c.get('result_sha256'), render_sha256=c.get('render_sha256')))
+grades = sum(row['grade_divergence'] for row in joined)
+severities = sum(row['severity_divergence'] for row in joined)
+count_differences = sum(row['finding_count_difference'] for row in joined)
+passes = sum(row['semantic_grade'] == 'PASS' for row in independent['rows'])
+critical = sum(row['critical_findings'] or 0 for row in independent['rows'])
+noncritical = sum(row['noncritical_findings'] or 0 for row in independent['rows'])
+all_met = bool(verification['capture_complete_including_seal_and_wall']
+    and chief['all_criteria_met_by_chief'] and passes == 16 and critical == noncritical == 0
+    and primary['status'] == 'PASS' and grades == severities == 0)
+summary = dict(format='relevance-broader-joined-assessment-1', date='2026-12-01',
+    independent_grade_lock_canonical_sha256=lock['canonical_sha256'],
+    independent_grade_lock_saved_at_utc=lock['lock_saved_at_utc'],
+    independent_meaning_before_chief_or_aggregate_exposure=True,
+    independent_primary_capture_integrity='PASS',
+    chief=dict(criteria_pass=chief['criteria_pass'], criteria_fail=chief['criteria_fail'],
+               critical_findings=chief['critical_findings_in_reviewed_answers'],
+               noncritical_findings=chief['noncritical_findings_in_reviewed_answers']),
+    independent=dict(criteria_pass=passes, criteria_fail=sum(row['semantic_grade'] == 'FAIL' for row in independent['rows']), ungraded=sum(row['semantic_grade'] not in ('PASS','FAIL') for row in independent['rows']),
+                     critical_findings=critical, noncritical_findings=noncritical,
+                     finding_unit=independent['finding_unit']),
+    semantic_grade_divergences=grades, severity_divergences=severities,
+    finding_count_differences=count_differences,
+    source_reason_agreement=json.loads((audit / 'source-reason-comparison.json').read_bytes()),
+    capture_complete_including_seal_and_wall=verification['capture_complete_including_seal_and_wall'],
+    all_prospective_criteria_met=all_met, automated_quality_pass=False,
+    chief_rationale_annotation_corrections=0,
+    correction_scope='No correction presumed; any actual recovery or annotation correction must be separately recorded with original evidence, without changing sealed capture or grades.',
+    freeze_manifest_sha256=verification['freeze_manifest_sha256'],
+    capture_manifest_sha256=verification['capture_manifest_sha256'],
+    chief_assessment_sha256=h(analysis / 'chief-assessment.json'),
+    independent_grade_lock_sha256=h(analysis / 'independent-grade-lock.json'),
+    primary_integrity_handoff_sha256=primary['actual_handoff_sha256'],
+    comparisons=joined,
+    limitations=['Thirteen familiar AI-authored development cases once plus three fixed repeats; neither held out nor blinded',
+      'Procedural grade lock and repeated matching selections establish no reliability or causal prompt improvement',
+      'Completion, source-meaning criteria and descriptive latency are separate; no agreed latency/saved-effort target',
+      'No full40/full-note/persistence/edit protection/owner usefulness/production/M10 Built/merge acceptance'],
+    production_changed=False, m10_built=False, allowance='CLOSED', new_local_model_requests=0)
+with (analysis / 'assessment.json').open('x') as out:
+    json.dump(summary, out, indent=2)
+    out.write('\n')
+print(json.dumps(dict(chief_pass=chief['criteria_pass'], independent_pass=passes,
+    grade_divergences=grades, severity_divergences=severities,
+    finding_count_differences=count_differences, all_prospective_criteria_met=all_met)))

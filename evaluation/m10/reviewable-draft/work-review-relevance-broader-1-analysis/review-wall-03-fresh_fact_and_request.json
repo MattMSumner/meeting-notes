@@ -1,0 +1,9 @@
+{
+  "slot": "03-fresh_fact_and_request",
+  "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+  "generation_id": "work-review-relevance-broader-0ad6a9a9f2494df1af08faa49b946ea7/03-fresh_fact_and_request",
+  "result_binding": "42f08b8595de4e9f74c0817d9191ec65629cf9728e973364fe3d0415ffc767ab",
+  "chief_review_seconds": 109.56123524997383,
+  "deadline_reached_before_save": false,
+  "boundary": "Before review-wall journal save; callback and journal costs share the run deadline"
+}

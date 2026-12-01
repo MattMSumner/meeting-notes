@@ -1,0 +1,9 @@
+{
+  "slot": "02-partial_coordination_retracted",
+  "snapshot_id": "28bb22aec3289f904af59b746b6b9e99f9a0f6baa3809e56da172320c0d21a4c",
+  "generation_id": "work-review-relevance-broader-0ad6a9a9f2494df1af08faa49b946ea7/02-partial_coordination_retracted",
+  "result_binding": "0e39b3ea2c0408c19cd023cf6a1023ac39a0fd2e52a72650307f26125a335c43",
+  "chief_review_seconds": 34.831455166917294,
+  "deadline_reached_before_save": false,
+  "boundary": "Before review-wall journal save; callback and journal costs share the run deadline"
+}

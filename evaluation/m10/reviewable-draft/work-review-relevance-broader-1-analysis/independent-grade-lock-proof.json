@@ -1,0 +1,22 @@
+{
+  "format": "relevance-broader-independent-grade-lock-proof-1",
+  "reviewer": "t5b",
+  "authoritative_artifact": "Actual independently authored report file, explicitly authorized before grading per Herdr long-result file handoff; not a Main reconstruction",
+  "original_report_path": "/private/tmp/meeting-notes-relevance-broader-independent-0o8ye3ad/locked.json",
+  "saved_file_sha256": "4a6083bf05a80b5b1d6dececc4e40c3efa4036bdb7bd824197b659458e9b4bda",
+  "actual_report_bytes": 14758,
+  "canonical_sha256": "def961b4a9e5492cf2449c34dbced51ff508ed458bf809f4165dbe405392a2f5",
+  "canonical_definition": "json.dumps(sort_keys=True,ensure_ascii=False,separators=(',',':')).encode('utf-8'), no newline",
+  "lock_saved_at_utc": "2026-12-01T20:33:06.265064+00:00",
+  "before_chief_or_aggregate_exposure": true,
+  "reviewer_chief_or_aggregate_exposure_before_lock": false,
+  "reviewer_exposure_attestation": "Independent review of full original speech and writing, actual saved displays and unchanged prospective criteria only. No Chief assessments, aggregate outcomes, runtime accounting or raw thinking were read.",
+  "semantic_revision": false,
+  "terminal_wrap_recovery_required": false,
+  "report_file_bytes_equal_public_and_private": true,
+  "bundle_seal_sha256": "74bbc74297037a1b8df2ee57d7a1d5aa35d61fe10b5c154a55039fc4a386d0f3",
+  "source_groups_copied_in_actual_order": true,
+  "lock_harness_initial_attempt": "Legacy optional exposure boolean was absent in actual report; first reader raised KeyError before copying/writing. Reader now validates actual scope/ready attestation and records exposure in this proof. Independent object/file unchanged.",
+  "new_model_requests": 0,
+  "new_metadata_requests": 0
+}

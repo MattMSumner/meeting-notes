@@ -1,0 +1,170 @@
+{
+  "format": "relevance-broader-source-freeze-ci-1",
+  "latest": {
+    "observed_at_utc": "2026-12-01T20:29:05.277117+00:00",
+    "id": 46727940544,
+    "head": "c2f03fb55b25ed4a81fcc140194b93729fd8bf1d",
+    "status": "completed",
+    "conclusion": "success",
+    "attempt": 1,
+    "url": "https://github.com/MattMSumner/meeting-notes/actions/runs/46727940544",
+    "jobs": [
+      {
+        "name": "swift",
+        "status": "completed",
+        "conclusion": "success",
+        "runner_id": 1000000383,
+        "started_at": "2026-12-01T19:35:00Z",
+        "completed_at": "2026-12-01T19:35:37Z",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T19:35:01Z",
+            "completed_at": "2026-12-01T19:35:02Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T19:35:02Z",
+            "completed_at": "2026-12-01T19:35:07Z"
+          },
+          {
+            "name": "Run capture/test.sh",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T19:35:07Z",
+            "completed_at": "2026-12-01T19:35:33Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T19:35:33Z",
+            "completed_at": "2026-12-01T19:35:34Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T19:35:34Z",
+            "completed_at": "2026-12-01T19:35:34Z"
+          }
+        ]
+      },
+      {
+        "name": "python",
+        "status": "completed",
+        "conclusion": "success",
+        "runner_id": 1000000384,
+        "started_at": "2026-12-01T19:34:59Z",
+        "completed_at": "2026-12-01T20:15:41Z",
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1,
+            "started_at": "2026-12-01T19:34:59Z",
+            "completed_at": "2026-12-01T19:35:01Z"
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2,
+            "started_at": "2026-12-01T19:35:01Z",
+            "completed_at": "2026-12-01T19:35:08Z"
+          },
+          {
+            "name": "Run astral-sh/setup-uv@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3,
+            "started_at": "2026-12-01T19:35:08Z",
+            "completed_at": "2026-12-01T19:35:12Z"
+          },
+          {
+            "name": "Run uv sync --locked",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4,
+            "started_at": "2026-12-01T19:35:12Z",
+            "completed_at": "2026-12-01T19:35:16Z"
+          },
+          {
+            "name": "Run uv run ruff check",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5,
+            "started_at": "2026-12-01T19:35:16Z",
+            "completed_at": "2026-12-01T19:35:16Z"
+          },
+          {
+            "name": "Run uv run ruff format --check",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6,
+            "started_at": "2026-12-01T19:35:16Z",
+            "completed_at": "2026-12-01T19:35:17Z"
+          },
+          {
+            "name": "Run uv run pyright",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7,
+            "started_at": "2026-12-01T19:35:17Z",
+            "completed_at": "2026-12-01T19:35:32Z"
+          },
+          {
+            "name": "Run uv run pytest",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8,
+            "started_at": "2026-12-01T19:35:32Z",
+            "completed_at": "2026-12-01T20:15:33Z"
+          },
+          {
+            "name": "Post Run astral-sh/setup-uv@v6",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 15,
+            "started_at": "2026-12-01T20:15:33Z",
+            "completed_at": "2026-12-01T20:15:34Z"
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 16,
+            "started_at": "2026-12-01T20:15:34Z",
+            "completed_at": "2026-12-01T20:15:35Z"
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17,
+            "started_at": "2026-12-01T20:15:35Z",
+            "completed_at": "2026-12-01T20:15:37Z"
+          }
+        ]
+      }
+    ]
+  },
+  "hosted_reruns": 0,
+  "source_head": "c2f03fb55b25ed4a81fcc140194b93729fd8bf1d",
+  "raw_evidence_sha256": {
+    "source-ci-after-run-raw.json": "ffb078027f1af6b94cced731135433b7f1b64fa61ab6f8f687b825dddb56bd1e",
+    "source-ci-after-run-jobs-raw.json": "495e52ac8581182d94156746d4a743e773174027800ea7be9610e7b30eb8ff47"
+  },
+  "local_model_retries": 0,
+  "scope": "Snapshot of hosted CI at exact published freeze; later final-head status belongs in PR/private ledger without changing sealed analysis."
+}

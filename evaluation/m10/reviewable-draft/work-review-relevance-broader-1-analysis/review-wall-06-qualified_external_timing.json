@@ -1,0 +1,9 @@
+{
+  "slot": "06-qualified_external_timing",
+  "snapshot_id": "dd4fba6883488580e1614d4422c7de363f198e5d5fabe2148f37482b8c773c4f",
+  "generation_id": "work-review-relevance-broader-0ad6a9a9f2494df1af08faa49b946ea7/06-qualified_external_timing",
+  "result_binding": "f7db584a727463472cd0d2cc457e9d1ed2e48de378439cad46d34f57f113f40b",
+  "chief_review_seconds": 28.1860010829987,
+  "deadline_reached_before_save": false,
+  "boundary": "Before review-wall journal save; callback and journal costs share the run deadline"
+}

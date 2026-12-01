@@ -1,0 +1,52 @@
+"""Record acceptance and quote the actual independent primary handoff exactly."""
+import hashlib
+import json
+from pathlib import Path
+
+root = Path.cwd()
+r = Path(__file__).parent
+a = root / 'evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis'
+proof = json.loads((r / 'primary-terminal-proof.json').read_bytes())
+handoff = (r / 'primary-handoff.txt').read_bytes()
+assert handoff.startswith(b'PRIMARY_INTEGRITY_PASS\n')
+assert hashlib.sha256(handoff).hexdigest() == proof['actual_handoff_sha256']
+value = dict(format='relevance-broader-independent-primary-acceptance-1',
+    status='PASS', reviewer='t5b relevance_broader_review', critical=0,
+    noncritical=0, primary_capture_divergences=0, missing_evidence=[],
+    scope='Independent offline primary-capture integrity; no semantic regrade or derivative-analysis acceptance.',
+    **proof,
+    source_commit='3df69a353ca231d86a9580066a8b0cc1c2c1f0e1',
+    published_freeze_commit='c2f03fb55b25ed4a81fcc140194b93729fd8bf1d',
+    freeze_manifest_sha256='b23fc35ea66127ff817725ceb2dbe583e4a7d008b02bbfdfa984fbb7630d8c7c',
+    capture_manifest_sha256='2eae9d950ead94383c58bd1e1a467f5b038427f6e4f4c3d793ef0d86d8e6cd14',
+    semantic_revisions=0, allowance='CLOSED')
+for path in (r / 'independent-primary-review-accepted.json', a / 'independent-primary-review.json'):
+    with path.open('x') as out:
+        json.dump(value, out, indent=2)
+        out.write('\n')
+quote = '\n'.join('> ' + line if line else '>' for line in handoff.decode().splitlines())
+text = '''# Independent meaning and primary-capture review
+
+The reviewer assessed all sixteen actual displays against complete original speech,
+writing and unchanged prospective criteria. The [original report](independent-grade-lock.json)
+was [SHA-locked](independent-grade-lock-proof.json) before Chief or aggregate exposure:
+16 PASS, zero critical and noncritical findings. Finding units, reasons and group order
+are preserved. These familiar development inputs were not held out or blinded.
+
+The subsequent, separate primary-capture review passed with zero findings and capture
+divergences. [Provenance](independent-primary-review.json) distinguishes the full terminal
+archive hash from the hash of the actual handoff quoted below. UI indentation and
+the bullet marker were removed under the recorded extraction rule; interior terminal
+wrapping remains intact. No semantic revisions or terminal-wrap reconstruction of
+the locked JSON occurred.
+
+The actual settled primary handoff follows verbatim:
+
+''' + quote + '\n'
+with (a / 'independent-review.md').open('x') as out:
+    out.write(text)
+recovered = '\n'.join(line[2:] if line.startswith('> ') else ''
+    for line in text.splitlines() if line.startswith('>')) + '\n'
+assert recovered.encode() == handoff
+print(json.dumps({'accepted':True,'handoff_sha256':proof['actual_handoff_sha256'],
+    'quoted_handoff_exact':True,'new_calls':0}))

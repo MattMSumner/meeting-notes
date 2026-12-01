@@ -1,0 +1,91 @@
+"""Describe actual locked grades, primary accounting and limits without assuming success."""
+import json
+from pathlib import Path
+
+root = Path.cwd()
+audit = Path(__file__).parent
+analysis = root / 'evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis'
+load = lambda name: json.loads((analysis / name).read_bytes())
+v = load('verification.json')
+c = load('chief-assessment.json')
+joined = load('assessment.json')
+engineering = load('engineering-summary.json')
+checks = load('required-checks.json')
+preview = load('actual-preview.json')
+ci = load('ci.json')
+valid = [r for r in v['rows'] if r.get('meaning_review') is not None]
+tokens = [r['progress']['returned']['eval_count'] for r in valid
+          if 'eval_count' in r.get('progress', {}).get('returned', {})]
+walls = [r['http_elapsed_seconds'] for r in v['rows'] if 'http_elapsed_seconds' in r]
+review_walls = [load(p.name)['chief_review_seconds'] for p in sorted(analysis.glob('review-wall-*.json'))]
+unit_summary = next(line for line in reversed((analysis / 'required-unit-tests.log').read_text().splitlines()) if ' passed' in line)
+i = joined['independent']
+complete = v['capture_complete_including_seal_and_wall']
+met = joined['all_prospective_criteria_met']
+
+lines = ['# Full-suite relevance regression — 2026-12-01', '',
+    f"The once-only allowance is **CLOSED**. Capture completion: **{complete}**. "
+    f"Chief reviewed {len(valid)} accepted saved outputs: **{c['criteria_pass']} PASS, {c['criteria_fail']} FAIL**, "
+    f"{c['critical_findings_in_reviewed_answers']} critical and {c['noncritical_findings_in_reviewed_answers']} noncritical findings. "
+    f"Independently locked review recorded **{i['criteria_pass']} PASS, {i['criteria_fail']} FAIL**, "
+    f"{i['critical_findings']} critical and {i['noncritical_findings']} noncritical findings. "
+    f"All prospective criteria met: **{met}**. Independent primary-capture integrity: **{joined['independent_primary_capture_integrity']}**. "
+    'Completion, source-meaning quality and descriptive latency remain separate.', '',
+    'The approved revised prompt is unchanged from the focused diagnostic. All thirteen original complete synthetic snapshots and their original thirteen prospective criteria remain exact. '
+    'Compared with the corresponding historical8192 requests, only the system prompt prefix differs; the appended schema, speech and every other body field remain exact. '
+    'The four overlapping bodies exactly match the focused revised-prompt run. Original model-neutral Prepared packets remain unchanged, while actual wires are separately pinned.', '',
+    'The fixed schedule is all thirteen original cases in their existing order, followed by the named partial-withdrawal, fact/unaccepted-request and long-context repeats. '
+    'Sixteen distinct host bindings cover thirteen canonical wires. Repeat snapshots and wires are identical to their first observation. '
+    'Every accepted output is reviewed independently against its complete original speech and writing; an exact reference layout is not a semantic oracle. '
+    'Missing, failed and censored outputs are ungraded and receive no authored replacement.', '',
+    '| Slot | Actual groups | Chief | Independent | Chief critical / noncritical |',
+    '|---|---|---|---|---|']
+for row, comparison in zip(c['rows'], joined['comparisons'], strict=True):
+    groups = json.dumps(row.get('groups')) if 'groups' in row else 'Unavailable'
+    counts = f"{row['critical_findings']} / {row['noncritical_findings']}" if row['critical_findings'] is not None else 'Ungraded'
+    slot = row['slot']
+    render = analysis.parent / 'work-review-relevance-broader-1/results' / slot / 'work-review.md'
+    label = f"[{slot}](../work-review-relevance-broader-1/results/{slot}/work-review.md)" if render.is_file() else slot
+    lines.append(f"| {label} | `{groups}` | {row['semantic_grade']} | {comparison['independent_grade']} | {counts} |")
+lines += ['',
+    f"[Chief assessment](chief-assessment.json), [independent review](independent-review.md) and [joined assessment](assessment.json) retain original reasons and finding units. "
+    f"There are {joined['semantic_grade_divergences']} grade divergences, {joined['severity_divergences']} severity divergences and {joined['finding_count_differences']} finding-count differences. "
+    'Independent grades were locked before Chief or aggregate exposure; [lock proof](independent-grade-lock-proof.json) preserves the actual emission and recovery details, if any. '
+    'Historical grades and sealed evidence are unchanged.', '',
+    f"The [verification](verification.json) records {v['conservative_generation_attempts']} conservative generation attempts, {len(v['exchanges'])} HTTP exchanges and {len(v['gates'])} matching before/after identity/default sets. "
+    f"Chief accounting has {c['censored_ungraded']} censored, {c['failed_ungraded']} failed and {c['unsent_ungraded']} unsent ungraded slots. "
+    'The [closure](closure.json) leaves zero calls authorized. No retries, warmups, replacements, resumption, extra observations, separate live preparation or unused-budget transfer occurred. '
+    'The pinned runner and primary inventory support task-call accounting; no service-wide out-of-band audit is claimed.', '',
+    'Limits:16 generation requests/5400 seconds shared/360 per generation/10 per metadata/0 retries, cap8192. '
+    'Model/digest/version/defaults, temperature1/think/stream/context32768/no seed are unchanged. '
+    'First critical meaning or technical/identity/storage/deadline failure or ANY length stops later slots; noncritical findings may continue but fail the criterion. '
+    'A length answer is censored/incomplete/ungraded even when its content parses or counters look acceptable.', '',
+    f"Launcher pre-audit wall: {v['full_run_wall_seconds']:.9f}s. Post-audit-save wall: {v['post_audit_observation']['wall_including_execution_audit_seconds']:.9f}s. "
+    f"Authoritative pre-write accounting wall: {v['accounting']['elapsed']:.9f}s; post-seal wall: {v['post_seal_observation']['elapsed']:.9f}s. "
+    'These boundaries remain separate; the sealed accounting is not rewritten after the manifest save.']
+if walls:
+    lines.append(f"Generation HTTP walls: {min(walls):.3f}–{max(walls):.3f}s.")
+if tokens:
+    lines.append(f"Reported output counts for reviewed answers: {min(tokens)}–{max(tokens)} tokens. Missing counters are not invented; characters are not tokens.")
+if review_walls:
+    lines.append(f"Chief callback waits: {min(review_walls):.3f}–{max(review_walls):.3f}s; total {sum(review_walls):.3f}s, including noticing/tool/submission costs. These are not pure reading time or saved effort.")
+lines += ['There is no agreed latency or saved-effort acceptance target. Raw thinking remains machine-only and was not used for semantic review.', '',
+    f"Exact-source independent review passed with {engineering['source_formal_repair_rounds']} formal repairs. Targeted checks: {engineering['targeted_tests_passed']} passed in {engineering['targeted_test_seconds']}s. "
+    f"Required exact-source unit suite: `{unit_summary.strip('= ').strip()}`. Format/lint/strict types passed; all {checks['protected_files']} protected files stayed exact. "
+    'Actual initial attempts and repairs are documented in [engineering evidence](engineering-summary.json), with original logs retained. No unchanged full suite was repeated.', '',
+    f"Source `{v['source_candidate']}`; published freeze `{v['published_freeze_commit']}`. "
+    f"Freeze SHA256 `{v['freeze_manifest_sha256']}`; capture SHA256 `{v['capture_manifest_sha256']}`. "
+    f"The strict freeze has {v['freeze_entries']+1} files and capture has {v['capture_inventory_entries']+1}, including manifests. Verification counters exclude those manifests. "
+    'Sibling analysis has a separate seal and does not alter either primary inventory.', '',
+    f"A fresh scratch preview contains {preview['actual_model_render_copies']} byte-exact saved actual renders, {preview['unavailable_notices']} unavailable notices, "
+    f"{preview['complete_source_notes']} complete original source notes and {preview['exact_snapshot_copies']} exact snapshots. [Export hashes](actual-preview.json) bind these files. "
+    'These are work sections, not complete notes. The app and production vault were not opened or modified; owner usefulness remains unassessed.', '',
+    f"Hosted source-freeze CI {ci.get('latest', ci).get('id')} snapshot: `{ci.get('latest', ci).get('status')}` / `{ci.get('latest', ci).get('conclusion') or 'pending'}`, attempt {ci.get('latest', ci).get('attempt')}, hosted reruns {ci.get('hosted_reruns',0)}. "
+    '[CI evidence](ci.json) retains the exact head, jobs and attempt. Later final-head status belongs in the PR/private ledger, without revising sealed analysis.', '',
+    'These are familiar AI-authored development inputs, neither held out nor blinded. A procedural grade lock does not create blinding. '
+    'Three planned repeats establish no reliability, causal prompt improvement or saved effort, and no concurrent old-prompt arm ran. '
+    'Production V11 is unchanged; M10 remains unbuilt. Full forty-case/complete-note quality, persistence/edit protection and owner usefulness remain separate gates. '
+    'No real meetings or merge are authorized. Only owner `shipit` authorizes the merge workflow. Further model work requires fresh agreed scope and budget.', '']
+with (analysis / 'report.md').open('x') as out:
+    out.write('\n'.join(lines))
+print(json.dumps({'report_written': True, 'capture_complete': complete, 'all_criteria_met': met, 'new_calls': 0}))
