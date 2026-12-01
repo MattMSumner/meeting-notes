@@ -2246,3 +2246,40 @@ and seal share5400s. Every older allowance remains CLOSED and sealed evidence ex
 This development regression grants no historical regrade, reliability/causal claim,
 full40/full-note/owner-usefulness/persistence acceptance, real-meeting pilot, production
 or service changes, M10 Built or merge. Only ownershipit authorizes merging.
+
+
+**Full-suite relevance regression finished (2026-12-01; M10 remains unbuilt).**
+The unchanged revised prompt completed 16/16 strict valid stop answers, saved renders
+and mandatory Chief reviews. Chief and independently locked source-meaning review each
+recorded 16 PASS with zero critical/noncritical findings; no grade, severity, count or
+material source-reason disagreement. Independent primary-capture integrity passed.
+All prospective development criteria were met. See the
+[report](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/report.md)
+and [joined assessment](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/assessment.json).
+
+All thirteen original complete synthetic cases ran once, then three named repeats.
+Inputs, writing, original criteria, focused revised prompt, schema, model settings and
+decoder/renderer remain exact. Sixteen host bindings cover thirteen canonical wires;
+only the system prefix differs from old 8192-cap requests. No historical regrade.
+All 16 attempts completed, with zero failed/censored/unsent, retries or extra preparation.
+All 112 HTTP exchanges returned 200; 96 metadata exchanges produced 32 matching identity
+sets. Launcher wall was 2563.917950958 seconds; post-audit-save wall 2563.918774542 seconds,
+within 5400. Generation walls were 18.285–241.417 seconds, reported output 289–7740 tokens.
+Callback waits totalled 664.061 seconds including operational costs, not pure reading
+or saved effort. No latency target exists.
+
+Source 3df69a3 / published freeze c2f03fb; freeze 171 and capture 916 files including
+manifests. Exact source passed 280 targeted and 3090 unit tests (6 excluded), plus
+format/lint/strict types. Initial failures and raw logs are retained; formal source
+repairs were zero. All 5196 older protected files and five S1 source files remain exact.
+All 317 published-map files were verified after the run, before the handoff/Plan updates.
+Independent actual JSON was locked before Chief exposure without semantic revision or
+terminal-wrap reconstruction. Source CI 46727940544 passed Python/Swift on attempt 1;
+later final-head status stays in the PR/private ledger, outside sealed analysis.
+
+A fresh 49-file preview holds sixteen actual renders, full originals, exact snapshots
+and an index. Owner usefulness is pending; app/vault untouched. Familiar development
+inputs and three repeats establish no reliability, causal benefit or saved effort.
+This and all older allowances are CLOSED with zero remaining. Full forty-case/complete-note
+quality, persistence/edit protection, owner usefulness, M10 Built and owner `shipit`
+remain gates. Production V11 is unchanged; no new model work, real meetings or merge.
