@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "reviewer": "t54",
+  "phase": "Final unsealed analysis/doc derivatives",
+  "closed_provenance_findings": 1,
+  "remaining_findings": 0,
+  "source_formal_repairs": 0,
+  "semantic_revisions": 0,
+  "assessment_sha256": "a387beb7259b0ec797a6c8220699c38350ff9e72b3a1e15e92e3c56e3fdcf0bb",
+  "report_sha256": "b4d57b74e053339a5db601d08f684473ec659c23d5bf11a2308a1bf845ab5f72",
+  "terminal_archive": ".chief/results/work-review-relevance-final-analysis-20261201.txt",
+  "terminal_sha256": "de259da7203b1f1ababb7b0a2a94ebe13978bfac28e35cd6060d0ee6a3065336",
+  "source_capture_declarations_locked_grades_unchanged": true,
+  "local_model_requests": 0,
+  "live_metadata_requests": 0
+}

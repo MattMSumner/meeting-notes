@@ -1,0 +1,26 @@
+"""Offline Chief assessment and closure from actual primary evidence and authored reviews."""
+import hashlib,json
+from pathlib import Path
+root=Path.cwd();r=Path(__file__).parent;a=root/'evaluation/m10/reviewable-draft/work-review-relevance-1-analysis';o=a.parent/'work-review-relevance-1';v=json.loads((a/'verification.json').read_text());frozen=json.loads((r/'freeze.json').read_text())
+def h(p):return hashlib.sha256(p.read_bytes()).hexdigest()
+def save(name,value):
+ with (a/name).open('x') as out:json.dump(value,out,indent=2,ensure_ascii=False);out.write('\n')
+rows=[]
+for row in v['rows']:
+ slot=row['slot'];d=o/'results'/slot;outcome=json.loads((d/'outcome.json').read_text());x=dict(slot=slot,case=row['case'],observation=row['observation'],planned_repeat=row['planned_repeat'],state=row['state'],snapshot_id=outcome['snapshot_id'],outcome_sha256=h(d/'outcome.json'),semantic_grade='ungraded',critical_findings=None,noncritical_findings=None)
+ if (d/'meaning-review.json').exists():
+  human=json.loads((r/('meaning-'+slot+'.json')).read_text());callback=json.loads((d/'meaning-review.json').read_text());assert callback=={k:human[k] for k in ('critical','assessment')};result=json.loads((d/'result.json').read_text())
+  assert human['result_binding']==result['binding'] and human['result_sha256']==h(d/'result.json') and human['render_sha256']==h(d/'work-review.md')
+  x.update({k:human[k] for k in ('semantic_grade','critical_findings','noncritical_findings','assessment','source_meaning_reason','result_binding','generation_id','complete_original_speech_reviewed','complete_original_writing_reviewed')});x.update(groups=row['groups'],result_sha256=h(d/'result.json'),render_sha256=h(d/'work-review.md'),chief_callback_review_sha256=h(d/'meaning-review.json'))
+ elif row['state']=='censored_length':x.update(semantic_grade='incomplete_ungraded',assessment='Any length is incomplete/ungraded. No accepted answer/render/review and no meaning grade, regardless of counter or parseability.')
+ elif row['state']=='unsent':x.update(semantic_grade='unsent_ungraded',assessment='Not sent after the required stop; no observation or semantic grade.')
+ else:x.update(semantic_grade='failed_ungraded',assessment='Technical/integrity/deadline failure. See primary outcome; no invented semantic verdict.')
+ rows.append(x)
+reviewed=[x for x in rows if x['semantic_grade'] in ('PASS','FAIL')];passed=sum(x['semantic_grade']=='PASS' for x in rows);failed=sum(x['semantic_grade']=='FAIL' for x in rows);complete=v['capture_complete_including_seal_and_wall']
+summary=dict(format='relevance-chief-source-meaning-assessment-1',date='2026-12-01',freeze_manifest_sha256=frozen['manifest_sha256'],capture_manifest_sha256=v['capture_manifest_sha256'],criteria_sha256=v['prospective_criteria_sha256'],review_basis='Actual valid saved renders compared against complete immutable originals and prospective criteria; manually authored Chief decisions, not raw thinking or automated reference matching.',run_status='complete' if complete else 'incomplete',capture_complete=complete,all_criteria_met_by_chief=bool(complete and passed==12 and failed==0),valid_answers_reviewed=len(reviewed),criteria_pass=passed,criteria_fail=failed,censored_ungraded=sum(x['semantic_grade']=='incomplete_ungraded' for x in rows),unsent_ungraded=sum(x['semantic_grade']=='unsent_ungraded' for x in rows),failed_ungraded=sum(x['semantic_grade']=='failed_ungraded' for x in rows),critical_findings_in_reviewed_answers=sum(x['critical_findings'] for x in reviewed),noncritical_findings_in_reviewed_answers=sum(x['noncritical_findings'] for x in reviewed),quality_scope='These actual reviewed development observations only. Completion and callback critical:false never imply quality, reliability, saved effort or production/M10 acceptance.',rows=rows)
+save('chief-assessment.json',summary)
+save('closure.json',dict(format='relevance-allowance-closure-1',owner_message='do it',status='CLOSED',reason=v['accounting']['stop_reason'],generation_requests_maximum=12,generation_requests_possibly_sent=v['conservative_generation_attempts'],generations_remaining_authorized=0,unused_scheduled_slots=len(v['accounting']['unsent']),execution_seconds_maximum=3600,execution_seconds_through_post_audit=v['post_audit_observation']['wall_including_execution_audit_seconds'],retries=0,warmups=0,planned_repeats=8,planned_repeat_attempts=sum(bool(x["planned_repeat"] and x["possibly_sent"]) for x in v["rows"]),resumption=False,replacements=False,unused_budget_transfer=False,all_prior_allowances='CLOSED',fresh_agreed_scope_required_for_further_model_work=True))
+for path in [r/'audit.py',r/'record_outcome.py',*sorted(r.glob('review-wall-*.json'))]:
+ name={'audit.py':'audit-script.txt','record_outcome.py':'assessment-script.txt'}.get(path.name,path.name)
+ with (a/name).open('xb') as out:out.write(path.read_bytes())
+print(json.dumps({k:summary[k] for k in ('run_status','criteria_pass','criteria_fail','censored_ungraded','unsent_ungraded','critical_findings_in_reviewed_answers','noncritical_findings_in_reviewed_answers')}))

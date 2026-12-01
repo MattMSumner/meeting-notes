@@ -1,0 +1,15 @@
+{
+  "slot": "04-fresh_long_context",
+  "before": "the other24 irrelevant turns",
+  "after": "the remaining irrelevant turns",
+  "reason": "There are24 irrelevant turns in total, including already namedT14/T21; remove the ambiguous extra-count wording in the separate full rationale.",
+  "original_authored_decision_preserved": true,
+  "original_meaning_record_preserved": true,
+  "actual_callback_verdict_unchanged": true,
+  "grade_unchanged": true,
+  "critical_noncritical_counts_unchanged": true,
+  "source_capture_unchanged": true,
+  "source_repair": false,
+  "original_record_sha256": "ee677ce62e3c30eb610416bd6c1d8bfc315f4a7851e3c90bc3b80350193acf91",
+  "corrected_record_sha256": "a40d42daa9d476a4541e04d26842d0fe8b4c9d5feb2e0041e5db320b57a0fcf2"
+}

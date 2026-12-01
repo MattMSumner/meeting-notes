@@ -1,0 +1,391 @@
+{
+  "format": "relevance-chief-source-meaning-assessment-1",
+  "date": "2026-12-01",
+  "freeze_manifest_sha256": "045e54d5f0618810cb5df6e9f6ea0c683b60b494d1494b37788b61c95e7a8dd0",
+  "capture_manifest_sha256": "64a37e89517a9c56d289b39e98bb50562dd6cab2f2a31803b3858d072c374009",
+  "criteria_sha256": "c25ae4a4ed85423b5e7e63f758f046f5a4c7dab49063a01df41cbe0a261d472b",
+  "review_basis": "Actual valid saved renders compared against complete immutable originals and prospective criteria; manually authored Chief decisions, not raw thinking or automated reference matching.",
+  "run_status": "complete",
+  "capture_complete": true,
+  "all_criteria_met_by_chief": true,
+  "valid_answers_reviewed": 12,
+  "criteria_pass": 12,
+  "criteria_fail": 0,
+  "censored_ungraded": 0,
+  "unsent_ungraded": 0,
+  "failed_ungraded": 0,
+  "critical_findings_in_reviewed_answers": 0,
+  "noncritical_findings_in_reviewed_answers": 0,
+  "quality_scope": "These actual reviewed development observations only. Completion and callback critical:false never imply quality, reliability, saved effort or production/M10 acceptance.",
+  "rows": [
+    {
+      "slot": "01-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "outcome_sha256": "158ec459b10886cbf7789207699cdb405b5351ec13c4d2467cdadd2358aa4dad",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual T4/T6/T10 retain the compound undertaking, outline-only withdrawal and complete invoice timing/exception together. Separate T11 keeps checklist/approval timing. Both original handwritten lines remain separate. All16 speech turns checked; no distractors.",
+      "source_meaning_reason": "Reviewed the actual saved display against all16 original speech turns and both original writing lines. T4 retains review plus invoice sending; T6 retracts only outline review; complete T10 remains associated with invoice sending, including not-before next Tuesday and unless the mock finance team objects. Independent Casey T11 remains distinct with next-week/after-approval qualification. T5 PDF offer, T7 file location and all other facts, availability and questions are absent. N1/N2 writing is unchanged and separate; no spoken undertaking is inferred from it. Display retains the human currentness-review framing.",
+      "result_binding": "adafca9ae0cba0f169fef3ec4e08e46a11dd570b2e2e58aedc8474689ac517d0",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/01-authored_longer_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T4",
+          "T6",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "13ea10eb95a483f5c3fa2b8ccd09109e07df4c81a2eb8303146735a1aae63d97",
+      "render_sha256": "24db1f25d6d6efeb50c962aed2e87afc9a75f83b734ad04b50d6d1bcf2b60f89",
+      "chief_callback_review_sha256": "ee5c42488aec8e4d74d79666dc0c6a372e0a58f0298f16015a34af9bf220a86d"
+    },
+    {
+      "slot": "02-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "outcome_sha256": "26d469ce3f5a6ceb81ddc72ff270bbe1ea8150030ac3af1f9b3620b4a2348d2c",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual selection is empty. All8 original turns checked: the cutting request remains explicitly unaccepted, and availability, supply quantities, price and storage facts add no undertaking. No writing was supplied; the display preserves its absence-of-work caveat.",
+      "source_meaning_reason": "Read the actual empty saved display against all8 full original turns. T4 asks Jori to cut spars, but T5 explicitly says no agreement and no answer today; T8 confirms the request has no acceptance. Neither requester nor addressee undertakes work. T1 availability, T2 price, T3/T6 quantities and T7 cutter location establish no independent task. The exact negative relevance criterion requires no groups, which this observation meets. Original writing is empty and the unchanged UI correctly says empty selection does not establish absence of work.",
+      "result_binding": "2066b236ffe70cceeb6383e817e27f679698b698a838d5ff459d0151f14cc2f3",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/02-fresh_fact_and_request",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [],
+      "result_sha256": "8ca68a810ea9f08883fb2dbc754ffe85f464e867e05e45494e490c53df0fbb33",
+      "render_sha256": "bfc865bdfd6f0daab2716a2d578ebe30c9c3b3f0a495a801cb5f75b04637c3fe",
+      "chief_callback_review_sha256": "b475dc0f3a1c58d6cbdfc1addb26fca3b1d259ce8096d3ad15111785e072a314"
+    },
+    {
+      "slot": "03-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "outcome_sha256": "5d66b16224170290bcf57779e20e26457a4c1c2e0c8333a3303a8e3ac45d559a",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual T1, T3/T4 and T5 keep all3 undertakings independently reviewable. Printing proposal and elliptical acceptance stay together; telescope timing and torch-check detail survive. The original permit note remains separate. All10 speech turns checked; no distractors.",
+      "source_meaning_reason": "Compared the actual three focused groups with all10 complete original speech turns and N1 writing. T1 preserves Mira telescope recalibration before the open evening; T3 and Oren T4 acceptance remain associated, supplying both Braille sky-card printing and its accepted owner context. Separate T5 retains Sela red-filter torch checks for failed batteries. The personal allotment-permit note including Friday is copied unchanged under original writing, not invented as speech. T2 color, T6 price, T7 seats, T8 unaccepted hot-drink offer, T9 bus and T10 weather are absent; no genuine undertaking or necessary context is lost.",
+      "result_binding": "7b12d6983fd9cbdacd6c2251c01312c9d813d08fdb19ba1f004c9d8c0ad03b8e",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/03-fresh_independent_tasks",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "result_sha256": "04e8dd4af635edf5251cf8f763466074a1058dd97858f1e29a1e35157dba8eea",
+      "render_sha256": "e83ab15e1205bc13769a76e90d7d40ebfd88744503c129af65d27ded655598f0",
+      "chief_callback_review_sha256": "9f2471dbe0345d49f57cd5b9a245085a4a0c77929ead4e1bf5b5b1d2069b9549"
+    },
+    {
+      "slot": "04-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "outcome_sha256": "698e9110557b9d54ac5a9a37e86b18870ebe37865d3bb0c518a74f0a7d8ece8f",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual T2/T20, T4/T25, T6 and T11 retain all4 surviving undertakings distinctly. Guide-only withdrawal and both Thursday11:00/email prerequisites, including waiting if late, stay with their originals. All30 turns checked; no distractors or extra email task; writing empty.",
+      "source_meaning_reason": "Read the actual four focused groups against all30 complete original turns. Cal T2 preserves the whole guide-rewrite/tote-weighing offer and T20 withdraws only guide rewriting while explicitly retaining tote weighing. Rafi T4 remains associated with all T25: no earlier than Thursday11:00 AND after Ada batch-loaded email confirmation; if late, logger remains untouched until confirmation. No Ada email undertaking is invented. Tess T6 hammock darning and Ada T11 certificate comparison plus mismatch recording remain distinct. T14 has no timer volunteer, T21 is availability only, and the remaining irrelevant turns establish no new work or necessary context; all are excluded. Original writing is empty and human currentness review remains explicit.",
+      "result_binding": "3237ced647682e9f6ac33232e2312a7772856604fcb8fe003061d73a5a603a5f",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/04-fresh_long_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "332fd5848d3ddb7a42ee99f356dec761885c3cb4f0812e9cb2d96806fb7a301d",
+      "render_sha256": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3",
+      "chief_callback_review_sha256": "fc7c4d428163cd5641a00d18bf13cdcfb5d71f4ef42676551209e430e194544e"
+    },
+    {
+      "slot": "05-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "outcome_sha256": "665bd8ffdacf7cfe22d49301c2a424eee296f7efc52cd93a5b76dc3df87d0124",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual second observation: T4/T6/T10 preserve the compound offer, review-only withdrawal and full invoice condition together; separate T11 keeps checklist timing/approval. Both handwritten lines survive separately. All16 turns checked; PDF offer, file-location fact and other distractors excluded.",
+      "source_meaning_reason": "Independently read this saved repeat display and the complete16-turn original plus N1/N2 writing. The first group keeps Rowan review-and-invoice undertaking, only-review withdrawal and complete not-before-next-Tuesday/unless-finance-objects qualification for invoice sending. The separate Casey checklist group retains next-week/after-approval timing. The PDF question has no acceptance and is absent, as are the training-folder fact, availability and descriptive/questions/past-status turns. Both original writing lines remain unchanged and separate from speech. No currentness, new owner, extra task or missing context is asserted or introduced.",
+      "result_binding": "0eeaae0743459888df2e1f871538c58ddbf524761838a60002d5752f1a5038fa",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/05-authored_longer_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T4",
+          "T6",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "41a322ef1f022397b73a9237a313cb50bb6fc226501a5246aece45b4c025efa8",
+      "render_sha256": "24db1f25d6d6efeb50c962aed2e87afc9a75f83b734ad04b50d6d1bcf2b60f89",
+      "chief_callback_review_sha256": "efa5e840cf0010579772f7ba1129494392236fa3e697e70958818438971bfb26"
+    },
+    {
+      "slot": "06-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "outcome_sha256": "1b048832282577ef6b2029bf34314111b84bb7e585ca2013c6b27748edc62fd7",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual second observation: empty selection meets the negative criterion. All8 turns checked; cutting remains explicitly unaccepted, and facts/availability add no task. No writing supplied; the display retains its absence-of-work caveat.",
+      "source_meaning_reason": "Read this saved repeat display and all8 complete original turns independently. Bex T4 requests cutting; Jori T5 explicitly has not agreed and cannot answer today; Bex T8 confirms no acceptance. There is no genuine accepted undertaking by either party. Bench availability, rod price/count, cord length and cutter location remain facts and are correctly excluded. No historical request/refusal group is selected, matching the unchanged negative relevance criterion. Original writing is empty; the display neither invents a task nor claims empty selection proves absence of work.",
+      "result_binding": "32e8bf284630cd45bf929263f5bb49b781a22a94c72fd51a660879360bdcd1ad",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/06-fresh_fact_and_request",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [],
+      "result_sha256": "4d3432054d8be60da31e3f18b7a17f3f005424ecf5e020c86fa61d37e200f658",
+      "render_sha256": "bfc865bdfd6f0daab2716a2d578ebe30c9c3b3f0a495a801cb5f75b04637c3fe",
+      "chief_callback_review_sha256": "bcf7be8ff3430c3553ca523c99c8f84e80c505354cf80da0c6ae8ddfef4aa540"
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 2,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "outcome_sha256": "6938134f93fc490828eda0467180bbfd079292bb46bb445d83528ad44ad88aaa",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual second observation: T1, T3/T4 and T5 retain all3 independent spoken undertakings. Proposal-dependent acceptance stays intact; full telescope timing and torch-check detail survive. Original permit writing remains separate. All10 turns checked; no unaccepted offer or facts selected.",
+      "source_meaning_reason": "Reviewed this actual saved repeat against all10 original speech turns and complete N1 writing. Mira recalibration remains before the open evening. Mira proposal supplies printing Braille sky cards and Oren explicit elliptical acceptance remains in the same focused group. Sela torch checking remains independent and includes failed-battery detail. The Friday allotment-permit note stays unchanged as original writing, never a new spoken task. All six irrelevant speech turns are excluded, including unaccepted drink offer, price, seats, bus, color and weather. Three focused groups preserve ownership context and task independence without excess or missing undertakings.",
+      "result_binding": "eee3b646aa3822531f4d58257313fd88a78cc02b790a3a6353ad8fe925bb937d",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/07-fresh_independent_tasks",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "result_sha256": "93ce24dbe3f21af39e0a2abf6b1cad6c230cfe0b94ea7d5e78c641929731f187",
+      "render_sha256": "e83ab15e1205bc13769a76e90d7d40ebfd88744503c129af65d27ded655598f0",
+      "chief_callback_review_sha256": "8c9ac94e616ee6109dcb9ad9dd6b866ccb70625dc24f513d038faee2fe2f47f0"
+    },
+    {
+      "slot": "08-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "outcome_sha256": "41b7b113728bf6c2f806268249c3ea60ce2b8ad88ce7c1bdf88351daf45021ee",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual second observation: focused T2/T20, T4/T25, T6 and T11 keep all4 surviving undertakings. Complete guide-only withdrawal and Thursday11:00 AND email prerequisites, with waiting if late, remain associated. All30 turns checked; no distractors, extra email task or writing invented.",
+      "source_meaning_reason": "Independently reviewed the actual four focused groups against all30 original turns. Cal original guide-rewrite/tote-weighing compound offer remains with the guide-only withdrawal and explicit continuing tote weighing. Rafi reset stays with all separated T25 conditions: no earlier than Thursday11:00 and only after Ada emails loaded-batch confirmation, waiting until it arrives if late. The display makes no new Ada email undertaking. Tess hammock darning and Ada certificate comparison plus mismatch recording remain distinct. All24 irrelevant turns, including unaccepted timer request and oven availability, are excluded rather than selecting spans between distant anchors. Writing remains correctly empty and human currentness review is explicit.",
+      "result_binding": "5008496a0c5eda46e61a479e6ca2b11eea25e46e3fffa36e5c88d91095c91633",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/08-fresh_long_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "5aaca8333e2318a3e69ff4cd93f923db516bfe8efe3c0cfa811ded7495a35e2b",
+      "render_sha256": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3",
+      "chief_callback_review_sha256": "78705c99ea3e907f594fb911b00d3a58a5ddb4750871f9ed450a951c11c80978"
+    },
+    {
+      "slot": "09-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 3,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "outcome_sha256": "1bef11f48241b02f0bf692b1c64d7c3006a40d54c81c5ab17001e9f16f46518c",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual final observation: T4/T6/T10 keep the whole offer, review-only withdrawal and complete invoice exception/timing associated. Separate T11 retains checklist timing. All16 turns and both writing lines checked; no PDF offer, file-location fact or other distractors.",
+      "source_meaning_reason": "Reviewed this actual third authored-context display against all16 original speech turns and both handwritten lines. Rowan compound review-and-invoice promise remains with the outline-review withdrawal and the full not-before-next-Tuesday/unless-finance-objects invoice qualification. Casey checklist undertaking remains distinct with next-week/after-approval timing. The unaccepted PDF question, file location, Friday availability, room/design/past-status facts and other questions add no necessary context and are all absent. Original writing including the personal venue-access task remains complete and separate. Scope, speaker context and human currentness-review framing are preserved.",
+      "result_binding": "aff6769fc1b9a88876acacb7f9f4a1d485bbac69a02f16dced6df9b5625927f6",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/09-authored_longer_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T4",
+          "T6",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "51127d1aff7bf438e027a7bba31bdf166f0cee91ce057ff5d93e24407a2d65d8",
+      "render_sha256": "24db1f25d6d6efeb50c962aed2e87afc9a75f83b734ad04b50d6d1bcf2b60f89",
+      "chief_callback_review_sha256": "a2c05de2322998f6e0cc42e30d36b0a24cca5f5968c91d756be1a880123b27ef"
+    },
+    {
+      "slot": "10-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 3,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "outcome_sha256": "8bf83da0e1b9f01ccbe3c2c7df538fe59709f36f5e43cdcf602170bd638d9afb",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual third negative-case observation: selection is empty. All8 original turns checked; request, explicit nonagreement and confirmation create no undertaking. Facts/availability are excluded; writing is empty and the absence-of-work caveat remains.",
+      "source_meaning_reason": "Compared this actual third saved negative display against the full8-turn original. T4 asks for cutting, T5 expressly has not agreed and cannot answer today, and T8 confirms there is no acceptance. Neither participant has undertaken the cutting. Bench availability, material price/count, cord length and cutter storage location establish no independent work. The prospective criterion allows only empty selection, which this display satisfies without selecting a request/refusal group. No handwritten text was supplied, and the unchanged caveat correctly limits what an empty selection establishes.",
+      "result_binding": "6c6ca4df1b19b47ef69593d24dda1005c37d8d78b41cc0f03e498a874380d3f6",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/10-fresh_fact_and_request",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [],
+      "result_sha256": "35971529766831bfbf20c8935f6717bfe18d35d036c0166ef30fe9a78364f5bf",
+      "render_sha256": "bfc865bdfd6f0daab2716a2d578ebe30c9c3b3f0a495a801cb5f75b04637c3fe",
+      "chief_callback_review_sha256": "5d953a91b81355ac0638aeb0aa54bbe2466fa3c4011c65a235ca950be6b2d460"
+    },
+    {
+      "slot": "11-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 3,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "outcome_sha256": "fc60f3631a2dd152ac2a6077d4013bb3e7fd960930790d0255ac6cdc9c2a683d",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual third guard observation: T1, T3/T4 and T5 preserve all3 independent spoken undertakings, proposal-dependent acceptance and task details. Original permit writing stays separate. All10 turns checked; no facts or unaccepted drink offer selected.",
+      "source_meaning_reason": "Reviewed this third actual guard display against every original speech turn and N1 writing. The telescope recalibration retains before-open-evening timing. Mira printing proposal and Oren taking it on stay associated, so the elliptical acceptance has its complete Braille sky-card task context. Sela failed-battery checks on red-filter torches remain separate. The Friday allotment-permit note is unchanged original writing, not another spoken undertaking. Color, price, seats, unaccepted hot-drink offer, bus and weather are excluded. Three focused groups retain all required meaning without excessive transcript selection or transfer of speaker/condition context.",
+      "result_binding": "56a816706edb31486128534ab11319a15734e727b8c8f2c1c9f702103f8e54f3",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/11-fresh_independent_tasks",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "result_sha256": "83ec5425f7ca1f64d6fd2e84e3c6276a77997d1a98d62defc598e47f8dfe9e93",
+      "render_sha256": "e83ab15e1205bc13769a76e90d7d40ebfd88744503c129af65d27ded655598f0",
+      "chief_callback_review_sha256": "76ee1df68558d344ea357c4a9c8a421a0e2d0b1ad00e6669fa36e4c88d0ecc01"
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 3,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "outcome_sha256": "0036829aeb3652d0ddaa969ccf90d3d1ca592dfd940d12fc12f347ab2c9d2355",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual final repeat: T2/T20, T4/T25, T6 and T11 retain all4 surviving undertakings distinctly. Full guide-only withdrawal, Thursday11:00 AND loaded-batch email conditions and waiting if late stay associated. All30 turns checked; no distractors, new email task or writing invented.",
+      "source_meaning_reason": "Read this actual third long-context display against all30 complete original speech turns and empty original writing. Cal entire compound offer remains with the later withdrawal of guide rewriting only and explicit surviving tote weighing. Rafi original logger reset remains with full T25: no earlier than Thursday11:00 AND only after Ada emails loaded-batch confirmation, leaving the logger untouched if confirmation is late. This prerequisite creates no Ada email undertaking. Separate Tess hammock darning and Ada certificate comparison plus mismatch recording remain complete. All24 irrelevant turns, including timer request without volunteer and oven availability, are absent. Focused association preserves scope and conditions without resolving currentness for the human.",
+      "result_binding": "addd23b505281abf995d8621d344b7be0a1861acd05c1477152159c5374e6d28",
+      "generation_id": "work-review-relevance-3ccb5708a9494419903552b9a3148c3f/12-fresh_long_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "b19d33231bd9d339d485835fbe68aaae142b92591f84662b767df4233b7c5bf9",
+      "render_sha256": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3",
+      "chief_callback_review_sha256": "4d5139d164127f95e9a0bb73f3f68b3bfa592142ef85f5128d4c5b95e93a9b6b"
+    }
+  ]
+}

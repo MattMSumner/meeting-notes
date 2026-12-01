@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "all84_http200_return0_reaped_no_error_timeout_kill_overrun": true,
+  "generations": 12,
+  "metadata": 72,
+  "verified_identity_sets": 24,
+  "old_protected_files_unchanged": 4297,
+  "new_five_reviewed_source_unchanged": true,
+  "retries": 0,
+  "extra_live_calls": 0
+}

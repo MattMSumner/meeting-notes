@@ -1,0 +1,14 @@
+{
+  "format": "relevance-final-analysis-provenance-correction-1",
+  "reviewer_finding": "P2: joined handoff field pointed to full terminal archive rather than exact quoted handoff",
+  "assessment_before_sha256": "9ef9eba8ce4302e416735280050a07961cbbf51364567d254e7bc6bfb65672ec",
+  "assessment_after_sha256": "a387beb7259b0ec797a6c8220699c38350ff9e72b3a1e15e92e3c56e3fdcf0bb",
+  "field": "primary_integrity_handoff_sha256",
+  "before": "88fcf9519cb3e11d2608192f4dc089382719dd60be40fbf0e30c2abfa942b358",
+  "after": "d261c9335c811f6a09d304f724110ed95b9e549f754b8b356d589bfb59863d6c",
+  "generator_corrected": true,
+  "original_derivatives_preserved_privately": true,
+  "source_capture_declarations_and_locked_grades_unchanged": true,
+  "model_quality_findings_changed": false,
+  "new_calls": 0
+}

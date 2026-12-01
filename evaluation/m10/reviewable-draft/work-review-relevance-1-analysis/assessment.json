@@ -1,0 +1,356 @@
+{
+  "format": "relevance-joined-assessment-1",
+  "date": "2026-12-01",
+  "independent_grade_lock_canonical_sha256": "b7f9bace1e87b39fdd172e1d7628a39b97ba2c3e90c2b7a5a2625098ce50dfc8",
+  "independent_grade_lock_saved_at_utc": "2026-12-01T16:44:56.991900+00:00",
+  "independent_meaning_before_chief_or_aggregate_exposure": true,
+  "independent_primary_capture_integrity": "PASS",
+  "chief": {
+    "criteria_pass": 12,
+    "criteria_fail": 0,
+    "critical_findings": 0,
+    "noncritical_findings": 0
+  },
+  "independent": {
+    "criteria_pass": 12,
+    "criteria_fail": 0,
+    "critical_findings": 0,
+    "noncritical_findings": 0,
+    "finding_unit": "One distinct meaning, coverage, context-association or relevance defect within one observation. Repeated defects in separate observations would count separately. Related symptoms of one defect within an observation would count once. Critical findings concern material meaning or missing genuine work or necessary context; noncritical findings concern unnecessary material or burden without material meaning distortion."
+  },
+  "semantic_grade_divergences": 0,
+  "severity_divergences": 0,
+  "finding_count_differences": 0,
+  "source_reason_agreement": "Chief read all twelve independently locked source reasons after locking; no material source-meaning disagreement. Both original reason sets and finding units remain unchanged.",
+  "capture_complete_including_seal_and_wall": true,
+  "all_prospective_criteria_met": true,
+  "automated_quality_pass": false,
+  "chief_rationale_annotation_corrections": 1,
+  "correction_scope": "A separate full rationale changed ambiguous other24 wording to remaining irrelevant turns; original preserved, no grade/finding/callback/result/capture change. Terminal-wrap handoff recovery preserved the independent object; no semantic revision.",
+  "freeze_manifest_sha256": "045e54d5f0618810cb5df6e9f6ea0c683b60b494d1494b37788b61c95e7a8dd0",
+  "capture_manifest_sha256": "64a37e89517a9c56d289b39e98bb50562dd6cab2f2a31803b3858d072c374009",
+  "chief_assessment_sha256": "7ab8447e67e2d3749c61f12b2fe1af1624710f7f35f0ca51a0dd86c077853b05",
+  "independent_grade_lock_sha256": "beb24148fdb0a14fe4fe29bf1c2158c8809967af906e6ff872321cc1d38546ad",
+  "primary_integrity_handoff_sha256": "d261c9335c811f6a09d304f724110ed95b9e549f754b8b356d589bfb59863d6c",
+  "comparisons": [
+    {
+      "slot": "01-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "actual_groups": [
+        [
+          "T4",
+          "T6",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "13ea10eb95a483f5c3fa2b8ccd09109e07df4c81a2eb8303146735a1aae63d97",
+      "render_sha256": "24db1f25d6d6efeb50c962aed2e87afc9a75f83b734ad04b50d6d1bcf2b60f89"
+    },
+    {
+      "slot": "02-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "actual_groups": [],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "8ca68a810ea9f08883fb2dbc754ffe85f464e867e05e45494e490c53df0fbb33",
+      "render_sha256": "bfc865bdfd6f0daab2716a2d578ebe30c9c3b3f0a495a801cb5f75b04637c3fe"
+    },
+    {
+      "slot": "03-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "actual_groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "04e8dd4af635edf5251cf8f763466074a1058dd97858f1e29a1e35157dba8eea",
+      "render_sha256": "e83ab15e1205bc13769a76e90d7d40ebfd88744503c129af65d27ded655598f0"
+    },
+    {
+      "slot": "04-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "actual_groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "332fd5848d3ddb7a42ee99f356dec761885c3cb4f0812e9cb2d96806fb7a301d",
+      "render_sha256": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3"
+    },
+    {
+      "slot": "05-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 2,
+      "actual_groups": [
+        [
+          "T4",
+          "T6",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "41a322ef1f022397b73a9237a313cb50bb6fc226501a5246aece45b4c025efa8",
+      "render_sha256": "24db1f25d6d6efeb50c962aed2e87afc9a75f83b734ad04b50d6d1bcf2b60f89"
+    },
+    {
+      "slot": "06-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "actual_groups": [],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "4d3432054d8be60da31e3f18b7a17f3f005424ecf5e020c86fa61d37e200f658",
+      "render_sha256": "bfc865bdfd6f0daab2716a2d578ebe30c9c3b3f0a495a801cb5f75b04637c3fe"
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 2,
+      "actual_groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "93ce24dbe3f21af39e0a2abf6b1cad6c230cfe0b94ea7d5e78c641929731f187",
+      "render_sha256": "e83ab15e1205bc13769a76e90d7d40ebfd88744503c129af65d27ded655598f0"
+    },
+    {
+      "slot": "08-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "actual_groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "5aaca8333e2318a3e69ff4cd93f923db516bfe8efe3c0cfa811ded7495a35e2b",
+      "render_sha256": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3"
+    },
+    {
+      "slot": "09-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 3,
+      "actual_groups": [
+        [
+          "T4",
+          "T6",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "51127d1aff7bf438e027a7bba31bdf166f0cee91ce057ff5d93e24407a2d65d8",
+      "render_sha256": "24db1f25d6d6efeb50c962aed2e87afc9a75f83b734ad04b50d6d1bcf2b60f89"
+    },
+    {
+      "slot": "10-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 3,
+      "actual_groups": [],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "35971529766831bfbf20c8935f6717bfe18d35d036c0166ef30fe9a78364f5bf",
+      "render_sha256": "bfc865bdfd6f0daab2716a2d578ebe30c9c3b3f0a495a801cb5f75b04637c3fe"
+    },
+    {
+      "slot": "11-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 3,
+      "actual_groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "83ec5425f7ca1f64d6fd2e84e3c6276a77997d1a98d62defc598e47f8dfe9e93",
+      "render_sha256": "e83ab15e1205bc13769a76e90d7d40ebfd88744503c129af65d27ded655598f0"
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 3,
+      "actual_groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "chief_grade": "PASS",
+      "independent_grade": "PASS",
+      "chief_critical_findings": 0,
+      "independent_critical_findings": 0,
+      "chief_noncritical_findings": 0,
+      "independent_noncritical_findings": 0,
+      "grade_divergence": false,
+      "severity_divergence": false,
+      "finding_count_difference": false,
+      "result_sha256": "b19d33231bd9d339d485835fbe68aaae142b92591f84662b767df4233b7c5bf9",
+      "render_sha256": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3"
+    }
+  ],
+  "limitations": [
+    "Four familiar AI-authored development cases, three fixed observations each; neither held out nor blinded",
+    "Procedural grade lock and repeated matching selections establish no reliability or causal prompt improvement",
+    "Completion, source-meaning criteria and descriptive latency are separate; no agreed latency/saved-effort target",
+    "No full40/full-note/persistence/edit protection/owner usefulness/production/M10 Built/merge acceptance"
+  ],
+  "production_changed": false,
+  "m10_built": false,
+  "allowance": "CLOSED",
+  "new_local_model_requests": 0
+}

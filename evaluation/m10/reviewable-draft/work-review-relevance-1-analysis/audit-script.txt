@@ -1,0 +1,100 @@
+"""Offline saved-evidence replay; creates sibling analysis only, never sends requests."""
+from dataclasses import asdict
+import hashlib,importlib,json,sys
+from pathlib import Path
+ROOT=Path('/Users/matthewsumner/development/meeting-notes')
+sys.path.insert(0,str(ROOT))
+from prototypes.reviewable_draft import work_review as review
+p=importlib.import_module('prototypes.reviewable_draft.work_review_relevance')
+AUDIT=ROOT/'.chief/runs/work-review-relevance-20261201'
+OUTPUT=ROOT/'evaluation/m10/reviewable-draft/work-review-relevance-1'
+ANALYSIS=ROOT/'evaluation/m10/reviewable-draft/work-review-relevance-1-analysis'
+freeze=json.loads((AUDIT/'freeze.json').read_bytes())
+manifest,packets=p._validate(OUTPUT,freeze['manifest_sha256'])
+seal=json.loads((OUTPUT/'results/manifest.json').read_bytes())
+launch=json.loads((AUDIT/'execution.json').read_bytes())
+account=seal['accounting']; envelope=launch['return']
+final_observation=json.loads((ANALYSIS/'launch-final-observation.json').read_bytes())
+post_audit=final_observation['post_audit_observation']
+assert final_observation['full_run_wall_seconds']==launch['full_run_wall_seconds']
+assert post_audit['wall_including_execution_audit_seconds']>=launch['full_run_wall_seconds']
+assert account==envelope['accounting']
+assert p._inventory(OUTPUT/'results')=={**seal['files'],'manifest.json':p._hash((OUTPUT/'results/manifest.json').read_bytes())}
+prior=json.loads((AUDIT/'prior-files.json').read_bytes())
+for name,pin in prior.items():
+    assert p._hash((ROOT/name).read_bytes())==pin,name
+for name,pin in freeze['analysis_source_sha256'].items():
+    assert p._hash((ANALYSIS/name).read_bytes())==pin,name
+bindings=json.loads((OUTPUT/'bindings.json').read_bytes())
+rows=[];gates=[]
+for row,packet in zip(account['slots'],packets,strict=True):
+    slot=OUTPUT/'results'/row['slot'];binding=bindings[row['slot']]
+    for key,value in binding.items():
+        assert row[key]==value,(row['slot'],key)
+    assert row==json.loads((slot/'outcome.json').read_bytes())
+    facts=dict(slot=row['slot'],case=row['case'],observation=binding['observation'],planned_repeat=binding['planned_repeat'],state=row['state'],possibly_sent=row['possibly_sent'],slot_elapsed_seconds=row.get('elapsed'))
+    request_path=slot/'request.json'
+    if request_path.exists():
+        request=request_path.read_bytes()
+        assert request==(OUTPUT/'requests'/(row['slot']+'.json')).read_bytes()
+        assert p._hash(request)==binding['request_sha256']
+    if (slot/'attempt.json').exists():
+        attempt=json.loads((slot/'attempt.json').read_bytes())
+        for key in ('request_sha256','generation_id','snapshot_id','snapshot_sha256'):
+            assert attempt[key]==binding[key]
+        assert attempt['manifest_sha256']==freeze['manifest_sha256']
+    if (slot/'progress.json').exists():
+        stream=p._stream(slot/'response');progress=stream.progress()
+        assert progress==json.loads((slot/'progress.json').read_bytes())==row['progress']
+        assert json.loads((slot/'observed.json').read_bytes())==dict(content=stream.content,thinking=stream.thinking)
+        facts.update(progress=progress,raw_body_bytes=len((slot/'response/body.raw').read_bytes()))
+        if getattr(stream,'done_reason',None)=='length':
+            assert not any((slot/name).exists() for name in ('result.json','work-review.md','meaning-review.json'))
+        if (slot/'result.json').exists():
+            assert progress['valid'] and getattr(stream,'done_reason','stop')=='stop'
+            assert stream.returned.get('eval_count', 0) <= 8192
+            result=review.decode(packet,stream.content)
+            assert p._bytes(asdict(result))==(slot/'result.json').read_bytes()
+            facts.update(groups=[list(g.refs) for g in result.groups],groups_count=len(result.groups),selected_turns_count=len({ref for g in result.groups for ref in g.refs}))
+            flat=[ref for g in result.groups for ref in g.refs]
+            speech={s.id:s.text for s in result.snapshot.sources if s.kind=='transcript'}
+            facts.update(observation=binding['observation'],planned_repeat=binding['planned_repeat'],selected_turn_occurrences=len(flat),repeated_turn_occurrences=len(flat)-len(set(flat)),source_speech_characters=sum(map(len,speech.values())),selected_speech_characters=sum(len(speech[r]) for r in flat),unique_selected_speech_characters=sum(len(speech[r]) for r in set(flat)),original_writing_characters=len(result.snapshot.handwritten_text))
+            if (slot/'work-review.md').exists():
+                assert review.render_result(result).encode()==(slot/'work-review.md').read_bytes()
+            verdict=slot/'meaning-review.json'
+            facts['meaning_review']=json.loads(verdict.read_bytes()) if verdict.exists() else None
+    if 'exchange' in row:
+        facts['http_elapsed_seconds']=row['exchange']['elapsed']
+    for phase in ('before','after'):
+        directory=slot/phase
+        if (directory/'show/body.raw').exists():
+            version=json.loads((directory/'version/body.raw').read_bytes())
+            tags=json.loads((directory/'tags/body.raw').read_bytes())
+            show=json.loads((directory/'show/body.raw').read_bytes())
+            identity=manifest['identity']
+            assert version['version']==identity['version']
+            matches=[m for m in tags['models'] if m['name']==identity['model']]
+            assert len(matches)==1 and matches[0]['digest']==identity['digest']
+            assert all(show[k]==identity[k] for k in ('capabilities','thinking','parameters'))
+            gates.append(dict(slot=row['slot'],phase=phase,matched=True))
+    rows.append(facts)
+exchanges=[]
+for path in sorted((OUTPUT/'results').rglob('exchange.json')):
+    state=json.loads(path.read_bytes());headers_path=path.parent/'headers.json'
+    headers=json.loads(headers_path.read_bytes()) if headers_path.exists() else {}
+    exchanges.append(dict(path=str(path.relative_to(OUTPUT)),kind='generation' if path.parent.name=='response' else 'metadata',status=headers.get('status'),state=state))
+complete=bool(account['capture_complete'] and envelope['post_seal_observation']['sealed'] and not envelope['post_seal_observation']['deadline_reached'] and launch['full_run_wall_seconds']<3600 and post_audit['execution_audit_saved'] and not post_audit['deadline_reached'])
+assert final_observation['capture_complete_including_seal_and_wall_observation']==complete
+if complete:
+    assert account['answer_complete'] and account['review_complete']
+    assert len(gates)==24 and len(exchanges)==84
+    assert account['possibly_sent']==12 and not account['failed'] and not account['unsent']
+    assert all(row.get('meaning_review') is not None and row['meaning_review']['critical'] is False for row in rows)
+summary=dict(kind='once-only-relevance-capture-1',date='2026-12-01',source_candidate=manifest['candidate_commit'],published_freeze_commit=freeze['published_freeze_commit'],freeze_manifest_sha256=freeze['manifest_sha256'],capture_manifest_sha256=p._hash((OUTPUT/'results/manifest.json').read_bytes()),freeze_entries=len(manifest['files']),capture_inventory_entries=len(seal['files']),identity_gates_verified=len(gates),prior_tracked_files_verified=len(prior),conservative_generation_attempts=account['possibly_sent'],retries=0,capture_complete_including_seal_and_wall=complete,full_run_wall_seconds=launch['full_run_wall_seconds'],accounting=account,post_seal_observation=envelope['post_seal_observation'],post_audit_observation=post_audit,rows=rows,gates=gates,exchanges=exchanges,prospective_criteria_sha256=p._hash((ANALYSIS/'criteria.json').read_bytes()),semantic_assessment=f"{sum(r.get('meaning_review') is not None for r in rows)} Chief meaning-review records saved; separate independent source-meaning assessment pending; missing answers are incomplete/ungraded",limitations='Four familiar AI-authored development inputs in fixed12-slot schedule with8named planned repeats; not blinded/held out, no reliability/causal prompt-benefit/saved-effort/production/M10 claim. Old outcomes unchanged.')
+with (ANALYSIS/'verification.json').open('x') as out:
+    json.dump(summary,out,indent=2,sort_keys=True);out.write('\n')
+with (ANALYSIS/'launch.json').open('xb') as out:
+    out.write((AUDIT/'execution.json').read_bytes())
+print(json.dumps({k:summary[k] for k in ('freeze_entries','capture_inventory_entries','identity_gates_verified','conservative_generation_attempts','capture_complete_including_seal_and_wall','full_run_wall_seconds')}))
+for row in rows:
+    print(json.dumps({k:row.get(k) for k in ('slot','case','state','possibly_sent','groups','groups_count','selected_turns_count','http_elapsed_seconds')}))

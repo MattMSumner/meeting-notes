@@ -1,0 +1,63 @@
+{
+  "generation_http_wall_seconds": {
+    "minimum": 69.4292512080865,
+    "maximum": 199.7782774590887,
+    "total": 1612.731125332415,
+    "per_slot": [
+      190.43597579107154,
+      75.69104554201476,
+      69.49949091603048,
+      199.7782774590887,
+      134.69605145801324,
+      69.4292512080865,
+      179.79422129201703,
+      156.13502762501594,
+      139.74154770805035,
+      110.39415337506216,
+      124.84212062496226,
+      162.29396233300213
+    ]
+  },
+  "reported_output_tokens": {
+    "minimum": 2421,
+    "maximum": 6827,
+    "per_slot": [
+      6508,
+      2658,
+      2421,
+      6827,
+      4684,
+      2440,
+      6212,
+      5228,
+      4840,
+      3869,
+      4342,
+      5734
+    ]
+  },
+  "chief_callback_wait_seconds": {
+    "minimum": 26.4046131670475,
+    "maximum": 78.23964425001759,
+    "total": 585.3740242510103,
+    "per_slot": [
+      39.36140270798933,
+      45.43981458398048,
+      41.370401500025764,
+      38.546087999944575,
+      78.23964425001759,
+      41.73302916693501,
+      26.4046131670475,
+      59.607307416037656,
+      64.35096795798745,
+      47.23340345802717,
+      32.68727120896801,
+      70.40008083404973
+    ]
+  },
+  "full_launcher_pre_audit_seconds": 2213.430485042045,
+  "post_audit_save_seconds": 2213.431120375055,
+  "performance_acceptance_target": null,
+  "saved_effort_claim": false,
+  "scope": "Descriptive observations only; callback waits include noticing/tools/submission and are not pure reading time. No reliability, causal prompt benefit or M10 acceptance follows."
+}

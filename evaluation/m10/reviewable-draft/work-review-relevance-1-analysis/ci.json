@@ -1,0 +1,229 @@
+{
+  "format": "relevance-source-freeze-ci-snapshot-1",
+  "captured_at_utc": "2026-12-01T16:54:56.526424+00:00",
+  "source_freeze_head": "0e21a011da4a063532f1ea9b67c6b116565c7e9f",
+  "latest": {
+    "attempt": 2,
+    "conclusion": "",
+    "databaseId": 46684540865,
+    "headSha": "0e21a011da4a063532f1ea9b67c6b116565c7e9f",
+    "jobs": [
+      {
+        "completedAt": "0001-01-01T00:00:00Z",
+        "conclusion": "",
+        "databaseId": 142807828732,
+        "name": "python",
+        "startedAt": "2026-12-01T16:38:59Z",
+        "status": "in_progress",
+        "steps": [
+          {
+            "completedAt": "2026-12-01T16:39:03Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-01T16:38:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:39:07Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-01T16:39:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:39:11Z",
+            "conclusion": "success",
+            "name": "Run astral-sh/setup-uv@v6",
+            "number": 3,
+            "startedAt": "2026-12-01T16:39:07Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:39:15Z",
+            "conclusion": "success",
+            "name": "Run uv sync --locked",
+            "number": 4,
+            "startedAt": "2026-12-01T16:39:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:39:16Z",
+            "conclusion": "success",
+            "name": "Run uv run ruff check",
+            "number": 5,
+            "startedAt": "2026-12-01T16:39:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:39:16Z",
+            "conclusion": "success",
+            "name": "Run uv run ruff format --check",
+            "number": 6,
+            "startedAt": "2026-12-01T16:39:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:39:30Z",
+            "conclusion": "success",
+            "name": "Run uv run pyright",
+            "number": 7,
+            "startedAt": "2026-12-01T16:39:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Run uv run pytest",
+            "number": 8,
+            "startedAt": "2026-12-01T16:39:30Z",
+            "status": "in_progress"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Post Run astral-sh/setup-uv@v6",
+            "number": 15,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          },
+          {
+            "completedAt": "0001-01-01T00:00:00Z",
+            "conclusion": "",
+            "name": "Post Run actions/checkout@v4",
+            "number": 16,
+            "startedAt": "0001-01-01T00:00:00Z",
+            "status": "pending"
+          }
+        ],
+        "url": "https://github.com/MattMSumner/meeting-notes/actions/runs/46684540865/job/142807828732"
+      },
+      {
+        "completedAt": "2026-12-01T16:44:38Z",
+        "conclusion": "success",
+        "databaseId": 142807830067,
+        "name": "swift",
+        "startedAt": "2026-12-01T16:44:01Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-01T16:44:03Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-01T16:44:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:44:06Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-01T16:44:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:44:33Z",
+            "conclusion": "success",
+            "name": "Run capture/test.sh",
+            "number": 3,
+            "startedAt": "2026-12-01T16:44:06Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:44:34Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 6,
+            "startedAt": "2026-12-01T16:44:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-01T16:44:35Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 7,
+            "startedAt": "2026-12-01T16:44:34Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/MattMSumner/meeting-notes/actions/runs/46684540865/job/142807830067"
+      }
+    ],
+    "status": "in_progress",
+    "updatedAt": "2026-12-01T16:44:02Z",
+    "url": "https://github.com/MattMSumner/meeting-notes/actions/runs/46684540865"
+  },
+  "first_attempt": {
+    "status": "completed",
+    "conclusion": "failure",
+    "job_runner_ids": [
+      0,
+      0
+    ],
+    "job_step_counts": [
+      0,
+      0
+    ],
+    "annotations": {
+      "142774763663": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/MattMSumner/meeting-notes/blob/0e21a011da4a063532f1ea9b67c6b116565c7e9f/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/MattMSumner/meeting-notes/blob/0e21a011da4a063532f1ea9b67c6b116565c7e9f/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+          "raw_details": ""
+        }
+      ],
+      "142774764482": [
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/MattMSumner/meeting-notes/blob/0e21a011da4a063532f1ea9b67c6b116565c7e9f/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "failure",
+          "title": "",
+          "message": "The job was not acquired by Runner of type hosted even after multiple attempts",
+          "raw_details": ""
+        },
+        {
+          "path": ".github",
+          "blob_href": "https://github.com/MattMSumner/meeting-notes/blob/0e21a011da4a063532f1ea9b67c6b116565c7e9f/.github",
+          "start_line": 1,
+          "start_column": null,
+          "end_line": 1,
+          "end_column": null,
+          "annotation_level": "notice",
+          "title": "",
+          "message": "Due to capacity constraints, jobs targeting macOS arm64 runners may experience longer queue times.",
+          "raw_details": ""
+        }
+      ]
+    }
+  },
+  "hosted_workflow_reruns": 1,
+  "local_model_retries": 0,
+  "source_changed": false,
+  "workflow_changed": false,
+  "scope": "Hosted source-freeze CI snapshot at analysis time. Final data/Plan-head CI is tracked privately/in PR to preserve this analysis seal."
+}

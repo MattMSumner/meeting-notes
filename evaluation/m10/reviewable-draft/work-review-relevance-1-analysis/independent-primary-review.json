@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "reviewer": "t54",
+  "scope": "Separate primary-capture integrity and completion review after immutable independent semantic lock",
+  "terminal_archive": ".chief/results/work-review-relevance-independent-primary-final-20261201.txt",
+  "terminal_sha256": "88fcf9519cb3e11d2608192f4dc089382719dd60be40fbf0e30c2abfa942b358",
+  "actual_handoff_sha256": "d261c9335c811f6a09d304f724110ed95b9e549f754b8b356d589bfb59863d6c",
+  "terminal_complete": true,
+  "freeze_manifest_sha256": "045e54d5f0618810cb5df6e9f6ea0c683b60b494d1494b37788b61c95e7a8dd0",
+  "capture_manifest_sha256": "64a37e89517a9c56d289b39e98bb50562dd6cab2f2a31803b3858d072c374009",
+  "critical": 0,
+  "noncritical": 0,
+  "primary_capture_divergences": 0,
+  "local_model_requests": 0,
+  "live_metadata_requests": 0
+}

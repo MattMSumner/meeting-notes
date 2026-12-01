@@ -1,0 +1,19 @@
+{
+  "lock_saved_at_utc": "2026-12-01T16:44:56.991900+00:00",
+  "reviewer": "t54",
+  "before_chief_or_aggregate_exposure": true,
+  "canonical_sha256": "b7f9bace1e87b39fdd172e1d7628a39b97ba2c3e90c2b7a5a2625098ce50dfc8",
+  "canonical_method": "json.dumps(sort_keys=True,ensure_ascii=False,separators=(comma,colon)).encode UTF8; no newline",
+  "saved_json_sha256": "beb24148fdb0a14fe4fe29bf1c2158c8809967af906e6ff872321cc1d38546ad",
+  "original_wrapped_terminal_sha256": "a4759eb74aab1e320a5ca2c5fe886515ff8e496884e406a999e5a7b42c0521f9",
+  "original_wrapped_terminal_archive": ".chief/results/work-review-relevance-independent-meaning-wrapped-20261201.txt",
+  "handoff_path": "/private/tmp/meeting-notes-relevance-independent-lock-gnvn69sp/locked.json",
+  "handoff_only_recovery": true,
+  "original_and_handoff_equal_ignoring_terminal_whitespace": true,
+  "comparison": "Remove only terminal-inserted control newlines inside JSON strings, parse original, compare recursively with whitespace removed from string values; keys/lists/numbers/grades/groups/counts and all nonwhitespace source reasons identical.",
+  "semantic_revision": false,
+  "root_grade_changes": false,
+  "input_bundle_seal_sha256": "5c100d8c5b9b5c4987be67a28ec66ff95f6c3da4307af70a3ac32cc19c48c1eb",
+  "local_model_requests": 0,
+  "live_metadata_requests": 0
+}

@@ -1,3 +1,93 @@
+# M10 handoff — 2026-12-01, focused relevance diagnostic finished; allowance CLOSED
+
+Continue `m10/notes-guided-enhancement`, [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
+The approved one-prompt revision and twelve-slot diagnostic completed: **12/12 strict
+valid stop answers**, saved renders and required Chief reviews. Chief and independent
+source-meaning review agree **12 PASS, zero critical/noncritical findings**, with no
+grade, severity, source-reason or finding-count differences. Independent primary-capture
+integrity PASS. All prospective criteria are met for this focused development check;
+M10 remains unbuilt and production V11 is unchanged.
+
+Read the [report](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/report.md),
+[joined assessment](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/assessment.json),
+[independent grades](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/independent-grade-lock.json),
+[lock proof](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/independent-grade-lock-proof.json),
+[primary review](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/independent-review.md),
+[verification](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/verification.json)
+and [closed allowance](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/closure.json).
+
+Four unchanged complete synthetic cases ran in three fixed rounds:
+- Authored longer context: compound undertaking, review-only withdrawal and complete
+  invoice condition remain associated; independent checklist and both writing lines
+  survive. Unaccepted PDF offer and file-location fact are excluded in all three.
+- Facts/unaccepted request: empty selection in all three; no accepted cutting promise
+  exists in the full eight-turn source. The UI does not claim absence of work.
+- Independent tasks: telescope, proposal-plus-elliptical-acceptance printing and torch
+  checks stay distinct; personal permit writing remains separate in all three.
+- Long context: original plus guide-only withdrawal, both Thursday 11:00/email
+  prerequisites and waiting if late, hammock darning and certificate/mismatch recording
+  remain intact and focused in all three. No extra Ada email undertaking is inferred.
+
+Only the declared system prompt prefix changed from the matching old8192 bodies.
+The schema appendix, complete inputs/criteria, model/digest/version/defaults,
+temperature 1/think/stream/context 32768/cap 8192/no seed, strict decoder and renderer are exact.
+Original model-neutral Prepared packets remain unchanged; actual wires are separately
+pinned. Twelve unique host bindings, eight planned repeats, no warmup/retry/replacement/
+resumption/extra observation/unused transfer. No failed, censored or unsent generation.
+All 84 HTTP exchanges were 200/return 0/owned children reaped, 72 metadata/24 matching
+before-after identity/default sets. Separate live preparation calls were zero.
+
+Launcher pre-audit wall 2213.430485042s; post-audit-save 2213.431120375s (about 36m53),
+within 3600s. Generation HTTP walls 69.429–199.778s; reported output 2421–6827 tokens,
+all below 8192. Callback waits total 585.374s include noticing/tools/submission; they
+are not pure reading time or saved effort. No performance acceptance target exists.
+
+Source `1c1c88c9dbe6eb4e910d1f7c45a4cfd07658f3fa`; published freeze
+`0e21a011da4a063532f1ea9b67c6b116565c7e9f`. Freeze 153 files including manifest,
+SHA045e54d5f0618810cb5df6e9f6ea0c683b60b494d1494b37788b61c95e7a8dd0;
+capture 688 including manifest,
+SHA64a37e89517a9c56d289b39e98bb50562dd6cab2f2a31803b3858d072c374009.
+Verification 152/687 counters exclude manifests. Exact source passed 151 targeted tests
+and required full **2810 PASS/6 integration-excluded**, 1715.82s, plus format/lint/strict
+types; all 4302 protected check files unchanged. All 4297 older protected files and 4156
+historical evaluation/prototype files remain exact. Source formal repair rounds 0;
+pre-S1 failures and actual final passing logs remain documented.
+
+Independent canonical lock SHAb7f9bace1e87b39fdd172e1d7628a39b97ba2c3e90c2b7a5a2625098ce50dfc8
+was saved before Chief/aggregate exposure. Core hard-wrapped JSON inside strings;
+original emission and unchanged handoff were preserved and equality beyond terminal
+whitespace verified. No semantic revision occurred. One separate Chief full-rationale
+count wording was clarified with its original retained; no grade, finding, callback
+or capture changed. Historical grades were never reinterpreted or overwritten.
+
+Hosted source-freeze CI 46684540865 attempt 1 acquired no runners/ran no steps in either
+job; primary annotations report hosted macOS ARM capacity. One hosted workflow rerun
+only, no source/workflow changes or local-model retry. [CI snapshot](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/ci.json)
+records attempt 2 in progress at analysis time; later source/final-head status belongs
+in PR/private ledger without revising sealed analysis.
+
+**This and every older model allowance are CLOSED.** No further inference, live
+metadata, retry, replacement, resumption, extra observation or unused transfer is
+authorized. A further model experiment needs fresh agreed scope and budget. Preserve
+all five declarations, the 153-file freeze and 688-file capture; sibling analysis has
+its own separate seal. Raw thinking stays machine-only, counts only in reports.
+
+All four cases are familiar AI-authored development inputs, not held out or blinded;
+three observations and matching layouts establish no reliability or causal prompt
+benefit. All 12 actual render copies/full originals/exact snapshots plus index were
+exported into a fresh 37-file disposable preview (location in ignored Chief state;
+[hashes](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/actual-preview.json)).
+The app and production vault were not opened or modified; owner usefulness remains
+unassessed. These are work sections, not complete notes.
+
+Broader/full forty-case/full-note quality, production persistence/edit protection and owner
+actual-output usefulness remain gates before M10 Built. No next run, real-meeting
+pilot, production/service change or merge follows from this result. Only owner
+`shipit` authorizes `git shipit`; never merge on GitHub. Private task evidence:
+`.chief/runs/work-review-relevance-20261201`.
+
+---
+
 # M10 handoff — 2026-12-01, focused relevance diagnostic AUTHORIZED
 
 The owner said “do it” to one prompt-only revision and four familiar synthetic cases,
