@@ -2033,3 +2033,25 @@ the2reviewed answers and0divergences. One censored and13unsent observations
 remain ungraded. No derivative correction was required; the run stays incomplete.
 See [independent review](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/independent-review.md)
 and [joined assessment](evaluation/m10/reviewable-draft/work-review-broader-1-analysis/assessment.json).
+
+
+**Completion-budget diagnostic authorized (2026-11-30).** The owner said "Go for it."
+to three cases once, in fixed order: original `fresh_fact_and_request`,
+`fresh_partial_withdrawal`, `fresh_long_context`. Raise only `num_predict`4096→8192;
+keep the same model/digest, schema-grounded prompt, temperature1, thinking/streaming
+true, context32768, no seed override, original full inputs/criteria/decoder/renderer.
+New maximum3generation requests/1500seconds overall/360seconds per generation/
+10seconds per metadata call/0retries. The current service/model/default identity is
+gated before and after each attempt inside the execution deadline; no separate live
+preparation calls, at most18metadata exchanges. All earlier allowances remain CLOSED.
+
+Implement/review/check and publish a new additive exact-source/wire/generation freeze,
+then Chief executes once. Every valid actual render, including empty/final, requires
+source-meaning review before continuation. Stop all later slots at critical meaning,
+technical/identity/storage/deadline failure or any length terminal. Censored answers
+are incomplete/ungraded and get no accepted result/render/review. Noncritical findings
+remain separate failures. No warmup/repeat/retry/replacement/resumption/unused transfer.
+Completion, meaning and descriptive latency remain separate; no latency/saved-effort
+target was agreed. Three development observations establish no reliability or causal
+4096-vs8192 benefit. No subsequent broader/model run, old regrading, production or
+service/model change, real-meeting pilot, M10 Built or merge follows from this allowance.
