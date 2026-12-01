@@ -2165,3 +2165,22 @@ performance, reliability, causal cap benefit or saved effort. Actual outputs and
 complete sources are in a disposable preview; owner usefulness remains unassessed.
 Focus/relevance, full40/full-note quality, production persistence/edit protection,
 M10 unbuilt status and owner shipit remain gates. No real-meeting pilot or merge.
+
+
+**Focused relevance diagnostic authorized (2026-12-01).** The owner said “do it”
+to one prompt-only revision after the broader8192 run's two relevance failures.
+The new prospective declarations are in
+`evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/`.
+Four familiar complete synthetic cases, three fixed rounds: authored_longer_context,
+fresh_fact_and_request, fresh_independent_tasks, fresh_long_context. Maximum12
+new generations/3600seconds shared/360each/10metadata/0retries, unchanged8192cap,
+model/digest/defaults/temp1/think/stream/context32768/no seed. Only the system prompt
+prefix changes; complete inputs, schema appendix, strict decoder/renderer and four
+case criteria remain exact. Additive source, independent review, required offline
+checks and published freeze precede execution. Every actual valid render requires
+Chief source-meaning review; first critical/technical/identity/storage/deadline or
+ANYlength stops later slots. Noncritical findings may continue but fail the criterion.
+No retries/replacements/warmups/resumption/unused transfer; all older allowances
+remain CLOSED. This focused development diagnostic grants no historical regrade,
+reliability/causal improvement claim, full40/full-note qualification, production or
+service change, real-meeting pilot, M10 Built or merge.
