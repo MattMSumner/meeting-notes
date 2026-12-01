@@ -2228,3 +2228,21 @@ all older allowances are CLOSED, with no retry/resumption/replacement/extra obse
 or unused transfer. No further model experiment is approved. Broader/full forty-case/full-note,
 persistence/edit protection, owner usefulness, M10 Built and owner shipit remain gates;
 production V11 unchanged, no real-meeting pilot or merge.
+
+
+**Full-suite relevance regression authorized (2026-12-01; not yet executed).**
+The owner accepted the proposed unchanged revised prompt on all thirteen original
+complete synthetic passage cases once, then three named planned repeats (partial
+withdrawal, facts/unaccepted request, long context). Maximum16 generations/5400s shared/
+360s generation/10s metadata/zero retries; same8192 cap/model/digest/defaults/temp1/
+think/stream/context32768/no seed and exact original case criteria. Prospective
+[declarations](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/authorization.json)
+fix inputs, wires, order and allowance before additive source review/checks/freeze.
+Every valid saved output requires Chief meaning review; first critical/technical/
+identity/storage/deadline or ANY length stops. Noncritical findings remain failures;
+no retries/warmups/replacements/resumption/extra observations/unused transfer.
+Zero separate live preparation; before/after identity gates, reviews, storage, cleanup
+and seal share5400s. Every older allowance remains CLOSED and sealed evidence exact.
+This development regression grants no historical regrade, reliability/causal claim,
+full40/full-note/owner-usefulness/persistence acceptance, real-meeting pilot, production
+or service changes, M10 Built or merge. Only ownershipit authorizes merging.
