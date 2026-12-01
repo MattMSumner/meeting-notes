@@ -1,3 +1,34 @@
+# M10 handoff — 2026-12-01, full-suite relevance regression authorized; not yet run
+
+The owner said **do it** to the proposed unchanged-prompt regression: all original
+13 complete synthetic passage cases once plus three planned repeats, **16 generations
+maximum / 5400 seconds shared / 360 per generation / 10 per metadata / zero retries**.
+The prior relevance prompt, model/digest/defaults, temperature 1/think/stream/context
+32768/cap 8192/no seed and all original thirteen case criteria remain unchanged.
+The fixed repeat cases are fresh_partial_withdrawal, fresh_fact_and_request and
+fresh_long_context, after all thirteen originals in their existing order.
+
+New declarations: [authorization](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/authorization.json),
+[criteria](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/criteria.json),
+[requests](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/requests.json),
+[prompt](evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/prompt.txt).
+Additive source, independent exact-byte review, required offline checks and a committed,
+published freeze precede the once-only execution. Chief meaning review follows every
+actual valid saved render, including empty/final. First critical/technical/identity/
+storage/deadline error or ANY length stops later slots; noncritical findings remain
+failures. No warmup, retry, replacement, resumption, extra observation or unused transfer.
+Zero separate live preparation calls; up to 96 runtime metadata calls inside the same
+5400 seconds, including validation/review/storage/cleanup/seal. All older allowances
+remain CLOSED and all historical evidence/grades immutable. No historical regrade,
+production/service/config change, real-meeting pilot, M10 Built or merge is authorized.
+
+Local task evidence: `.chief/runs/work-review-relevance-broader-20261201`.
+The previous focused check and final-head hosted CI both passed. Broader regression,
+full forty-case/complete-note quality, persistence/edit protection and owner actual-output
+usefulness remain distinct gates. Only owner **shipit** authorizes `git shipit`.
+
+---
+
 # M10 handoff — 2026-12-01, focused relevance diagnostic finished; allowance CLOSED
 
 Continue `m10/notes-guided-enhancement`, [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
