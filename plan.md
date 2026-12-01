@@ -2098,3 +2098,26 @@ The next broader check is proposed only, not approved:16generations/5400seconds
 overall/360seconds each/10seconds metadata/0retry atcap8192, original13cases plus
 3named repeats and the same stopping policy. No next execution has started or gained
 authority; see [unapproved proposal](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/next-proposal.json).
+
+
+**Broader8192 check authorized (2026-12-01).** The owner said "Do it!" to the
+[concrete next proposal](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/next-proposal.json):
+original13complete synthetic cases+3named planned repeats, fixed16-slot order,
+16generations/5400seconds whole execution/360seconds generation/10seconds metadata/
+0retries, cap8192. Same model/digest/defaults, schema-grounded prompt, temp1,
+thinktrue/streamtrue/context32768/no seed override, unchanged decoder/renderer/criteria.
+New separate authorization preserves the historical proposal at its original boundary.
+
+Implement/review/check/publish additive exact-source/wire/generation freeze, execute
+once, audit/report actual meaning/integrity/latency separately and close allowance.
+Every valid actual saved render including empty/final requires Chief meaning review
+before continuation. First critical meaning/technical/identity/storage/deadline failure
+or ANYlength stops later slots; length incomplete/ungraded with no accepted render.
+Noncritical relevance/burden findings may continue but fail their criterion. Runtime
+identity/default gates before/after every attempt share5400s;0separate live preparation
+calls, max96metadata exchanges. No warmups/replacements/retries/resumption/extra
+observations/unused transfer. All prior allowances CLOSED. This one closes on
+completion/required stop. No production/service/model/global changes, historical
+regrade, real meetings, M10 Built or merge. Development inputs and3planned repeats
+establish no reliability, causal cap benefit or saved effort. Full40/full-note,
+persistence/edit protection, owner actual-output usefulness and owner shipit remain.
