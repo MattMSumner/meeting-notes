@@ -1,3 +1,34 @@
+# M10 handoff — 2026-11-30, three-case completion diagnostic AUTHORIZED
+
+The owner said **"Go for it."** to a new once-only completion diagnostic: the original
+facts/unaccepted-request case, fresh partial withdrawal positive control, then fresh
+long context. Same model, prompt/schema, original complete inputs, decoder and renderer;
+change only the output-token cap4096→8192 and generation/overall ceilings. Maximum
+**3 generations / 1500seconds overall / 360seconds per generation / 10seconds metadata /
+zero retries**, with Chief meaning review after every valid render before continuing.
+No repeats, warmups, replacements, resumption or unused-budget transfer. First critical
+meaning defect, technical/identity/storage/deadline failure or any length terminal stops
+all later slots. Length is incomplete/ungraded, with no accepted answer/render/review.
+Noncritical findings may continue but remain failures of their semantic criterion.
+
+Read new authorization/criteria/requests/identity-reference under
+`evaluation/m10/reviewable-draft/work-review-completion-1-analysis/`. The frozen expected
+identity is verified against the current service/model/defaults before and after each
+attempt inside the shared1500second execution deadline. No separate live preparation
+calls; at most18metadata exchanges, each10seconds maximum. Workers have zero live
+calls. Implement/review/check and publish an additive exact-source/wire/generation
+freeze before the Chief invokes this run once. Assess completion, meaning and latency
+separately; there is no owner-agreed latency/saved-effort target or causal comparison.
+
+All previous allowances stay CLOSED. Preserve all prior source/evidence/grades. This
+three-case development diagnostic does not authorize another broader run, production
+changes, model/service/configuration changes, real meetings, M10 Built or merge.
+Source names do not imply novel/held-out cases. The previous final-head Python/Swift
+CI46523231017 succeeded at8b3c560. Local task ledger: `.chief/STATE.md` and
+`.chief/runs/work-review-completion-20261130`. Only owner `shipit` authorizes `git shipit`.
+
+---
+
 # M10 handoff — 2026-11-30, broader run stopped; allowance CLOSED
 
 Continue `m10/notes-guided-enhancement`, [PR 16](https://github.com/MattMSumner/meeting-notes/pull/16).

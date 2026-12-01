@@ -1,0 +1,69 @@
+{
+  "format": "work-review-completion-authorization-1",
+  "date": "2026-11-30",
+  "approved": true,
+  "owner_message": "Go for it.",
+  "accepted_proposal": "Same model/prompt/thinking; 8192 cap; facts/unaccepted request, fresh partial withdrawal, fresh long context; 3 generations / 25 min / 6 min each / 10 s metadata / zero retries. Review each valid answer before continuation; stop critical/technical/length.",
+  "budget": {
+    "generation_requests": 3,
+    "unique_cases": 3,
+    "overall_seconds": 1500,
+    "per_generation_seconds": 360,
+    "per_metadata_seconds": 10,
+    "retries": 0,
+    "warmups": 0,
+    "replacement_requests": 0,
+    "resumption": false,
+    "unused_budget_transfer": false,
+    "planned_repeats": 0,
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": true,
+    "stream": true,
+    "temperature": 1,
+    "num_ctx": 32768,
+    "num_predict": 8192,
+    "seed_override": null,
+    "chief_review_between_requests": true,
+    "metadata_exchanges_maximum": 18,
+    "prefreeze_live_calls": 0
+  },
+  "fixed_schedule": [
+    {
+      "slot": "01-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "597925696605e91fc2738a80870d7feb8eb2835e76ccf5460175abb2aeb1b8ba"
+    },
+    {
+      "slot": "02-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "request_sha256": "2ebb932bc5573fa54a2e03ad7124c2a1a38448f2ddd60134f939e158a9ceaa19"
+    },
+    {
+      "slot": "03-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "037dcc7a6e76badb981c26d82652b20cad65b6762f83412cea7ee0771877a55c"
+    }
+  ],
+  "all_previous_allowances": "CLOSED",
+  "new_allowance": "once only; closes on completion or first required stop",
+  "scope": "Implement/review/check/freeze/publish this additive profile, execute once, audit meaning/integrity/latency separately and report actual results. No production/service/model change, historical regrade, real meetings, M10 Built or merge.",
+  "identity": "Use unchanged frozen expected identity and verify current service/model/defaults before and after each attempted generation within shared1500s; no separate live preparation calls.",
+  "source_sha256": {
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/requests.json": "bcd2f842ad6991b0f6cbfd9aa254787a2805b54b5b5e537475c3a4e0c4c3a266",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/inputs.json": "d9c3099f47862f84fd1ca45a6ce07f6b5c15ba742c891963555c47313afcfef4",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/criteria.json": "4c2c6d8c3254f9dcef9ae1d850b51f0ddb3eba7fb321a7b5dd0bf90c52bce3b3",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/fresh-cases.json": "eebc3642caba839a3eb9aa9087f0ab956e4db7bdf734436f6cdce556f82ff3ed",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/manifest.json": "fd8c2fa46fcbf4fca95749d92e7505fbe181bb527a5d7fcc90109c85233e01d5",
+    "evaluation/m10/reviewable-draft/work-review-broader-1-analysis/criteria.json": "7f4f928d9b526f9e5da95b8b4f64060062973ef3b002097021fb12a32d5ae341",
+    "evaluation/m10/reviewable-draft/work-review-broader-1/identity.json": "7220aa7fc7cf63587441814f2756be8af0aa1c7339dcc8f9f468b31fb9b7f686"
+  }
+}
