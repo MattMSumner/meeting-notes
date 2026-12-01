@@ -1,0 +1,23 @@
+{
+  "format": "broader-8192-hosted-ci-1",
+  "source_freeze_commit": "d9254008ca377cf43574e8262e06c33fc36fe366",
+  "source_freeze_ci": {
+    "attempt": 2,
+    "conclusion": "success",
+    "headSha": "d9254008ca377cf43574e8262e06c33fc36fe366",
+    "status": "completed",
+    "url": "https://github.com/MattMSumner/meeting-notes/actions/runs/46649286510"
+  },
+  "first_attempt": {
+    "classification": "GitHub hosted macOS runner capacity: neither job acquired a runner or executed a step",
+    "run_id": 46649286510,
+    "python_job_id": 142648800314,
+    "swift_job_id": 142648800703,
+    "runner_assignments": 0,
+    "executed_steps": 0
+  },
+  "hosted_workflow_retries": 1,
+  "evaluation_model_retries": 0,
+  "source_changed_for_retry": false,
+  "boundary": "Post-run observation of CI on the published frozen head; later data/Plan publication CI is tracked separately in the PR and private closeout"
+}

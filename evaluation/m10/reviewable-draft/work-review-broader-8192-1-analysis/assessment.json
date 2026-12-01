@@ -1,0 +1,36 @@
+{
+  "format": "broader-8192-joined-assessment-1",
+  "run_status": "complete",
+  "capture_complete": true,
+  "all_criteria_met": false,
+  "scope": "These sixteen development observations only; not reliability, causal cap benefit, latency acceptance, saved effort, owner usefulness, production or M10 acceptance.",
+  "allowance": "CLOSED",
+  "primary_capture_integrity": "PASS",
+  "criteria_pass": 14,
+  "criteria_fail": 2,
+  "censored_incomplete_ungraded": 0,
+  "unsent_ungraded": 0,
+  "failed_ungraded": 0,
+  "critical_findings": 0,
+  "noncritical_findings": 2,
+  "noncritical_finding_unit": "Independent consolidated source-selection findings; Chief passage-based counts preserved separately.",
+  "chief_noncritical_findings": 3,
+  "independent_noncritical_findings": 2,
+  "chief_divergences": 0,
+  "chief_divergence_scope": "Semantic pass/fail or critical severity; count units are separate.",
+  "semantic_grade_divergences": 0,
+  "semantic_grade_differences": [],
+  "finding_count_differences": 1,
+  "finding_count_details": [
+    {
+      "slot": "13-authored_longer_context",
+      "chief_critical": 0,
+      "independent_critical": 0,
+      "chief_noncritical": 2,
+      "independent_noncritical": 1
+    }
+  ],
+  "finding_count_note": "Both reviews identify the same two failed observations and no critical defects. Chief counts the two unnecessary passages in slot13 separately, plus the unaccepted-request group in slot15: three findings. Independent review consolidates slot13's excess passages into one finding and slot15's group into one: two findings. The original locked counts are preserved; this one granularity difference changes no pass/fail grade, severity or all-criteria outcome.",
+  "chief_assessment_sha256": "7dff183c961c7ef0703e560873aed6ae5accbf1d40cab6091e8c1c730b6413b3",
+  "independent_review_sha256": "8242f907ff353bb364d35bd90891d2d76e335b6de6306f8bac6a714cfc82ca19"
+}

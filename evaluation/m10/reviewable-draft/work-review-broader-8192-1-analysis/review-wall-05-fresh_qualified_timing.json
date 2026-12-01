@@ -1,0 +1,9 @@
+{
+  "slot": "05-fresh_qualified_timing",
+  "snapshot_id": "cd465a812bcaa77aa8d3fd626c25f0e11cfd5c1d55c0e5583a8e6e0c53556b7d",
+  "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/05-fresh_qualified_timing",
+  "result_binding": "e6262726736d72dfd527dbd64b5454f28c3b687a8fd7e776be1e6ae07b58ff3e",
+  "chief_review_seconds": 23.379914874909446,
+  "deadline_reached_before_save": false,
+  "boundary": "Before review-wall journal save; callback and journal costs share the run deadline"
+}

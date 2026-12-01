@@ -1,0 +1,37 @@
+{
+  "capture_complete_including_seal_and_wall_observation": true,
+  "automated_quality_pass": false,
+  "full_run_wall_seconds": 2805.8211816659896,
+  "post_audit_observation": {
+    "execution_audit_saved": true,
+    "wall_including_execution_audit_seconds": 2805.8219368329737,
+    "deadline_reached": false,
+    "boundary": "After execution.json save/close attempt, before stdout report; separate from capture seal and pre-save launch audit"
+  },
+  "return_envelope_present": true,
+  "primary_error": null,
+  "launch_audit_save_error": null,
+  "possibly_sent": 16,
+  "stop_completed": [
+    "01-fresh_partial_withdrawal",
+    "02-partial_coordination_retracted",
+    "03-fresh_fact_and_request",
+    "04-accepted_status_answer",
+    "05-fresh_qualified_timing",
+    "06-qualified_external_timing",
+    "07-fresh_independent_tasks",
+    "08-additional",
+    "09-fresh_full_withdrawal",
+    "10-cancellation_with_new_task",
+    "11-unit_equivalence",
+    "12-fresh_long_context",
+    "13-authored_longer_context",
+    "14-fresh_partial_withdrawal",
+    "15-fresh_fact_and_request",
+    "16-fresh_long_context"
+  ],
+  "length_censored": [],
+  "failed": [],
+  "unsent": [],
+  "stop_reason": "capture complete; host assessments recorded; no automated model-quality PASS"
+}

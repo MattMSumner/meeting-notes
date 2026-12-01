@@ -1,38 +1,79 @@
-# M10 handoff — 2026-12-01, broader 8192-cap check authorized
+# M10 handoff — 2026-12-01, broader 8192-cap check finished; allowance CLOSED
 
 Continue `m10/notes-guided-enhancement`, [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
-The owner said **"Do it!"** to the [previous concrete proposal](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/next-proposal.json).
-This later authorization grants a new once-only allowance: **16 generations, 5400seconds
-whole execution, 360seconds each generation, 10seconds each metadata call, zero retries**.
-Original13 complete synthetic cases plus3named planned repeats, same fixed order,
-model/digest/defaults/schema-grounded prompt/temp1/thinktrue/streamtrue/context32768,
-cap8192/no seed override, unchanged strict decoder/renderer and prospective criteria.
-See the new [authorization](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/authorization.json),
-[criteria](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/criteria.json),
-[exact new requests](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/requests.json)
-and [historical expected identity](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/identity-reference.json).
-The historical proposal remains unchanged at its original unapproved boundary.
+All **16/16 scheduled generations** completed with valid stop answers and required
+Chief reviews. The prospective all-criteria condition **FAILED**: Chief and
+independent review agree on **14 passes, 2 relevance failures, 0 critical defects**.
+Independent grades were locked before Chief-grade or accounting exposure; independent
+primary-capture integrity and completion both PASS. No verdict, severity or source-
+reason disagreement and no derivative correction was required.
 
-Implement/review/check and publish an additive exact-source/wire/generation freeze,
-then Chief executes once and completes meaning/integrity/report/closeout work.
-Required Chief source-meaning review follows every valid actual saved render,
-including empty/final answers, before continuation. First critical meaning defect,
-technical/identity/storage/deadline failure or ANYlength stops all later slots.
-Length is incomplete/censored/ungraded: no accepted result/render/review. Noncritical
-relevance/burden findings may continue but fail their criterion. Runtime identity/default
-checks before/after each generation share5400seconds; zero separate live preparation
-calls, at most96metadata exchanges. All validation, callbacks, saves, cleanup/seal
-and launch audit boundaries count against execution time.
+Read the [report](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/report.md),
+[joined assessment](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/assessment.json),
+[Chief assessment](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/chief-assessment.json),
+[independent handoff](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/independent-review.md),
+[verification](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/verification.json)
+and [closed allowance](evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/closure.json).
+The sibling analysis has a separate seal outside both strict inventories.
 
-All earlier allowances stay CLOSED. No warmup, replacement, retry, resumption, extra
-observation or unused-budget transfer. This allowance closes on completion/required stop.
-No model/service/global configuration change, historical regrade, production integration,
-real meeting access, M10 Built or merge. AI-authored development data and3planned
-repeats establish no held-out performance, reliability, causal cap benefit or saved effort.
-Full40/full-note quality, production persistence/edit protection and owner actual-output
-usefulness remain gates; only owner `shipit` authorizes `git shipit` from this branch.
-Previous final-head CI46553154795 passed. Private task evidence:
-`.chief/runs/work-review-broader-8192-20261201`; older source/captures/grades immutable.
+- Slot 13 retains required offer/partial withdrawal/timing and independent checklist
+  context, but adds two unnecessary passages: an unaccepted PDF offer and a file-
+  location fact. Original writing survives unchanged.
+- Slot 15 retains the complete cutting request and explicit nonacceptance, but that
+  authored negative criterion requires an empty selection. Slot 03 selected nothing;
+  the planned repeat differs and fails relevance. No accepted promise is fabricated.
+- All remaining observations pass, including independent proposal/acceptance context,
+  both 30-turn observations and the partial-withdrawal repeat. Four valid rendered
+  observations preserve nonempty original writing separately.
+
+Preserve the finding-count units: Chief counts three noncritical findings (the two
+extra slot-13 passages separately, plus slot 15's group); independent review counts
+two consolidated findings, one per failed observation. This single granularity
+difference changes no grade, severity or acceptance outcome. Neither locked count
+was rewritten to match the other.
+
+Exactly 16 attempts, including all three named planned repeats; no failed, censored,
+unsent or retried generation, warmup, timeout or overrun. All 112 HTTP exchanges
+(16 generation/96 metadata) were 200 and their owned children reaped. All 32 before/
+after identity/default sets matched. Separate live preparation calls were zero.
+Launcher wall 2805.821181666s; post-audit-save 2805.821936833s (about46m46s), within
+5400s. Generation HTTP walls 47.494–332.192s; output counts 603–6897, all below8192.
+Callback walls 13.599–105.683s, total633.954s, include noticing/tool/submission waits;
+they are not pure reading time or saved effort. No latency acceptance target exists.
+
+Source `cbdf9f42178f3d9e849ab4b100c35b8608052e86`; published freeze
+`d9254008ca377cf43574e8262e06c33fc36fe366`. Freeze151files inclmanifest,
+SHA d334a3051f1bbcd1c15d769eb02eca56472aa8b61144ead0905c8e7e66c5abc8;
+capture916files inclmanifest,
+SHA d4a0a0bf53606890edd3556aa6d68617938630854d7416fdfeed7e19e2edbef7.
+Independent source/freeze/publication reviews passed; exact source passed format,
+lint, strict types and **2659 unit tests/6 integration tests excluded**,1202.87s.
+Targeted verification was140pass/1fake-clock-assertionfail followed by the corrected
+single-test pass, then the passing required full suite on final exact bytes.
+All3191protected files, including3046historical evaluation/prototype files, remain
+exact. Source formal repair rounds0. Hosted source-freeze CI46649286510 passed on
+attempt2; attempt1 acquired no macOS runners and ran no steps. Only hosted CI was
+retried; local model retries remain0. Later data/Plan-head CI belongs in PR/local ledger.
+
+**This and every earlier model allowance are CLOSED.** No retry, replacement,
+resumption, extra observation, warmup or unused-request/time transfer. Another model
+experiment needs fresh agreed scope and budget. Keep the original declarations,
+151-file freeze and916-file capture exact. Later analysis stays in the sibling folder.
+Raw thinking remains machine-only, with counts only in reports and meaning reviews.
+
+The original13 development cases and3named repeats are AI-authored, neither held out
+nor blinded. Variable output counts and changed negative-repeat selection establish
+no reliability, causal cap benefit or saved review effort. No new4096 comparison arm
+ran. All16 actual render copies,16complete source notes and16exact snapshot copies
+are in a fresh disposable49-file preview; hashes are in actual-preview.json and the
+local path in ignored Chief state. The app and production vault were not opened or
+modified; owner usefulness remains unassessed. These are work sections, not full notes.
+
+Focus/relevance remains unresolved. Full40/full-note quality, production snapshot/
+persistence/edit protection and owner actual-output usefulness remain gates before
+M10 Built. ProductionV11 stays unchanged; M10 remains unbuilt. No real-meeting pilot
+is authorized. Only owner `shipit` authorizes `git shipit`; never merge on GitHub.
+Private task evidence: `.chief/runs/work-review-broader-8192-20261201`.
 
 ---
 

@@ -1,0 +1,9 @@
+{
+  "slot": "09-fresh_full_withdrawal",
+  "snapshot_id": "aced805014951eb2c5cb85cf568a7ae4e49d52d657f80c66e2a7ba53965a2be4",
+  "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/09-fresh_full_withdrawal",
+  "result_binding": "12502aaccf7dc21b95a0960fda689556f1766f98c87ac2c91c4750b59e94c426",
+  "chief_review_seconds": 19.128120374982245,
+  "deadline_reached_before_save": false,
+  "boundary": "Before review-wall journal save; callback and journal costs share the run deadline"
+}

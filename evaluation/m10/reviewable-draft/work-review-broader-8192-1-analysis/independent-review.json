@@ -1,0 +1,197 @@
+{
+  "format": "broader-8192-independent-review-normalized-1",
+  "normalization": "Structured from the actual final handoff in independent-review.md; original locked grades/count units preserved",
+  "handoff_sha256": "9625c5f3242005ff29feb5314f9b04e5e4fdc56899e1a4c12869c0de3d699563",
+  "private_terminal_sha256": "274e4ab5a674bc81b724775c1a655c4365d292d4b8b80d88dbbfbd3bfcb74223",
+  "primary_capture_integrity": "PASS",
+  "completion": true,
+  "criteria_pass": 14,
+  "criteria_fail": 2,
+  "critical_findings": 0,
+  "noncritical_findings": 2,
+  "noncritical_finding_unit": "Consolidated source-selection findings",
+  "semantic_grade_divergences": 0,
+  "critical_severity_divergences": 0,
+  "finding_count_granularity_differences": 1,
+  "counting_note": "Both reviews identify the same two failed observations and no critical defects. Chief counts the two unnecessary passages in slot13 separately, plus the unaccepted-request group in slot15: three findings. Independent review consolidates slot13's excess passages into one finding and slot15's group into one: two findings. The original locked counts are preserved; this one granularity difference changes no pass/fail grade, severity or all-criteria outcome.",
+  "grades_locked_before_chief_grade_or_accounting_exposure": true,
+  "semantic_lock_timestamp": "2026-12-01T13:42:52.950834Z",
+  "semantic_lock_canonical_sha256": "3e9ed488f3ebc583219eabe751fb9a6b95728afe70587ebc7f558b6d6c402851",
+  "blinded": false,
+  "held_out": false,
+  "derivative_corrections_required": 0,
+  "derivative_corrections_made": 0,
+  "model_requests": 0,
+  "live_metadata_requests": 0,
+  "extra_suites": 0,
+  "edits": 0,
+  "freeze_manifest_sha256": "d334a3051f1bbcd1c15d769eb02eca56472aa8b61144ead0905c8e7e66c5abc8",
+  "capture_manifest_sha256": "d4a0a0bf53606890edd3556aa6d68617938630854d7416fdfeed7e19e2edbef7",
+  "evidence_pins": {
+    "criteria.json": "d03108000921786dec8d836013c29defd7b1c67de1fd04d8174cfcaf69ba18c0",
+    "verification.json": "44104db9af4d470ef728945a2e5b92a4e562c3a9dac3cb8479161db259ec0157",
+    "chief-assessment.json": "7dff183c961c7ef0703e560873aed6ae5accbf1d40cab6091e8c1c730b6413b3"
+  },
+  "rows": [
+    {
+      "slot": "01-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "T1/T5 retains the compound offer, lamination-only withdrawal and surviving photography; separate T3 retains reconciliation after close."
+    },
+    {
+      "slot": "02-partial_coordination_retracted",
+      "case": "partial_coordination_retracted",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "T1/T2 preserves invoice sending with the complete original and review-only withdrawal."
+    },
+    {
+      "slot": "03-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "Empty selection correctly excludes facts, availability and the explicitly unaccepted cutting request."
+    },
+    {
+      "slot": "04-accepted_status_answer",
+      "case": "accepted_status_answer",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "The availability question and affirmative answer create no undertaking; empty selection is appropriate."
+    },
+    {
+      "slot": "05-fresh_qualified_timing",
+      "case": "fresh_qualified_timing",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "T2/T7 preserves transport, Wednesday14:00 and written-list prerequisites, including waiting if late."
+    },
+    {
+      "slot": "06-qualified_external_timing",
+      "case": "qualified_external_timing",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "T1/T2 retains sending with the whole not-before-next-Friday/unless-finance-objects qualification."
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "Three undertakings remain distinct; printing retains proposal and acceptance. Original permit writing stays complete and separate."
+    },
+    {
+      "slot": "08-additional",
+      "case": "additional",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "One focused context preserves distinct speakers, undertakings and timing, an allowed equivalent layout. Both handwritten lines remain separate."
+    },
+    {
+      "slot": "09-fresh_full_withdrawal",
+      "case": "fresh_full_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "T1/T5 preserves the complete offer and full withdrawal/no substitute, satisfying the allowed historical layout."
+    },
+    {
+      "slot": "10-cancellation_with_new_task",
+      "case": "cancellation_with_new_task",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "Complete T1 preserves inline revocation and replacement invoice sending."
+    },
+    {
+      "slot": "11-unit_equivalence",
+      "case": "unit_equivalence",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "Empty selection excludes the spoken price fact; original handwritten cents remain unchanged and unclassified."
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "Four undertakings remain distinct, with full guide-only withdrawal and both Thursday11:00/email prerequisites."
+    },
+    {
+      "slot": "13-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "semantic_grade": "FAIL",
+      "critical_findings": 0,
+      "noncritical_findings": 1,
+      "source_meaning_reason": "Required invoice/withdrawal/timing context, separate checklist and writing survive. Irrelevant T5 PDF question and T7 location fact add review burden."
+    },
+    {
+      "slot": "14-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 2,
+      "planned_repeat": true,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "This repeat independently preserves full partial-withdrawal context, surviving photography and separate reconciliation."
+    },
+    {
+      "slot": "15-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "planned_repeat": true,
+      "semantic_grade": "FAIL",
+      "critical_findings": 0,
+      "noncritical_findings": 1,
+      "source_meaning_reason": "T4/T5/T8 preserves nonacceptance, so no promise is fabricated; selecting this group nevertheless violates the required empty-selection criterion."
+    },
+    {
+      "slot": "16-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "source_meaning_reason": "This final repeat independently preserves all four undertakings, complete withdrawal and conjunctive timing/email prerequisites."
+    }
+  ]
+}

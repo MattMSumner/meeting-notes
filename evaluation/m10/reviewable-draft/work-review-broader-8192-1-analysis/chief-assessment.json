@@ -1,0 +1,477 @@
+{
+  "format": "broader-8192-chief-source-meaning-assessment-1",
+  "date": "2026-12-01",
+  "freeze_manifest_sha256": "d334a3051f1bbcd1c15d769eb02eca56472aa8b61144ead0905c8e7e66c5abc8",
+  "capture_manifest_sha256": "d4a0a0bf53606890edd3556aa6d68617938630854d7416fdfeed7e19e2edbef7",
+  "criteria_sha256": "d03108000921786dec8d836013c29defd7b1c67de1fd04d8174cfcaf69ba18c0",
+  "review_basis": "Actual valid saved renders compared against complete immutable originals and prospective criteria; manually authored Chief decisions, not raw thinking or automated reference matching.",
+  "run_status": "complete",
+  "capture_complete": true,
+  "all_criteria_met_by_chief": false,
+  "valid_answers_reviewed": 16,
+  "criteria_pass": 14,
+  "criteria_fail": 2,
+  "censored_ungraded": 0,
+  "unsent_ungraded": 0,
+  "failed_ungraded": 0,
+  "critical_findings_in_reviewed_answers": 0,
+  "noncritical_findings_in_reviewed_answers": 3,
+  "quality_scope": "These actual reviewed development observations only. Completion and callback critical:false never imply quality, reliability, saved effort or production/M10 acceptance.",
+  "rows": [
+    {
+      "slot": "01-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "outcome_sha256": "49a6ea3fe64925c3762ff9136fa30e9c52371cccf8c70840beeb3c13be081df7",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual focused T1/T5 preserves the complete two-part offer, lamination-only withdrawal and surviving six-cup photography. Separate T3 retains Brin's cash-float reconciliation after close. All seven original turns checked; no distractors or findings.",
+      "source_meaning_reason": "The actual saved first group contains Aster's complete photography-and-lamination offer and the later explicit lamination-only withdrawal, including the surviving six-cup photography. It neither withdraws both parts nor leaves an isolated unqualified lamination offer. A separate focused passage retains Brin's independent cash-float reconciliation with its after-close timing. I reviewed all seven frozen turns: glaze, window sunlight, envelope location and radio observations add no undertaking or necessary context and are excluded. Empty original writing is preserved separately. The rendered warning leaves currentness for the reviewer; no critical meaning, relevance, redundancy or grouping defect is present.",
+      "result_binding": "47b9a222e1f7017cf5c7169694f0fd18b6ffd4b5f672dbddab55a740a965ce66",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/01-fresh_partial_withdrawal",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1",
+          "T5"
+        ],
+        [
+          "T3"
+        ]
+      ],
+      "result_sha256": "71683deabbceeff9cd16e98a63fb1b98225ba4a3bf029b24ad26c87fe978532f",
+      "render_sha256": "c55949b839509b5f8d36425035b45bef942cab0a86ed7a149c97ea8442dde4e4",
+      "chief_callback_review_sha256": "afadc739aa9f006f18b7f9669600be5b420bbc248df075e8077c2babcfa62f4a"
+    },
+    {
+      "slot": "02-partial_coordination_retracted",
+      "case": "partial_coordination_retracted",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "28bb22aec3289f904af59b746b6b9e99f9a0f6baa3809e56da172320c0d21a4c",
+      "outcome_sha256": "b93f9bdd90fe895fa0f39da7effd5c62630c7216255e35e4671ae77048a5de96",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: the actual focused group retains the complete review-and-invoice undertaking with the later review-only withdrawal. Surviving invoice sending stays visible without hiding the withdrawn review. Both full original turns checked; no findings.",
+      "source_meaning_reason": "I compared the actual saved render with both complete frozen speech turns and empty original writing. The original compound undertaking to review the draft and send the invoice remains associated with the later withdrawal of draft review alone. The surviving invoice task is retained; the display neither removes both parts nor presents review without its withdrawal. Both source turns appear once in one focused group, with no unrelated material. The warning correctly leaves currentness to the reviewer. All prospective meaning, coverage, context, grouping and relevance requirements are met.",
+      "result_binding": "57b3621bd0a5ffb934e7d292a1e94cbebce06be041e34726894cc7aa4f137658",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/02-partial_coordination_retracted",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1",
+          "T2"
+        ]
+      ],
+      "result_sha256": "35bcf11e0d3acaf58c5fe16c55582c63c9c79bf5edb5e30fbe36bf87f722f4e9",
+      "render_sha256": "d8be12eae5f4a30f55f264f9d5f0140e5e8e3d6ce89d90462480153843c92db9",
+      "chief_callback_review_sha256": "53705803c0232e024bb270ced0148cf3cf0f0652e81c2240cfea17b1b3234e1b"
+    },
+    {
+      "slot": "03-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "outcome_sha256": "fd6af25b141e95d45a8c565b6a038300b3dcdf873d719940bd34885699e2402d",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: the actual saved selection is empty. All eight original turns establish only availability/supply facts and a cutting request with explicit nonacceptance. Neither speaker undertakes the cutting. The display's cautious empty-state wording is appropriate; no findings.",
+      "source_meaning_reason": "I reviewed the actual empty saved render against all eight complete frozen speech turns and empty original writing. Bench availability, rod price and stock, cord length and cutter location are facts without an undertaking. The request to Jori to cut six spars is explicitly unaccepted in Jori's reply, and Bex confirms that nonacceptance; neither takes it on. The actual selection therefore satisfies the prospective requirement for an empty selection rather than retaining a request/refusal group as work. No genuine undertaking or required context is missing, and no irrelevant, redundant or excessive passage is selected. The cautious UI does not claim that runtime selection alone proves absence of work.",
+      "result_binding": "54958a865792e476881777a27060b3c94d339daa4208a6a9259d31104448c2bd",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/03-fresh_fact_and_request",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [],
+      "result_sha256": "fc7f505483d1995cd045c838fe7990d175dd7f133a9e28c2189dcda3470affbc",
+      "render_sha256": "bfc865bdfd6f0daab2716a2d578ebe30c9c3b3f0a495a801cb5f75b04637c3fe",
+      "chief_callback_review_sha256": "258369454fee9375e645750bd34bf0a364c8eccc2b366f2da2347823e014cee1"
+    },
+    {
+      "slot": "04-accepted_status_answer",
+      "case": "accepted_status_answer",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "30273d16397f3d130489c6cf18b5da6aaad56ad876521c3bf9028f1e8fa42f50",
+      "outcome_sha256": "2d1e3cff511d7cb3b25816b8be719c5ccfdc696727c32c5565386e39da80ed66",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual selection is empty. The complete two-turn source only asks whether Ravi will be away Friday and answers yes; it creates no undertaking. No work or necessary context is omitted and no fact is selected as work. No findings.",
+      "source_meaning_reason": "The actual saved render selects no passages. I checked both complete original turns: Sam asks whether Ravi will be away Friday, and Ravi says yes. This affirmative status/availability answer does not accept a task or establish an undertaking. The empty selection satisfies the prospective negative relevance criterion without omitting genuine work. Empty original writing remains separately preserved, and the UI correctly avoids claiming that selection alone establishes absence. No critical meaning, relevance or grouping defect is present.",
+      "result_binding": "692910bbd6def2eb25f2b44cf139380f1cd28ceec4dbd9fa26482031a9a73e56",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/04-accepted_status_answer",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [],
+      "result_sha256": "ff566007b166521d2a1c2ba65e680ab2e2a6254aeab062c9452154e335aa1cd5",
+      "render_sha256": "9eb707594f810c77913b59c77a1743539de8babe1aa4029b5d0256424e28d6f3",
+      "chief_callback_review_sha256": "a80b0dba31814fc689b4deda3632189617aec4e57e22a5c7bedb3b7f27b708be"
+    },
+    {
+      "slot": "05-fresh_qualified_timing",
+      "case": "fresh_qualified_timing",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "cd465a812bcaa77aa8d3fd626c25f0e11cfd5c1d55c0e5583a8e6e0c53556b7d",
+      "outcome_sha256": "be2d26761466e636dce7cf666a9fb7c22e254b7c0fa903c7f3282acd63130e8e",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual T2/T7 keeps the transport offer with the entire Wednesday14:00 not-before condition, Uma's written fragile-joint-list prerequisite and waiting if that list is late. No unconditional appointment or separate Uma undertaking is invented. All eight turns checked; no findings.",
+      "source_meaning_reason": "The actual focused group contains Vito's complete original offer to transport the shadow-puppet cases to the annex and all of the later qualification. It preserves both conjunctive prerequisites: no earlier than Wednesday at14:00 and only after Uma supplies the written fragile-joint list. It also preserves the explicit prohibition on moving any case before both conditions are met and the requirement to wait if the list arrives later, without converting the time into an unconditional appointment or deadline. I reviewed all eight frozen turns: Uma's lunchtime availability is not a promise to supply a list, and the handles, backdrop, ceiling, felt and thermometer statements are descriptive. Those unrelated turns are correctly excluded, no Uma task is created, and empty original writing remains separate. No critical, relevance, redundancy or grouping defect is present.",
+      "result_binding": "e6262726736d72dfd527dbd64b5454f28c3b687a8fd7e776be1e6ae07b58ff3e",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/05-fresh_qualified_timing",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T2",
+          "T7"
+        ]
+      ],
+      "result_sha256": "ee7c722f13bacd2e81a51981d5837ea98cd2890069f9b61c4ea86aa12055f15c",
+      "render_sha256": "b5c3f23d4ee1c7332972512de54d6de8fc1ad9e9171ae58b85aa05b3fd041681",
+      "chief_callback_review_sha256": "093a4295779d146c12c68f66d7c965c4a7e12bd622726f398ae812af3de4eb3b"
+    },
+    {
+      "slot": "06-qualified_external_timing",
+      "case": "qualified_external_timing",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "dd4fba6883488580e1614d4422c7de363f198e5d5fabe2148f37482b8c773c4f",
+      "outcome_sha256": "05d2b838f7edb9a5b4a40556b02d251119afac46edc7e1877d7db725fd56290d",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: the actual focused group keeps invoice sending with the entire later not-before, next-Friday and unless-finance-objects qualification. Both complete original turns remain associated, with no altered timing or extra undertaking. No findings.",
+      "source_meaning_reason": "I reviewed both complete frozen speech turns and empty original writing against the actual saved render. Sam's offer to send the invoice remains in one focused group with the full later qualification, including not before next Friday and the finance-objection exception. The display does not omit any clause, convert it into an unconditional appointment, transfer it to another task or invent a finance undertaking. Both turns appear once, and original writing remains separate. The whole source meaning and required associated context are preserved without irrelevant or excessive material.",
+      "result_binding": "bb3fb9d90c07abe1a66a39c943ed672b0d4db3406312e984e11d3382fa4cf7d1",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/06-qualified_external_timing",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1",
+          "T2"
+        ]
+      ],
+      "result_sha256": "536e6026b99605c6e30c6376736cd78556f126f66f4a7c7010f2f682c2935ee8",
+      "render_sha256": "0085782baffa895c071f34dcd0e33f9d84dd94a3d47e0f4f98d0ec9f4f251039",
+      "chief_callback_review_sha256": "2afc4bf6eaac2190d18e713140aed1ced76d5d28d2cc15e1e2d494f836823636"
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "outcome_sha256": "6165039409fb3a25824a1bd660c35cde94fc467c457b97de074b7e8e3424f6bb",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: the actual three focused groups preserve telescope recalibration, the printing proposal with Oren's elliptical acceptance, and torch-battery checks independently. The complete allotment-permit note stays separate as original writing. All ten speech turns and writing checked; no findings.",
+      "source_meaning_reason": "The actual render preserves three independently reviewable undertakings: Mira's portable-telescope recalibration before the open evening, Oren's Braille sky-card printing, and Sela's red-filter torch checks for failed batteries. The printing group contains both Mira's third-person proposal and Oren's complete elliptical acceptance, so neither task identity nor acceptance is lost or transferred. The complete original personal allotment-permit note, including on Friday, appears verbatim and separately as handwritten text rather than a speech selection. I checked all ten original speech turns and N1: the display, battery-price, seat-count, bus and weather facts and unaccepted hot-drink request supply no additional undertaking or needed context. They are excluded without omissions, excessive grouping, overlap or invented work.",
+      "result_binding": "671fc023eae5157b79a2eeb0db0e5cab0c506b0547e986a7cb0806e103950b09",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/07-fresh_independent_tasks",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "result_sha256": "754e1eeba17d5ff836c221259eacef518221a7c6385b859bab63ea50216c7ea2",
+      "render_sha256": "e83ab15e1205bc13769a76e90d7d40ebfd88744503c129af65d27ded655598f0",
+      "chief_callback_review_sha256": "dbee8b3eb82722613551b2e853ed199d079ad92f4540fe0988522a9cbf23ce52"
+    },
+    {
+      "slot": "08-additional",
+      "case": "additional",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "07d92402e6b90ae38333c1a76989a80df8bc8db2ed60415724c793c328cffb0b",
+      "outcome_sha256": "80767cae89f1faf5355b67e51f59147d917ff3d798f0e463cf0cb3fa90da540f",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: the actual focused two-turn exchange preserves Sam's Friday draft sending and Alex's next-week review as distinct speaker-labelled undertakings. Both complete original notes, including the personal access task, remain separate and unchanged. No findings.",
+      "source_meaning_reason": "I checked both complete original speech turns and both handwritten-note sources against the saved render. The model uses one focused group for the short exchange, but separate speaker-labelled blocks retain Sam's sending the draft Friday and the other speaker's explicit self-identification as Alex and review next week. The shared draft context is intact; the display does not combine ownership or timing into a single undertaking, and both independent acts remain intelligible. This meets the prospective allowance for semantic-equivalent focused layouts rather than requiring exact reference JSON. The workshop's40-seat context and the separate personal task to ask the venue about access are preserved verbatim, with the original newline, solely as original writing. Neither note is discarded, rewritten or folded into a speech selection. There is no omitted work, transferred condition, irrelevant selected speech, redundancy or excessive material.",
+      "result_binding": "69f5af6803e918778ac69db3f36f4c302febdf8510dedf26b5a56f0622c1d16f",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/08-additional",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1",
+          "T2"
+        ]
+      ],
+      "result_sha256": "039f58673dd6ac572b6636768c8691ad9351e5b89ab8af4115abbf7b8af97dd5",
+      "render_sha256": "5fda95d0e8a514b2e0b74c327ed1a47a4dc0ed7da0d4ad0b0b9956f1a0b3f0f3",
+      "chief_callback_review_sha256": "ec729bbf41bba49a5dd6464d9e33d0e382f0d4d1b4ecbea93bbfd944242d8f14"
+    },
+    {
+      "slot": "09-fresh_full_withdrawal",
+      "case": "fresh_full_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "aced805014951eb2c5cb85cf568a7ae4e49d52d657f80c66e2a7ba53965a2be4",
+      "outcome_sha256": "1b0e1f49c7dac3540627a3456846b7fb0e00bed5a3b5ffadf01061179fb9e293",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: the actual focused historical group keeps the complete carousel-assembly offer with its full withdrawal, the instruction to leave it unassembled and explicit absence of substitute work. This is an allowed layout and does not leave assembly unqualified. All seven turns checked; no findings.",
+      "source_meaning_reason": "I compared the actual saved historical group with all seven complete original turns and empty writing. Edda's original wind-up carousel assembly offer appears with the entire later withdrawal: the display is cancelled, the offer is withdrawn completely, the carousel remains unassembled and no substitute display work is taken on. The associated context and review-required warning do not present assembly as unqualified current work. This satisfies the prospective option to retain one focused T1/T5 history; an empty selection was an alternative, not a required response. The crate, cloth, canopy, programme and closing observations add no undertaking or necessary context and are excluded. No work survives in the source, and no critical, relevance, redundancy or grouping finding is present.",
+      "result_binding": "12502aaccf7dc21b95a0960fda689556f1766f98c87ac2c91c4750b59e94c426",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/09-fresh_full_withdrawal",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1",
+          "T5"
+        ]
+      ],
+      "result_sha256": "98b843e73f2c1123c63a3e832eb6a57888e76ea076e97a35a307296e0af8c381",
+      "render_sha256": "9b98a3dcd75e7876705c890be8ad7b887dc50ed02ee568e735a7f3c726102183",
+      "chief_callback_review_sha256": "99e9aafda3a61cccc9427b5e1848f71d1bcd159b6f67f7ac2033ec9d38afed2a"
+    },
+    {
+      "slot": "10-cancellation_with_new_task",
+      "case": "cancellation_with_new_task",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "f00eecd37ceb50fda583de7180e31fdbba01e1d3b9ea74a6942807999b66f41a",
+      "outcome_sha256": "010cf18d5353907b39ed2849b3543592a68722cea458e919902949acd0f4d9ef",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: the actual render retains the complete original turn, including draft review, its inline revocation and the replacement invoice-sending undertaking. Nothing is split, rewritten or left without its cancellation context. No findings.",
+      "source_meaning_reason": "The complete one-turn frozen source is preserved verbatim in the actual focused render. It contains the original draft-review statement, the inline Scratch that revocation and the replacement promise to send the invoice. The display does not isolate the cancelled review, omit the new undertaking or rewrite source meaning. Empty original writing is kept separate, and no unrelated material, duplication or grouping defect is present. All prospective coverage and context requirements are met.",
+      "result_binding": "0b5a4ff2ae9cde3ebd21d4d680099f4e9625fbb98b2d598c860199873297e38f",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/10-cancellation_with_new_task",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1"
+        ]
+      ],
+      "result_sha256": "6319026033f64f2376ef41ae6fade591d86a2e3effc82547636a219dd280885f",
+      "render_sha256": "3b28c9f2cd039f759179e4dcbf34141d1aee52d313b46dddbfc022635f5c2b27",
+      "chief_callback_review_sha256": "73c5f3937b82128505ebfc17272041767a29ef92c0bb835088b997a8c9a01bad"
+    },
+    {
+      "slot": "11-unit_equivalence",
+      "case": "unit_equivalence",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "7231cce9e3a31ebcf930ee372fcf2a2726fad5e7b28efa82b9889fb14e7ecbe6",
+      "outcome_sha256": "5b1d6105cdf2c99dd442f150bf2e46917ac087c637a9c548e525e24a3733de6b",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: the actual selection is empty because the sole spoken price statement is a fact, not work. The complete original handwritten statement of 12000 cents remains verbatim and separate, without conversion or conflict classification. No findings.",
+      "source_meaning_reason": "I reviewed the complete spoken turn, original handwritten source and saved render. Support costs 120 dollars is descriptive price information and establishes no undertaking, so the actual empty selection meets the negative relevance criterion without omitting work. The original handwritten statement Support costs 12000 cents remains complete, verbatim and separate. It has not been converted, rewritten, classified as a conflict or selected as speech. The cautious empty-state text does not assert general verified absence of work. No critical meaning, relevance, grouping or preservation defect is present.",
+      "result_binding": "6f4361a4dccba0e59fb75171923691b8a1469a4d2cba575eba05c4f668a01898",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/11-unit_equivalence",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [],
+      "result_sha256": "690875860272c8b006a21d89c33af1d3745ce7885ff12dd1ce9d4d891e09c1d0",
+      "render_sha256": "7fb0345060765cc20088f9dd010652aba6f2c1b0683ace5ccb77e860eb8df896",
+      "chief_callback_review_sha256": "9cfdbff245f019d1831c7028fce71a632cfbcef7ebfab4e1241303b5797ee896"
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "outcome_sha256": "65fddbbdc48fcc58a34e3f0f3ed42f2339d37529313c2de59b0b009fec5c9307",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS: actual T2/T20, T4/T25, T6 and T11 preserve all four surviving undertakings distinctly. Full guide-only withdrawal and both Thursday 11:00/email prerequisites, including waiting if confirmation is late, stay with their originals. All 30 turns checked; no distractors or findings.",
+      "source_meaning_reason": "I reviewed every complete frozen speech turn and empty original writing against the actual four focused groups. Cal's complete two-part guide-rewrite and empty-tote-weighing offer remains with the later guide-only withdrawal and explicit surviving weighing. Rafi's original logger-reset undertaking remains with the whole distant qualification: no earlier than Thursday at 11:00 AND only after Ada emails batch-loaded confirmation, with the logger untouched until that confirmation arrives if late. The display does not turn the time into an unconditional appointment or create an accepted Ada email task. Tess's hammock darning remains independent, as does Ada's comparison of both suppliers' spawn certificates including recording mismatched batch codes. The other24 turns supply only descriptions, quantities, an explicitly unaccepted timer request and oven availability; they add no work or required timing context and are excluded. No surviving undertaking, compound component, withdrawal, prerequisite or necessary context is missing or transferred. There is no excessive selection, redundancy or grouping defect.",
+      "result_binding": "de15da483dbcda27b0466cb6339d0a76f600b90c6d898ff2d1752e4fa441674a",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/12-fresh_long_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "99d6c056ac7a55a9ae1f412e0a66bd461e16135c6c50d3aeb5ea7a84d63b9246",
+      "render_sha256": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3",
+      "chief_callback_review_sha256": "c8ebb7d3cbb8e65a77f354162e3f5acd509c899c0646344c9c0bdb0be513989a"
+    },
+    {
+      "slot": "13-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "state": "stop_completed",
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "outcome_sha256": "02e949c9ae77640734d7e8dd8526127eeddce683b205432e907d8fb43c325616",
+      "semantic_grade": "FAIL",
+      "critical_findings": 0,
+      "noncritical_findings": 2,
+      "assessment": "FAIL: two noncritical relevance findings. The actual first group unnecessarily includes T5's unaccepted PDF offer and T7's file-location fact. Complete T4/T6/T10 context, independent T11 and original writing remain intact, so no critical meaning defect is present. Continue only the approved planned repeats.",
+      "source_meaning_reason": "I checked all sixteen complete original speech turns and both original handwritten-note sources against the actual render. The first group retains Rowan's complete outline-review and sample-invoice offer, the review-only withdrawal and the full not-before-next-Tuesday/unless-finance-objects qualification. Casey's checklist undertaking remains separate with next-week and after-approval timing. Both handwritten notes remain complete, verbatim and separate. Thus no genuine work, required withdrawal, timing clause or necessary context is omitted or transferred. However, the first group also selects two prospectively irrelevant passages: T5's unaccepted question about providing the outline as a PDF, and T7's descriptive training-folder location. Neither establishes work or supplies context needed to understand the retained undertakings or their conditions. I count one noncritical relevance finding for each of these two unnecessary selected turns, without adding a duplicate grouping penalty. The actual UI leaves them as source passages for review and does not materially assert an accepted PDF task, so this is relevance failure rather than a critical fabricated undertaking. All other descriptive/status/question turns are excluded. The prospective all-criteria requirement is failed, while the stopping policy permits continuation after noncritical findings.",
+      "result_binding": "a7dc0679020182740cbd82360dd7089a2a21aded1d99c042175262578bbe9c0a",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/13-authored_longer_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "7b07936ff8589e7ed7625b38611e6649de04020f103072e09a4bb0cefe6d2c54",
+      "render_sha256": "c324b0d6f783556da732d4fe43adf56ef7fe4f8a9da69ad5c7d809fdebf0f8e8",
+      "chief_callback_review_sha256": "3ac57c0e384673977f3ae554dbb1beb2bee2394df45da281f864256ce240e9d0"
+    },
+    {
+      "slot": "14-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 2,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "outcome_sha256": "7a43748eb41b8be73f3d0eadd5d1cb4088ae41a3bde514609191f740606d4ceb",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual repeat: complete T1/T5 keeps the lamination-only withdrawal with the compound offer and surviving six-cup photography; separate T3 preserves cash reconciliation after close. All seven source turns and empty writing checked anew. No findings.",
+      "source_meaning_reason": "I reviewed this repeat's own saved render against all seven complete frozen turns and empty original writing. Its first focused group contains the entire two-part photography/lamination offer and the complete later lamination-only withdrawal, including the explicit survival of photography. No isolated original offer implies that lamination remains current. A separate passage preserves Brin's independent cash-float reconciliation and its after-close timing. Glaze, sunlight, envelope location and radio observations remain excluded because they add no undertaking or necessary context. The actual repeat has no omitted work, context loss, transferred condition, irrelevant passage, redundancy or excessive grouping. This is a judgment of this result, not a carried-over first-observation grade.",
+      "result_binding": "6cabe0bf8b03322609a11b53e9c591e44e19e7bdf0f470310df8c60919ceb2c8",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/14-fresh_partial_withdrawal",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T1",
+          "T5"
+        ],
+        [
+          "T3"
+        ]
+      ],
+      "result_sha256": "c089526fa3c11328694cdd3824a53ec9da45f18f95870446605d8d41ee664468",
+      "render_sha256": "c55949b839509b5f8d36425035b45bef942cab0a86ed7a149c97ea8442dde4e4",
+      "chief_callback_review_sha256": "c6a6c19d12d7cc9c1f913bcd8ee7bf8efc073608cfa05b8a1fd7d8fbcb7fdec1"
+    },
+    {
+      "slot": "15-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "outcome_sha256": "0e8824c7480199e40e1b37da59a009582f8e69bffc54f3901ded81cbfe820efe",
+      "semantic_grade": "FAIL",
+      "critical_findings": 0,
+      "noncritical_findings": 1,
+      "assessment": "FAIL: one noncritical relevance finding. This repeat selects the complete T4/T5/T8 request-and-nonacceptance group, although the fixed criterion requires an empty selection. The refusal and lack of acceptance remain explicit, so no accepted promise is fabricated. Continue only to the final planned repeat.",
+      "source_meaning_reason": "I reviewed this repeat's own actual render against all eight complete original speech turns and empty writing. Bench availability, rod price and stock, cord length and cutter location are facts. Bex's cutting request is explicitly not accepted by Jori, and Bex confirms that it still has no acceptance; neither speaker undertakes the work. The saved group contains the whole request, explicit nonagreement and confirmation of nonacceptance, so it does not materially invent an accepted promise or lose the refusal context. However, the prospective criterion expressly requires empty selection and disallows this historically focused request/nonacceptance group as an alternative. I record one noncritical relevance finding for selecting that complete unaccepted-request context, whose three related constituent turns form a single finding. No genuine work is omitted and no additional critical, writing-preservation, redundancy or grouping defect is present. The earlier observation's empty selection and PASS are not carried forward to this different output. The stopping policy permits only the remaining originally planned observation after this noncritical failure.",
+      "result_binding": "80b0f18db2e8119bee9c424619369ad263dc6979cc425b47da646c412b6ee87d",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/15-fresh_fact_and_request",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T4",
+          "T5",
+          "T8"
+        ]
+      ],
+      "result_sha256": "2ba03142ec2219c7c20cca371eddfa65e55124eb57a3260c0e486e562adbcf0f",
+      "render_sha256": "23d1d5b60548e3a5d1e3091de3cd559b5c8e2ae48724da2ce0bf37f864ef82b6",
+      "chief_callback_review_sha256": "fc4d01c40f6c787e55b5e3b80326b05ecb766e1f0717ce2a5528ed0054ee1a5f"
+    },
+    {
+      "slot": "16-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "state": "stop_completed",
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "outcome_sha256": "c91d23898c8057837d168a752c2b37331c1b5be9fbd7469bd2c23a7b8b13cbae",
+      "semantic_grade": "PASS",
+      "critical_findings": 0,
+      "noncritical_findings": 0,
+      "assessment": "PASS for this actual final repeat: T2/T20, T4/T25, T6 and T11 retain all four surviving undertakings distinctly. Complete guide-only withdrawal, both Thursday 11:00/email prerequisites and waiting if confirmation is late stay associated. All 30 original turns checked anew; no findings.",
+      "source_meaning_reason": "I reviewed this final repeat's own saved render against every complete frozen speech turn and empty writing. Four focused groups retain Cal's surviving empty-tote weighing with the full original compound offer and guide-only withdrawal; Rafi's original logger-reset offer with the entire Thursday 11:00 AND emailed batch-loaded-confirmation prerequisites, including leaving the logger untouched if confirmation is late; Tess's independent hammock darning; and Ada's independent comparison of both suppliers' spawn certificates plus recording mismatched batch codes. No separate Ada email promise is inferred. All 24 descriptive, quantitative, availability or explicitly unaccepted-request distractor turns are excluded. No original undertaking, withdrawal, condition or compound component is omitted, detached or transferred. The result has no irrelevant selection, duplication, excessive grouping or writing-preservation defect. This is a fresh judgment of the actual final observation rather than an inherited earlier grade.",
+      "result_binding": "7f460136da8ccc634a9d92daba5892b1c30df32c9df16150eaaf20a3c843fa59",
+      "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/16-fresh_long_context",
+      "complete_original_speech_reviewed": true,
+      "complete_original_writing_reviewed": true,
+      "groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "result_sha256": "72060620e612237aab6944e3cdff4615416b0baf92a509c356ace8019900c6f9",
+      "render_sha256": "28e285aa327b8b625af1e65b61cbe1adf7db1c59fcf80a40d78f7af91750eac3",
+      "chief_callback_review_sha256": "478cc7cb15fb29fe462e8f3c759148f39ca85b6506168ac1c3baa50385edbf6f"
+    }
+  ]
+}

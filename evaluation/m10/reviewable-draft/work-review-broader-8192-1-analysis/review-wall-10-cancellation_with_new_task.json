@@ -1,0 +1,9 @@
+{
+  "slot": "10-cancellation_with_new_task",
+  "snapshot_id": "f00eecd37ceb50fda583de7180e31fdbba01e1d3b9ea74a6942807999b66f41a",
+  "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c/10-cancellation_with_new_task",
+  "result_binding": "0b5a4ff2ae9cde3ebd21d4d680099f4e9625fbb98b2d598c860199873297e38f",
+  "chief_review_seconds": 13.598645584075712,
+  "deadline_reached_before_save": false,
+  "boundary": "Before review-wall journal save; callback and journal costs share the run deadline"
+}
