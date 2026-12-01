@@ -1,0 +1,12 @@
+{
+  "declarations_harness_initial": "KeyError options on intentionally model-neutral Prepared payload. Initial source/log retained; fixed harness explicitly adds declared runtime fields. No source/declaration edits.",
+  "runtime_AST_harness_initial": "Overbroad observation-keyword assertion also visited summary keyword with a different expression. AssertionError before proof output; corrected filter transforms only the two exact declared schedule expressions. No project edits.",
+  "current_proofs": [
+    "declaration-checks.json",
+    "chief-pure-s1.json",
+    "chief-runtime-comparison.json",
+    "launch-finalization-checks.json",
+    "verdict-helper-checks.json"
+  ],
+  "runtime_comparison": "Initial generic comparison reported _run unequal as expected for schedule; exact narrow transform now proves only two schedule keywords and deadline text differ."
+}

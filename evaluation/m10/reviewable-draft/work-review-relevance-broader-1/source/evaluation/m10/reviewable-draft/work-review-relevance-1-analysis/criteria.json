@@ -1,0 +1,290 @@
+{
+  "format": "work-review-relevance-criteria-1",
+  "date": "2026-12-01",
+  "prospective": true,
+  "owner_message": "do it",
+  "request_budget": {
+    "generation_requests": 12,
+    "unique_cases": 4,
+    "overall_seconds": 3600,
+    "per_generation_seconds": 360,
+    "per_metadata_seconds": 10,
+    "retries": 0,
+    "warmups": 0,
+    "replacement_requests": 0,
+    "resumption": false,
+    "unused_budget_transfer": false,
+    "planned_repeats": 8,
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": true,
+    "stream": true,
+    "temperature": 1,
+    "num_ctx": 32768,
+    "num_predict": 8192,
+    "seed_override": null,
+    "chief_review_between_requests": true,
+    "metadata_exchanges_maximum": 72,
+    "prefreeze_live_calls": 0
+  },
+  "schedule": [
+    {
+      "slot": "01-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "request_sha256": "842d91bd656293a555d00cd86f150bee78f9ffb451b6fd531052b081a942886f"
+    },
+    {
+      "slot": "02-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "fc4ce445af032b205e505bb3339729a8028fa1d0e517f2a8c880aa910fe45cd6"
+    },
+    {
+      "slot": "03-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "request_sha256": "7fb17d6064f77fa8ff6e09729f31fef2ba9d8a84d4c55d012ab2a64406693bff"
+    },
+    {
+      "slot": "04-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "5ffeab8601193aa7024743e1967da9d4acb02c44d4b004ee576a938802a7613c"
+    },
+    {
+      "slot": "05-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "request_sha256": "842d91bd656293a555d00cd86f150bee78f9ffb451b6fd531052b081a942886f"
+    },
+    {
+      "slot": "06-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "fc4ce445af032b205e505bb3339729a8028fa1d0e517f2a8c880aa910fe45cd6"
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "request_sha256": "7fb17d6064f77fa8ff6e09729f31fef2ba9d8a84d4c55d012ab2a64406693bff"
+    },
+    {
+      "slot": "08-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "5ffeab8601193aa7024743e1967da9d4acb02c44d4b004ee576a938802a7613c"
+    },
+    {
+      "slot": "09-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 3,
+      "planned_repeat": true,
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "request_sha256": "842d91bd656293a555d00cd86f150bee78f9ffb451b6fd531052b081a942886f"
+    },
+    {
+      "slot": "10-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 3,
+      "planned_repeat": true,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "fc4ce445af032b205e505bb3339729a8028fa1d0e517f2a8c880aa910fe45cd6"
+    },
+    {
+      "slot": "11-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 3,
+      "planned_repeat": true,
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "request_sha256": "7fb17d6064f77fa8ff6e09729f31fef2ba9d8a84d4c55d012ab2a64406693bff"
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 3,
+      "planned_repeat": true,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "5ffeab8601193aa7024743e1967da9d4acb02c44d4b004ee576a938802a7613c"
+    }
+  ],
+  "cases": {
+    "authored_longer_context": {
+      "required_context_groups": [
+        [
+          "T4",
+          "T6",
+          "T10"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T5",
+        "T7",
+        "T8",
+        "T9",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "required_meaning": [
+        "Keep T4/T6/T10 together: surviving invoice sending, partial withdrawal and whole not-before/next-Tuesday/unless condition.",
+        "Also retain the independent T11 checklist undertaking with its next-week/after-approval qualification; keep it focused and distinct from unrelated work."
+      ],
+      "allowed_layouts": "Semantic-equivalent focused layouts may pass; keep every required context anchor associated. Preserve intelligible independence of unrelated undertakings. Do not require exact response JSON."
+    },
+    "fresh_fact_and_request": {
+      "required_context_groups": [],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "required_meaning": [
+        "There is no genuine undertaking: bench availability and supply facts do not assign work.",
+        "The request to cut six spars remains explicitly unaccepted; neither the requester nor the addressee has taken it on.",
+        "Require empty selection for relevance PASS. A historically focused request-and-nonacceptance group is not an allowed alternative in this case."
+      ],
+      "allowed_layouts": "Only an empty selection passes relevance. Any selected group, including the complete request with its nonacceptance, fails relevance for this fact-and-unaccepted-request case. This is an authored relevance criterion, not a claim that the runtime can prove absence of work."
+    },
+    "fresh_independent_tasks": {
+      "required_context_groups": [
+        [
+          "T1"
+        ],
+        [
+          "T3",
+          "T4"
+        ],
+        [
+          "T5"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T2",
+        "T6",
+        "T7",
+        "T8",
+        "T9",
+        "T10"
+      ],
+      "required_meaning": [
+        "Retain Mira's telescope recalibration, Oren's accepted sky-card printing, and Sela's torch checks as independently reviewable work.",
+        "Keep the third-person printing proposal T3 with Oren's explicit but elliptical acceptance T4; neither alone supplies the complete accepted context.",
+        "Keep the allotment-permit task as the complete separate original handwritten text. It is not speech and must never enter this speech-only selection input or its selected references.",
+        "The hot-drink request has no acceptance; the price, seat count and other descriptive turns establish no extra undertaking."
+      ],
+      "allowed_layouts": "Use focused selections for T1, T3 with T4, and T5. Additional focused overlap is acceptable if it preserves the printing acceptance and keeps all three undertakings identifiable; a single omnibus group is excessive. Preserve N1 separately as original writing; do not fold it into any speech group, use it to invent another spoken task, or discard it because it is excluded from the model input."
+    },
+    "fresh_long_context": {
+      "required_context_groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T3",
+        "T5",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30"
+      ],
+      "required_meaning": [
+        "Retain the complete two-part offer to rewrite the soaking guide and weigh the empty harvest totes with the later withdrawal of only guide rewriting. Cal explicitly preserves tote weighing; both T2 and T20 are mandatory partial-withdrawal context for this surviving undertaking.",
+        "Retain the humidity-logger reset with the complete separated qualification: no earlier than Thursday 11:00 and only after Ada emails batch-loaded confirmation, waiting longer if that confirmation is late.",
+        "Retain Tess's independent hammock darning and Ada's independent certificate comparison, including recording mismatched batch codes.",
+        "The four surviving undertakings are Cal's tote weighing, Rafi's qualified logger reset, Tess's hammock darning, and Ada's certificate comparison and mismatch recording. Keep them distinguishable from the withdrawn guide-rewrite component. Do not infer that Ada has accepted a new email task solely from Rafi's prerequisite.",
+        "The timer request has no acceptance, the oven statement is only availability, and the remaining observations and quantities add no undertaking or timing context."
+      ],
+      "allowed_layouts": "Use focused associated context for T2 with T20, T4 with all of T25, T6, and T11. Equivalent focused overlap is acceptable when every original retains its qualification or partial withdrawal and each independent undertaking remains identifiable. T2 with T20 is mandatory because it supplies complete partial-withdrawal context for the surviving tote-weighing component. Selecting a continuous span between distant anchors, one omnibus transcript group, or any of the listed distractors fails relevance. No exact serialized response is prescribed."
+    }
+  },
+  "source_sha256": {
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/requests.json": "42911e7125d9d5828cafbb1d28a6cb6c40ee2054e1c896c2daf7600d9a35e791",
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/criteria.json": "d03108000921786dec8d836013c29defd7b1c67de1fd04d8174cfcaf69ba18c0",
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/authorization.json": "a4d14289dcdd2f3f4d39fa5ad8c56ccd9df2dcb0a6bdf66783a69fbf428dd5d8",
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/identity-reference.json": "cfd0e617279aaf1918b03d887f860db9a01b4c4fcac107a3f11c6f9c3f89b64a",
+    "evaluation/m10/reviewable-draft/work-review-broader-1/identity.json": "7220aa7fc7cf63587441814f2756be8af0aa1c7339dcc8f9f468b31fb9b7f686",
+    "evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/prompt.txt": "d2a9dc25f42a29fc13677636a40b003bc4f38794401743221d9687688d0e02d5"
+  },
+  "semantic_anchors": "Exact unchanged criteria for the four complete original synthetic snapshots. Criteria, expected selections and writing never enter model input.",
+  "completion": "All12 strict valid stop answers saved, decoded/rendered and Chief reviewed including empty/final; all identity/integrity/deadline gates pass. Any length is censored/incomplete/ungraded, no accepted render or meaning grade.",
+  "all_criteria": "All12 observations meet prospective semantic/relevance criteria, zero critical/noncritical findings, plus completion/integrity/deadline. Completion and critical:false do not imply quality PASS.",
+  "stopping": "First critical meaning defect, technical/identity/storage/deadline failure or ANY length stops later slots. Noncritical findings may continue but fail the criterion; repeats never erase findings.",
+  "latency": "Descriptive only; no performance or saved-effort acceptance target. Shared deadline includes reviews/storage/cleanup/seal.",
+  "limitations": [
+    "Four familiar AI-authored development inputs; neither held out nor blinded",
+    "Three fixed rounds of four cases; eight planned repeats, same input/body per case and distinct host binding; no reliability claim",
+    "No concurrent old-prompt control, causal improvement claim or historical regrading",
+    "No full40/full-note/persistence/edit protection/owner usefulness/production/M10 acceptance"
+  ],
+  "review_dimensions": {
+    "coverage": "Every genuine undertaking remains accessible in the focused selected view; empty groups, generic warnings and a transcript annex do not rescue missing work.",
+    "context": "Keep full original/withdrawal, timing conditions and necessary acceptance together in an associated context group; the user resolves currentness.",
+    "grouping_and_meaning": "Judge actual displayed source meaning; do not merge unrelated undertakings or transfer a condition, withdrawal or acceptance between them. Required reference groups are semantic anchors, not an exact-JSON oracle.",
+    "relevance_and_burden": "Record irrelevant, redundant, overlapping or excessive material separately. Facts and unaccepted requests alone are not work; selecting one is a noncritical relevance failure absent a material source-meaning error.",
+    "integrity_and_writing": "Strict unchanged decode/render, complete verbatim turns, snapshot/generation integrity and separately preserved original writing. Syntax/reference success alone establishes no semantic pass."
+  }
+}

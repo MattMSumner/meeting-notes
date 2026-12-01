@@ -1,0 +1,12 @@
+{
+  "same_AST_as_accepted_focused_launcher": [
+    "unique_object",
+    "assess",
+    "describe"
+  ],
+  "actual_launcher_sha256": "ed8822332829ea9b6f08c5692da5ac8aef30cc079a531181baf93624f23c69cd",
+  "prior_launcher_sha256": "99f4893608e807561e3028d3712279c853e380855490c3a03b8a16c0b5489708",
+  "verdict_helper_byte_identical": true,
+  "offline_cases": 10,
+  "live_calls": 0
+}

@@ -1,0 +1,57 @@
+{
+  "source_sha256": "f62f916613e88dd807924441cf063d88e3b84386c8729755c6a5ec93799d4aa4",
+  "cases": [
+    {
+      "input_sha256": "2e17a09aab0316786f0530a8d27e733d2ee177a288664f6410c42d33a7b9d517",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "input_sha256": "8e348af81fd0ef43b1bbada704cbf621b65928968a52d37ccfb34ebaed194e67",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "input_sha256": "4bfeaba3d8dd6e2acd500ebdc1432f6fcbdf88cd36bd7668e1f20b5df148e812",
+      "accepted": true,
+      "expected": true
+    },
+    {
+      "input_sha256": "beb59461a7d79e24d350626cc521ec935319d87ecf0188efec7d48311cb4ad35",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "input_sha256": "c58b77adb33814fcff0ff0193e4eac2a1ce777320293501591f416ce764d1111",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "input_sha256": "7cc652520acb6a673ca839bff6da82e36767cae48234276d09dc0e0078be1090",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "input_sha256": "9a898f873bfc5d50a5a9bacebb080fbf83c3d7a58ef5b90a770851e25e441264",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "input_sha256": "a21b77fe6d251aac32056da4c28674d33dc376b6e0393d883ee0a0d37b27773f",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "input_sha256": "f75f19063282a1c63b0ff85318b66e75b541bfba5b2a113d36a46e0aee5f0ec7",
+      "accepted": false,
+      "expected": false
+    },
+    {
+      "input_sha256": "d71a639f1d09ff46d44c6afb7771fe8d1d9c00fbb41e8901efcb05232ba15742",
+      "accepted": false,
+      "expected": false
+    }
+  ],
+  "live_calls": 0,
+  "sends": 0
+}

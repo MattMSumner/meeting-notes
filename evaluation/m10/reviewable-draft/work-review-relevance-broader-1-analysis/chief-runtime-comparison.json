@@ -1,0 +1,12 @@
+{
+  "runtime_run_AST_equal_after_only_declared_schedule_fields_and_deadline_message": true,
+  "changed_schedule_keywords": {
+    "observation": 1,
+    "planned_repeat": 1
+  },
+  "helper_save_capture_AST_exact": true,
+  "helper_exchange_change": "Additional preservation of an in-flight non-Exception interrupt across stdout/stderr context-close failures and cleanup BaseExceptions; explicit fake close/journal tests added. No endpoint/body/HTTP capture changes.",
+  "source_sha256": "f41282abdf4a6da8c720e04b952dd90357b57c6e718061f2283f50d0c739b53b",
+  "helper_sha256": "a19fc207362ab73123cb9038a17a4c101e8fdb641832416053fd6dd3b1278930",
+  "live_calls": 0
+}

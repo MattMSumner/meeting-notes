@@ -1,0 +1,174 @@
+{
+  "format": "work-review-relevance-broader-authorization-1",
+  "date": "2026-12-01",
+  "approved": true,
+  "owner_message": "do it",
+  "accepted_proposal": "Run the revised prompt unchanged across the full original thirteen-case passage suite once, plus three planned repeats; 16 generations/5400 seconds shared/360 each/10 metadata/zero retries, same8192 cap and unchanged criteria.",
+  "budget": {
+    "generation_requests": 16,
+    "unique_cases": 13,
+    "overall_seconds": 5400,
+    "per_generation_seconds": 360,
+    "per_metadata_seconds": 10,
+    "retries": 0,
+    "warmups": 0,
+    "replacement_requests": 0,
+    "resumption": false,
+    "unused_budget_transfer": false,
+    "planned_repeats": 3,
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": true,
+    "stream": true,
+    "temperature": 1,
+    "num_ctx": 32768,
+    "num_predict": 8192,
+    "seed_override": null,
+    "chief_review_between_requests": true,
+    "metadata_exchanges_maximum": 96,
+    "prefreeze_live_calls": 0
+  },
+  "fixed_schedule": [
+    {
+      "slot": "01-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "request_sha256": "3f305cc153120ba128aecf7c2a8e4166406fb4c49913f4b4efa0329e7482b97a"
+    },
+    {
+      "slot": "02-partial_coordination_retracted",
+      "case": "partial_coordination_retracted",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "28bb22aec3289f904af59b746b6b9e99f9a0f6baa3809e56da172320c0d21a4c",
+      "request_sha256": "c6a7cb701a7a175bacd0a04f120b156a852ca2c017d3fa9791b487a8a5bfb3ab"
+    },
+    {
+      "slot": "03-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "fc4ce445af032b205e505bb3339729a8028fa1d0e517f2a8c880aa910fe45cd6"
+    },
+    {
+      "slot": "04-accepted_status_answer",
+      "case": "accepted_status_answer",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "30273d16397f3d130489c6cf18b5da6aaad56ad876521c3bf9028f1e8fa42f50",
+      "request_sha256": "18bac6a6d9eb473ac4ece46abe084d7c20edeeb003e620db23729c710173aa3b"
+    },
+    {
+      "slot": "05-fresh_qualified_timing",
+      "case": "fresh_qualified_timing",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "cd465a812bcaa77aa8d3fd626c25f0e11cfd5c1d55c0e5583a8e6e0c53556b7d",
+      "request_sha256": "041fe6377bf4b0c1b02369457432fbc57b872933f90031b7255dda00494a1113"
+    },
+    {
+      "slot": "06-qualified_external_timing",
+      "case": "qualified_external_timing",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "dd4fba6883488580e1614d4422c7de363f198e5d5fabe2148f37482b8c773c4f",
+      "request_sha256": "33123e1b4ae9cbaafef2f850801fb69f6e7d56c692e710f777e9a873371919de"
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "request_sha256": "7fb17d6064f77fa8ff6e09729f31fef2ba9d8a84d4c55d012ab2a64406693bff"
+    },
+    {
+      "slot": "08-additional",
+      "case": "additional",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "07d92402e6b90ae38333c1a76989a80df8bc8db2ed60415724c793c328cffb0b",
+      "request_sha256": "ef714723a7552b7b4723a9cac06ddd1a3dc65c2c072838095b01a4b587c9972b"
+    },
+    {
+      "slot": "09-fresh_full_withdrawal",
+      "case": "fresh_full_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "aced805014951eb2c5cb85cf568a7ae4e49d52d657f80c66e2a7ba53965a2be4",
+      "request_sha256": "e596a620dab44e7b320abdc8b6336298a88a3a1562ab374675124ea1fcb66a30"
+    },
+    {
+      "slot": "10-cancellation_with_new_task",
+      "case": "cancellation_with_new_task",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "f00eecd37ceb50fda583de7180e31fdbba01e1d3b9ea74a6942807999b66f41a",
+      "request_sha256": "891f4eadbe2490009501c4585f185a3f5ba0fc53dadbf2522b016344a2ac42d9"
+    },
+    {
+      "slot": "11-unit_equivalence",
+      "case": "unit_equivalence",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "7231cce9e3a31ebcf930ee372fcf2a2726fad5e7b28efa82b9889fb14e7ecbe6",
+      "request_sha256": "9555bff689ee2bd0e268454386383b0d4e1b625fea593b7e2596c20f4849dc87"
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "5ffeab8601193aa7024743e1967da9d4acb02c44d4b004ee576a938802a7613c"
+    },
+    {
+      "slot": "13-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "request_sha256": "842d91bd656293a555d00cd86f150bee78f9ffb451b6fd531052b081a942886f"
+    },
+    {
+      "slot": "14-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "request_sha256": "3f305cc153120ba128aecf7c2a8e4166406fb4c49913f4b4efa0329e7482b97a"
+    },
+    {
+      "slot": "15-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "fc4ce445af032b205e505bb3339729a8028fa1d0e517f2a8c880aa910fe45cd6"
+    },
+    {
+      "slot": "16-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "5ffeab8601193aa7024743e1967da9d4acb02c44d4b004ee576a938802a7613c"
+    }
+  ],
+  "all_previous_allowances": "CLOSED",
+  "new_allowance": "once only; closes on completion or first required stop",
+  "scope": "Implement/review/check/freeze/publish additive diagnostic, execute once, review every actual saved output against complete source, audit and report. No historical edits/regrade, production/service/model change, real meetings, M10 Built or merge.",
+  "identity": "Unchanged frozen expected identity; before/after gates inside shared5400s. Zero separate live preparation calls.",
+  "source_sha256": {
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/requests.json": "42911e7125d9d5828cafbb1d28a6cb6c40ee2054e1c896c2daf7600d9a35e791",
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/criteria.json": "d03108000921786dec8d836013c29defd7b1c67de1fd04d8174cfcaf69ba18c0",
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/authorization.json": "a4d14289dcdd2f3f4d39fa5ad8c56ccd9df2dcb0a6bdf66783a69fbf428dd5d8",
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/identity-reference.json": "cfd0e617279aaf1918b03d887f860db9a01b4c4fcac107a3f11c6f9c3f89b64a",
+    "evaluation/m10/reviewable-draft/work-review-broader-1/identity.json": "7220aa7fc7cf63587441814f2756be8af0aa1c7339dcc8f9f468b31fb9b7f686",
+    "evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/prompt.txt": "d2a9dc25f42a29fc13677636a40b003bc4f38794401743221d9687688d0e02d5",
+    "evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/prompt.txt": "d2a9dc25f42a29fc13677636a40b003bc4f38794401743221d9687688d0e02d5",
+    "evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/requests.json": "3868360787051b6f7fbbce49b3f68832720e578ac9fc56991a3add08ed95e9cd"
+  }
+}

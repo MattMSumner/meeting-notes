@@ -1,0 +1,67 @@
+{
+  "source_snapshot": "source-snapshot-1",
+  "complete": true,
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "format"
+      ],
+      "returncode": 0,
+      "seconds": 0.20669737504795194
+    },
+    {
+      "name": "lint",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check"
+      ],
+      "returncode": 0,
+      "seconds": 0.05404449999332428
+    },
+    {
+      "name": "types",
+      "command": [
+        "uv",
+        "run",
+        "pyright"
+      ],
+      "returncode": 0,
+      "seconds": 5.483451709034853
+    },
+    {
+      "name": "tests",
+      "command": [
+        "uv",
+        "run",
+        "pytest"
+      ],
+      "returncode": 0,
+      "seconds": 1989.4709308339516
+    }
+  ],
+  "source_before": {
+    "prototypes/reviewable_draft/work_review_relevance_broader.py": "f41282abdf4a6da8c720e04b952dd90357b57c6e718061f2283f50d0c739b53b",
+    "prototypes/reviewable_draft/_work_review_relevance_broader_http.py": "a19fc207362ab73123cb9038a17a4c101e8fdb641832416053fd6dd3b1278930",
+    "prototypes/reviewable_draft/test_work_review_relevance_broader.py": "7f0ff5fb2bcbc5b94734b071949b6b65c45d92289311c88178b89998fd06c26b",
+    "prototypes/reviewable_draft/test_work_review_relevance_broader_http.py": "08b3761a5fb028f175bb2ebbee5869b7dc9075e3aa80ffecbd8733135fb8ccb0",
+    "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE_BROADER.md": "149da6a570e80fa245e13a70829c563bfc9b412e9d729f2ea1eb4f902aad284f"
+  },
+  "source_after": {
+    "prototypes/reviewable_draft/work_review_relevance_broader.py": "f41282abdf4a6da8c720e04b952dd90357b57c6e718061f2283f50d0c739b53b",
+    "prototypes/reviewable_draft/_work_review_relevance_broader_http.py": "a19fc207362ab73123cb9038a17a4c101e8fdb641832416053fd6dd3b1278930",
+    "prototypes/reviewable_draft/test_work_review_relevance_broader.py": "7f0ff5fb2bcbc5b94734b071949b6b65c45d92289311c88178b89998fd06c26b",
+    "prototypes/reviewable_draft/test_work_review_relevance_broader_http.py": "08b3761a5fb028f175bb2ebbee5869b7dc9075e3aa80ffecbd8733135fb8ccb0",
+    "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE_BROADER.md": "149da6a570e80fa245e13a70829c563bfc9b412e9d729f2ea1eb4f902aad284f"
+  },
+  "protected_files": 5201,
+  "protected_unchanged": true,
+  "wall_seconds": 1990.5363727499498,
+  "model_requests": 0,
+  "live_metadata_requests": 0
+}

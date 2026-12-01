@@ -1,0 +1,140 @@
+{
+  "format": "work-review-relevance-authorization-1",
+  "date": "2026-12-01",
+  "approved": true,
+  "owner_message": "do it",
+  "accepted_proposal": "One prompt-only relevance revision, both failing cases and two regression cases, three observations each; 12 generations/3600 seconds/360 each/10 metadata/zero retries, same8192 cap.",
+  "budget": {
+    "generation_requests": 12,
+    "unique_cases": 4,
+    "overall_seconds": 3600,
+    "per_generation_seconds": 360,
+    "per_metadata_seconds": 10,
+    "retries": 0,
+    "warmups": 0,
+    "replacement_requests": 0,
+    "resumption": false,
+    "unused_budget_transfer": false,
+    "planned_repeats": 8,
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": true,
+    "stream": true,
+    "temperature": 1,
+    "num_ctx": 32768,
+    "num_predict": 8192,
+    "seed_override": null,
+    "chief_review_between_requests": true,
+    "metadata_exchanges_maximum": 72,
+    "prefreeze_live_calls": 0
+  },
+  "fixed_schedule": [
+    {
+      "slot": "01-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "request_sha256": "842d91bd656293a555d00cd86f150bee78f9ffb451b6fd531052b081a942886f"
+    },
+    {
+      "slot": "02-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "fc4ce445af032b205e505bb3339729a8028fa1d0e517f2a8c880aa910fe45cd6"
+    },
+    {
+      "slot": "03-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "request_sha256": "7fb17d6064f77fa8ff6e09729f31fef2ba9d8a84d4c55d012ab2a64406693bff"
+    },
+    {
+      "slot": "04-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "5ffeab8601193aa7024743e1967da9d4acb02c44d4b004ee576a938802a7613c"
+    },
+    {
+      "slot": "05-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "request_sha256": "842d91bd656293a555d00cd86f150bee78f9ffb451b6fd531052b081a942886f"
+    },
+    {
+      "slot": "06-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "fc4ce445af032b205e505bb3339729a8028fa1d0e517f2a8c880aa910fe45cd6"
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "request_sha256": "7fb17d6064f77fa8ff6e09729f31fef2ba9d8a84d4c55d012ab2a64406693bff"
+    },
+    {
+      "slot": "08-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "5ffeab8601193aa7024743e1967da9d4acb02c44d4b004ee576a938802a7613c"
+    },
+    {
+      "slot": "09-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 3,
+      "planned_repeat": true,
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "request_sha256": "842d91bd656293a555d00cd86f150bee78f9ffb451b6fd531052b081a942886f"
+    },
+    {
+      "slot": "10-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 3,
+      "planned_repeat": true,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "fc4ce445af032b205e505bb3339729a8028fa1d0e517f2a8c880aa910fe45cd6"
+    },
+    {
+      "slot": "11-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 3,
+      "planned_repeat": true,
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "request_sha256": "7fb17d6064f77fa8ff6e09729f31fef2ba9d8a84d4c55d012ab2a64406693bff"
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 3,
+      "planned_repeat": true,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "5ffeab8601193aa7024743e1967da9d4acb02c44d4b004ee576a938802a7613c"
+    }
+  ],
+  "all_previous_allowances": "CLOSED",
+  "new_allowance": "once only; closes on completion or first required stop",
+  "scope": "Implement/review/check/freeze/publish additive diagnostic, execute once, review every actual saved output against complete source, audit and report. No historical edits/regrade, production/service/model change, real meetings, M10 Built or merge.",
+  "identity": "Unchanged frozen expected identity; before/after gates inside shared3600s. Zero separate live preparation calls.",
+  "source_sha256": {
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/requests.json": "42911e7125d9d5828cafbb1d28a6cb6c40ee2054e1c896c2daf7600d9a35e791",
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/criteria.json": "d03108000921786dec8d836013c29defd7b1c67de1fd04d8174cfcaf69ba18c0",
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/authorization.json": "a4d14289dcdd2f3f4d39fa5ad8c56ccd9df2dcb0a6bdf66783a69fbf428dd5d8",
+    "evaluation/m10/reviewable-draft/work-review-broader-8192-1-analysis/identity-reference.json": "cfd0e617279aaf1918b03d887f860db9a01b4c4fcac107a3f11c6f9c3f89b64a",
+    "evaluation/m10/reviewable-draft/work-review-broader-1/identity.json": "7220aa7fc7cf63587441814f2756be8af0aa1c7339dcc8f9f468b31fb9b7f686",
+    "evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/prompt.txt": "d2a9dc25f42a29fc13677636a40b003bc4f38794401743221d9687688d0e02d5"
+  }
+}

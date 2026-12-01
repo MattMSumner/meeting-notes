@@ -1,0 +1,90 @@
+{
+  "format": "relevance-broader-engineering-summary-1",
+  "source_candidate": "3df69a353ca231d86a9580066a8b0cc1c2c1f0e1",
+  "five_file_sha256": {
+    "prototypes/reviewable_draft/work_review_relevance_broader.py": "f41282abdf4a6da8c720e04b952dd90357b57c6e718061f2283f50d0c739b53b",
+    "prototypes/reviewable_draft/_work_review_relevance_broader_http.py": "a19fc207362ab73123cb9038a17a4c101e8fdb641832416053fd6dd3b1278930",
+    "prototypes/reviewable_draft/test_work_review_relevance_broader.py": "7f0ff5fb2bcbc5b94734b071949b6b65c45d92289311c88178b89998fd06c26b",
+    "prototypes/reviewable_draft/test_work_review_relevance_broader_http.py": "08b3761a5fb028f175bb2ebbee5869b7dc9075e3aa80ffecbd8733135fb8ccb0",
+    "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE_BROADER.md": "149da6a570e80fa245e13a70829c563bfc9b412e9d729f2ea1eb4f902aad284f"
+  },
+  "independent_source_review": {
+    "status": "PASS",
+    "scope": "Exact S1 source review only; completed checks still required before commit authorization",
+    "snapshot": "S1",
+    "reviewer": "t5b",
+    "formal_repair_rounds": 0,
+    "critical": 0,
+    "noncritical": 0,
+    "five_file_sha256": {
+      "prototypes/reviewable_draft/work_review_relevance_broader.py": "f41282abdf4a6da8c720e04b952dd90357b57c6e718061f2283f50d0c739b53b",
+      "prototypes/reviewable_draft/_work_review_relevance_broader_http.py": "a19fc207362ab73123cb9038a17a4c101e8fdb641832416053fd6dd3b1278930",
+      "prototypes/reviewable_draft/test_work_review_relevance_broader.py": "7f0ff5fb2bcbc5b94734b071949b6b65c45d92289311c88178b89998fd06c26b",
+      "prototypes/reviewable_draft/test_work_review_relevance_broader_http.py": "08b3761a5fb028f175bb2ebbee5869b7dc9075e3aa80ffecbd8733135fb8ccb0",
+      "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE_BROADER.md": "149da6a570e80fa245e13a70829c563bfc9b412e9d729f2ea1eb4f902aad284f"
+    },
+    "review_scope_sha256": {
+      "prototypes/reviewable_draft/work_review_relevance_broader.py": "f41282abdf4a6da8c720e04b952dd90357b57c6e718061f2283f50d0c739b53b",
+      "prototypes/reviewable_draft/_work_review_relevance_broader_http.py": "a19fc207362ab73123cb9038a17a4c101e8fdb641832416053fd6dd3b1278930",
+      "prototypes/reviewable_draft/test_work_review_relevance_broader.py": "7f0ff5fb2bcbc5b94734b071949b6b65c45d92289311c88178b89998fd06c26b",
+      "prototypes/reviewable_draft/test_work_review_relevance_broader_http.py": "08b3761a5fb028f175bb2ebbee5869b7dc9075e3aa80ffecbd8733135fb8ccb0",
+      "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE_BROADER.md": "149da6a570e80fa245e13a70829c563bfc9b412e9d729f2ea1eb4f902aad284f",
+      ".chief/runs/work-review-relevance-broader-20261201/execute.py": "ed8822332829ea9b6f08c5692da5ac8aef30cc079a531181baf93624f23c69cd",
+      ".chief/runs/work-review-relevance-broader-20261201/send_verdict.py": "f62f916613e88dd807924441cf063d88e3b84386c8729755c6a5ec93799d4aa4",
+      "evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/authorization.json": "40d6d4fc3aaaf6de5b7128e0ad5d6a64e91f9a3fab807f30b345d2d129f2c3a7",
+      "evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/criteria.json": "52224acfe446c2ae1c79593febee73bf6c1a337953b1e29d10cc62a8a36732f6",
+      "evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/identity-reference.json": "e58cfc015898fe9676aa61d4830ae648c7821f05cc76b4c5a8788143bdb67984",
+      "evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/prompt.txt": "d2a9dc25f42a29fc13677636a40b003bc4f38794401743221d9687688d0e02d5",
+      "evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/requests.json": "c640280de9882a4e9a860f21c675f10b0142c11eedd7709cfab6e657827f6b0f"
+    },
+    "terminal_archive": ".chief/results/work-review-relevance-broader-source-s1-review-20261201.txt",
+    "terminal_sha256": "8f22db5678d82e314bf563d4e2d29931d3686b417bff93aa73e5e6ea12a76e70",
+    "terminal_json_archive": ".chief/results/work-review-relevance-broader-source-s1-review-20261201.json",
+    "terminal_json_sha256": "e26b9f3190f991338e5766cd87e06a25745b818af1767209bc8a0f8df89b19d4",
+    "terminal_complete": true,
+    "terminal_read_how": "stitched",
+    "source_files": 130,
+    "runtime_files": 33,
+    "loaded_project_files": 33,
+    "accepted_pins": 77,
+    "reviewer_live_calls": 0,
+    "reviewer_suite_runs": 0,
+    "reviewer_harness_attempt": "One object-only loader applied to schedule array failed; fixed to json.loads, complete guarded pure check passed without source changes."
+  },
+  "required_checks_complete": true,
+  "targeted_tests_passed": 280,
+  "targeted_test_seconds": 638.61,
+  "initial_attempts": {
+    "before_S1": {
+      "lint": "Three E501 long lines, corrected before stable snapshot",
+      "types": "Four initial fake stdout-close-double typing/contextmanager errors; intermediate three retained; corrected with Generator[Any] and a scoped cast, no project config or dependencies changed",
+      "targeted": {
+        "passed": 277,
+        "failed": 3,
+        "seconds": 600.98,
+        "failures": [
+          "Intentional running.json save failure asserted file existence; corrected to absence plus zero HTTP",
+          "Two inherited import-pin mutations were rejected earlier by imported-source guard; assertions now accept either specific correct drift rejection"
+        ],
+        "repairs": "Only assertions and fake-double typing after this process exited; no source edits raced either targeted process"
+      }
+    },
+    "S1": {
+      "targeted_passed": 280,
+      "targeted_seconds": 638.61,
+      "source_edits_after_snapshot": false,
+      "formal_source_repairs": 0
+    },
+    "raw_failed_and_passing_logs_preserved": true,
+    "source_worker_protected_tracked_files": 5203,
+    "source_worker_full_suite_runs": 0,
+    "source_worker_live_calls": 0,
+    "chief_proof_harness_attempts": "Separate declaration and AST comparator setup failures retained in chief-proof-attempts.json; no project changes."
+  },
+  "source_formal_repair_rounds": 0,
+  "protected_files": 5201,
+  "protected_unchanged": true,
+  "local_model_requests": 0,
+  "live_metadata_requests": 0,
+  "scope": "Engineering acceptance of exact frozen source only; no model quality, production, M10 Built or merge acceptance."
+}

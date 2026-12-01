@@ -1,0 +1,46 @@
+{
+  "launcher_sha256": "ed8822332829ea9b6f08c5692da5ac8aef30cc079a531181baf93624f23c69cd",
+  "cases": [
+    {
+      "case": "success",
+      "passed": true,
+      "original_exception_preserved": null
+    },
+    {
+      "case": "primary",
+      "passed": true,
+      "original_exception_preserved": true
+    },
+    {
+      "case": "primary_and_journal",
+      "passed": true,
+      "original_exception_preserved": true
+    },
+    {
+      "case": "primary_and_stdout",
+      "passed": true,
+      "original_exception_preserved": true
+    },
+    {
+      "case": "no_envelope",
+      "passed": true,
+      "original_exception_preserved": null
+    },
+    {
+      "case": "journal_only",
+      "passed": true,
+      "original_exception_preserved": null
+    },
+    {
+      "case": "optimization_flag",
+      "passed": true
+    },
+    {
+      "case": "optimization_environment",
+      "passed": true
+    }
+  ],
+  "generation_requests": 0,
+  "metadata_requests": 0,
+  "method": "AST-extracted finalizer with fake probe/journal/stdout; optimizer full invocations reject before project import"
+}

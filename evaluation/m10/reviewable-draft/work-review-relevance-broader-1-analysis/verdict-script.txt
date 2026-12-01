@@ -1,0 +1,36 @@
+"""Send one literal Chief verdict only after strict, duplicate-preserving validation."""
+import json
+import subprocess
+import sys
+from pathlib import Path
+
+
+def unique_object(pairs):
+    value = {}
+    for key, item in pairs:
+        if key in value:
+            raise ValueError('Duplicate Chief verdict key; no send')
+        value[key] = item
+    return value
+
+
+def normalize(raw):
+    verdict = json.loads(raw, object_pairs_hook=unique_object)
+    if type(verdict) is not dict or set(verdict) != {'critical', 'assessment'}:
+        raise ValueError('Expected exact Chief verdict fields; no send')
+    if type(verdict['critical']) is not bool or type(verdict['assessment']) is not str or not verdict['assessment'].strip():
+        raise ValueError('Invalid Chief verdict types or blank assessment; no send')
+    line = json.dumps(verdict, ensure_ascii=False, separators=(',', ':'))
+    if len(line.encode()) >= 900:
+        raise ValueError('Chief verdict exceeds terminal canonical line capacity; no send')
+    return line
+
+
+def main():
+    terminal, path = sys.argv[1:]
+    line = normalize(Path(path).read_text())
+    subprocess.run(['/Users/matthewsumner/.local/bin/herdr-core', 'send', terminal, line], check=True, timeout=60)
+
+
+if __name__ == '__main__':
+    main()
