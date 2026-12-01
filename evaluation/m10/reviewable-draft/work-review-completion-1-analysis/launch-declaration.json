@@ -1,0 +1,25 @@
+{
+  "directory": "/Users/matthewsumner/development/meeting-notes/evaluation/m10/reviewable-draft/work-review-completion-1",
+  "manifest_sha256": "184665d122c2db138cb57a93c5164111c4ee71fa7d3cc2380da87a203a02e0a5",
+  "candidate_commit": "48987d34c8499640d46705d8aaffbe1e4d12daf7",
+  "generation_id": "work-review-completion-0fb8db0840644ce89b991ec4f57babf5",
+  "launch_source_sha256": "caae57a89256022c14ee2082786c3fae910063ccdeaec0f25ceadcf74c47e79e",
+  "verdict_source_sha256": "f62f916613e88dd807924441cf063d88e3b84386c8729755c6a5ec93799d4aa4",
+  "analysis_source_sha256": {
+    "criteria.json": "7d5306a5d21cbfd03eed145363ac1a221bd2cc197d739f41131e6ccc800e9758",
+    "authorization.json": "2c027caab1667830caef4f1faaca96e4c7323e63064f26efe6f08967f7d705ac",
+    "requests.json": "984f981a5ed658ca30583fbe9e1d5b556769c816ffe929d3f3b70f8602b26539",
+    "identity-reference.json": "192b842ff9030746d40a6960f4cd5cd7941cb0051c44eb6b78bae3ddc4be709a",
+    "launch-script.txt": "caae57a89256022c14ee2082786c3fae910063ccdeaec0f25ceadcf74c47e79e",
+    "verdict-script.txt": "f62f916613e88dd807924441cf063d88e3b84386c8729755c6a5ec93799d4aa4"
+  },
+  "owner_message": "Go for it.",
+  "generation_requests_maximum": 3,
+  "overall_seconds": 1500,
+  "per_generation_seconds": 360,
+  "per_metadata_seconds": 10,
+  "retries": 0,
+  "generations_sent": 0,
+  "strict_inventory": 115,
+  "boundary": "Offline freeze and reviewed launch/helper copies; publication HEAD is recorded separately after commit/push and verified before execution"
+}

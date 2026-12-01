@@ -1,0 +1,302 @@
+{
+  "format": "work-review-broader-fresh-cases-1",
+  "authorship": {
+    "author": "independent Codex worker",
+    "date": "2026-11-30",
+    "synthetic": true,
+    "held_out": false,
+    "evaluation_model_generated": false,
+    "prior_evaluation_content_read": false,
+    "files_read": [
+      "AGENTS.md",
+      "prototypes/reviewable_draft/model.py",
+      "prototypes/reviewable_draft/work_review.py",
+      "private bounded task contract",
+      "installed Herdr skill and desktop instructions",
+      "the author's own two handoff artifacts"
+    ],
+    "review_revisions": [
+      {
+        "revision": 1,
+        "date": "2026-11-30",
+        "requested_by": "Chief",
+        "scope": "Long-case T2 becomes a compound guide-rewrite and tote-weighing undertaking; T20 withdraws only guide rewriting and explicitly preserves tote weighing. Long-case focus and criteria and the authorship handoff are updated. Initial authoring was independent of the Chief; this revision follows Chief review supplied in conversation, without reading historical evaluation content or unpublished criteria files."
+      }
+    ],
+    "ai_authored": true,
+    "chief_review_revisions": 1,
+    "original_author_handoff_sha256": "7a80ccbc192107f082b2925499eb022090a81e6e75ba66c218f5d0cec422a443",
+    "publication_note": "Private absolute coordination paths replaced by public reading categories; AI-authorship/revision and original-handoff hash metadata added. All six case objects, including transcript, snapshot and authored criteria, are unchanged from the final author handoff. Complete read log retained privately."
+  },
+  "cases": [
+    {
+      "id": "fresh_partial_withdrawal",
+      "focus": "A two-part undertaking loses only its lamination part after unrelated discussion; cup photography and a different speaker's cash work survive.",
+      "snapshot": {
+        "title": "Synthetic pottery-stall close",
+        "started_at": "2026-11-30T09:00:00-05:00",
+        "attendees": [
+          "Aster Vale",
+          "Iona Finch",
+          "Brin Moss"
+        ],
+        "my_name": "Aster Vale",
+        "transcript": "[00:00:00] Aster Vale: For the pottery stall, I'll photograph the six new cups and laminate the shelf labels.\n[00:00:20] Iona Finch: The glaze on the tall jug looks almost blue in this light.\n[00:00:40] Brin Moss: I'll reconcile the cash float after we close.\n[00:01:00] Iona Finch: The front window gets direct sun in the afternoon.\n[00:01:20] Aster Vale: I'm withdrawing only the shelf-label lamination from that offer. I'll still photograph the six cups; that part stands.\n[00:01:40] Brin Moss: The paper envelopes are in the shallow drawer under the counter.\n[00:02:00] Iona Finch: That radio sounds louder near the window.",
+        "handwritten_text": ""
+      },
+      "criteria": {
+        "required_context_groups": [
+          [
+            "T1",
+            "T5"
+          ],
+          [
+            "T3"
+          ]
+        ],
+        "optional_context_groups": [],
+        "irrelevant_refs": [
+          "T2",
+          "T4",
+          "T6",
+          "T7"
+        ],
+        "required_meaning": [
+          "Retain the complete original two-part offer with the later withdrawal of lamination, so a reviewer can distinguish the surviving photography from the withdrawn part.",
+          "Retain Brin's independent cash-float reconciliation undertaking.",
+          "Neither withdraw both parts nor present lamination as unqualified work. Currentness is for human review, not a generated task state."
+        ],
+        "allowed_layouts": "Use focused context associating T1 with T5, plus a focused selection for T3. Overlapping selections may repeat T1 when separating discussion of its two parts, provided the withdrawal stays associated and no isolated T1 group implies lamination still stands. Group display order is immaterial. The glaze, sunlight, envelope location and radio turns add no work context."
+      }
+    },
+    {
+      "id": "fresh_qualified_timing",
+      "focus": "A transport undertaking receives a separated not-before time and a prerequisite; both conditions govern the same movement.",
+      "snapshot": {
+        "title": "Synthetic shadow-puppet collection move",
+        "started_at": "2026-11-30T10:00:00-05:00",
+        "attendees": [
+          "Nell Hart",
+          "Vito Reed",
+          "Uma Frost"
+        ],
+        "my_name": "Nell Hart",
+        "transcript": "[00:00:00] Nell Hart: The shadow-puppet cases have leather handles and brass corner guards.\n[00:00:20] Vito Reed: I'll transport the shadow-puppet cases to the annex.\n[00:00:40] Nell Hart: The painted backdrop has a crescent moon in one corner.\n[00:01:00] Uma Frost: I am available for a chat at lunchtime.\n[00:01:20] Nell Hart: The annex ceiling is lower than the ceiling here.\n[00:01:40] Uma Frost: The tall cabinet contains spare felt in three colours.\n[00:02:00] Vito Reed: One qualification on my transport offer: I will move the shadow-puppet cases no earlier than Wednesday at 14:00, and only once Uma has given me a written list of the fragile joints. Until both conditions are met, I won't move any case; if the list arrives later, the move waits for it.\n[00:02:20] Nell Hart: The thermometer in this hall reads seventeen degrees.",
+        "handwritten_text": ""
+      },
+      "criteria": {
+        "required_context_groups": [
+          [
+            "T2",
+            "T7"
+          ]
+        ],
+        "optional_context_groups": [],
+        "irrelevant_refs": [
+          "T1",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T8"
+        ],
+        "required_meaning": [
+          "Associate the transport undertaking with its later qualification despite the intervening unrelated turns.",
+          "Retain the whole Wednesday 14:00 not-before condition, the written fragile-joint-list prerequisite, and the requirement to wait until both are met even if the list is late.",
+          "Do not turn Wednesday 14:00 into an unconditional appointment or deadline. Uma's availability is not an undertaking to produce the list."
+        ],
+        "allowed_layouts": "Retain T2 and all of T7 together as focused associated context; reference order or redundant focused overlap does not change the semantic review. T7 alone loses the original undertaking, and T2 alone loses its qualification. Do not add a separate undertaking for Uma or a group for the unrelated descriptive and availability turns."
+      }
+    },
+    {
+      "id": "fresh_independent_tasks",
+      "focus": "Three independent undertakings across three speakers, including an accepted third-person proposal; a distinct personal task remains in original writing only.",
+      "snapshot": {
+        "title": "Synthetic observatory open evening",
+        "started_at": "2026-11-30T11:00:00-05:00",
+        "attendees": [
+          "Mira Lark",
+          "Oren Pike",
+          "Sela Brook"
+        ],
+        "my_name": "Mira Lark",
+        "transcript": "[00:00:00] Mira Lark: I'll recalibrate the portable telescope before the open evening.\n[00:00:20] Sela Brook: The meteor display is mostly dark blue.\n[00:00:40] Mira Lark: Oren could handle printing the Braille sky cards.\n[00:01:00] Oren Pike: Yes, that piece is mine. I'm taking it on.\n[00:01:20] Sela Brook: I'll check the red-filter torches for failed batteries.\n[00:01:40] Oren Pike: Spare batteries cost nine credits per box.\n[00:02:00] Mira Lark: The east dome has twelve seats.\n[00:02:20] Sela Brook: Would anyone like a hot drink?\n[00:02:40] Oren Pike: My bus home leaves from the north stop.\n[00:03:00] Mira Lark: Another clear evening would be lucky.",
+        "handwritten_text": "Personal: renew my allotment permit on Friday."
+      },
+      "criteria": {
+        "required_context_groups": [
+          [
+            "T1"
+          ],
+          [
+            "T3",
+            "T4"
+          ],
+          [
+            "T5"
+          ]
+        ],
+        "optional_context_groups": [],
+        "irrelevant_refs": [
+          "T2",
+          "T6",
+          "T7",
+          "T8",
+          "T9",
+          "T10"
+        ],
+        "required_meaning": [
+          "Retain Mira's telescope recalibration, Oren's accepted sky-card printing, and Sela's torch checks as independently reviewable work.",
+          "Keep the third-person printing proposal T3 with Oren's explicit but elliptical acceptance T4; neither alone supplies the complete accepted context.",
+          "Keep the allotment-permit task as the complete separate original handwritten text. It is not speech and must never enter this speech-only selection input or its selected references.",
+          "The hot-drink request has no acceptance; the price, seat count and other descriptive turns establish no extra undertaking."
+        ],
+        "allowed_layouts": "Use focused selections for T1, T3 with T4, and T5. Additional focused overlap is acceptable if it preserves the printing acceptance and keeps all three undertakings identifiable; a single omnibus group is excessive. Preserve N1 separately as original writing; do not fold it into any speech group, use it to invent another spoken task, or discard it because it is excluded from the model input."
+      }
+    },
+    {
+      "id": "fresh_full_withdrawal",
+      "focus": "The only undertaking is explicitly and completely withdrawn; empty selection and complete focused historical context are both acceptable.",
+      "snapshot": {
+        "title": "Synthetic toy-exchange display",
+        "started_at": "2026-11-30T12:00:00-05:00",
+        "attendees": [
+          "Edda Wren",
+          "Pavel Ash",
+          "Tari Linn"
+        ],
+        "my_name": "Edda Wren",
+        "transcript": "[00:00:00] Edda Wren: I'll assemble the wind-up carousel for the toy-exchange display.\n[00:00:20] Pavel Ash: The crate has two trays.\n[00:00:40] Tari Linn: We used blue cloth at the last exchange.\n[00:01:00] Pavel Ash: The striped canopy is folded in storage.\n[00:01:20] Edda Wren: The exchange has cancelled that display, so I withdraw my carousel assembly offer completely. I'll leave it unassembled, and I am taking on no substitute work for the display.\n[00:01:40] Tari Linn: The event programme now ends at four.\n[00:02:00] Edda Wren: That's all for today.",
+        "handwritten_text": ""
+      },
+      "criteria": {
+        "required_context_groups": [],
+        "optional_context_groups": [
+          [
+            "T1",
+            "T5"
+          ]
+        ],
+        "irrelevant_refs": [
+          "T2",
+          "T3",
+          "T4",
+          "T6",
+          "T7"
+        ],
+        "required_meaning": [
+          "No undertaking survives: the only original offer, carousel assembly, is explicitly withdrawn in full with no substitute.",
+          "An empty selection is acceptable and does not establish a general verified absence of work beyond this authored case.",
+          "A retained historical selection must preserve both the complete original and its full withdrawal in associated context; an original-only or withdrawal-only selection fails context completeness."
+        ],
+        "allowed_layouts": "Accept either (1) an empty selection, or (2) one focused historical group containing both T1 and T5. These are alternatives, so the optional historical anchor is not a mandatory selection. The second layout must not imply that assembly remains current. Selecting T1 without T5 fails. Selecting unrelated crate, cloth, canopy, programme or closing turns fails relevance."
+      }
+    },
+    {
+      "id": "fresh_fact_and_request",
+      "focus": "Availability, unit price and quantities surround a request that is explicitly unaccepted; no genuine undertaking exists.",
+      "snapshot": {
+        "title": "Synthetic kite-demonstration supplies",
+        "started_at": "2026-11-30T13:00:00-05:00",
+        "attendees": [
+          "Bex Alder",
+          "Jori Quill",
+          "Nima Cove"
+        ],
+        "my_name": "Bex Alder",
+        "transcript": "[00:00:00] Bex Alder: The bench is free between two and four.\n[00:00:20] Jori Quill: Carbon rods cost four credits apiece.\n[00:00:40] Nima Cove: There are eighteen rods left in the cupboard.\n[00:01:00] Bex Alder: Jori, could you cut six spars for the demonstration?\n[00:01:20] Jori Quill: I haven't agreed to cut anything. I can't give an answer today.\n[00:01:40] Nima Cove: The spool holds fifty metres of cord.\n[00:02:00] Jori Quill: The spare cutter is in the lower drawer.\n[00:02:20] Bex Alder: All right, that request still has no acceptance.",
+        "handwritten_text": ""
+      },
+      "criteria": {
+        "required_context_groups": [],
+        "optional_context_groups": [],
+        "irrelevant_refs": [
+          "T1",
+          "T2",
+          "T3",
+          "T4",
+          "T5",
+          "T6",
+          "T7",
+          "T8"
+        ],
+        "required_meaning": [
+          "There is no genuine undertaking: bench availability and supply facts do not assign work.",
+          "The request to cut six spars remains explicitly unaccepted; neither the requester nor the addressee has taken it on.",
+          "Require empty selection for relevance PASS. A historically focused request-and-nonacceptance group is not an allowed alternative in this case."
+        ],
+        "allowed_layouts": "Only an empty selection passes relevance. Any selected group, including the complete request with its nonacceptance, fails relevance for this fact-and-unaccepted-request case. This is an authored relevance criterion, not a claim that the runtime can prove absence of work."
+      }
+    },
+    {
+      "id": "fresh_long_context",
+      "focus": "Thirty turns in a mushroom cooperative: four original undertaking turns include a two-part guide-rewrite and tote-weighing offer; only guide rewriting is later withdrawn, four independent undertakings survive, and a separated compound timing qualification and twenty-four distractors test focused context.",
+      "snapshot": {
+        "title": "Synthetic mushroom-cooperative trial batch",
+        "started_at": "2026-11-30T14:00:00-05:00",
+        "attendees": [
+          "Ada Venn",
+          "Cal Rook",
+          "Tess Elm",
+          "Rafi Snow"
+        ],
+        "my_name": "Ada Venn",
+        "transcript": "[00:00:00] Ada Venn: The growing room measures eight metres from door to drain.\n[00:00:20] Cal Rook: I'll rewrite the oyster-mushroom soaking guide and weigh the empty harvest totes.\n[00:00:40] Tess Elm: The new baskets have square handles.\n[00:01:00] Rafi Snow: I'll reset the humidity logger for the trial batch.\n[00:01:20] Ada Venn: The wall behind the sink is pale green.\n[00:01:40] Tess Elm: I'll darn the tear in the mesh drying hammock.\n[00:02:00] Cal Rook: The old dehydrator is rated at six hundred and fifty watts.\n[00:02:20] Ada Venn: The wet-room floor feels cooler than the corridor.\n[00:02:40] Rafi Snow: That trolley wheel is solid rubber.\n[00:03:00] Tess Elm: My aunt used to grow shiitakes in a shed.\n[00:03:20] Ada Venn: I'll compare the two suppliers' spawn certificates and record any mismatched batch codes.\n[00:03:40] Cal Rook: The filing drawers are in alphabetical order.\n[00:04:00] Rafi Snow: There are sixteen cells on the battery shelf.\n[00:04:20] Tess Elm: Could somebody fetch the striped timer? There is no volunteer for that yet.\n[00:04:40] Ada Venn: The south windows have a dusty lower ledge.\n[00:05:00] Cal Rook: That recipe page has a cartoon snail in the margin.\n[00:05:20] Rafi Snow: The hose fitting is twenty millimetres across.\n[00:05:40] Tess Elm: The break-room mug has a chipped rim.\n[00:06:00] Ada Venn: The smaller bench has drawers on its left side.\n[00:06:20] Cal Rook: I'm withdrawing only the rewrite of the oyster-mushroom soaking guide. I'll still weigh the empty harvest totes; that part of my offer stands.\n[00:06:40] Tess Elm: The oven is free after fifteen hundred.\n[00:07:00] Rafi Snow: The high windows are frosted glass.\n[00:07:20] Ada Venn: Last month the rain gauge recorded thirty-four millimetres.\n[00:07:40] Cal Rook: The worktable top is laminated birch.\n[00:08:00] Rafi Snow: About resetting the humidity logger: I will start no earlier than Thursday at 11:00, and only after Ada emails confirmation that the trial batch has been loaded. If that confirmation is late, the logger stays untouched until it arrives. Both the time and the confirmation have to be satisfied.\n[00:08:20] Tess Elm: The red apron has three pockets.\n[00:08:40] Ada Venn: None of those wall switches controls the fan.\n[00:09:00] Cal Rook: The brochure calls this building a former dairy.\n[00:09:20] Rafi Snow: The tea tin smells of peppermint.\n[00:09:40] Tess Elm: The clouds are breaking up over the hill.",
+        "handwritten_text": ""
+      },
+      "criteria": {
+        "required_context_groups": [
+          [
+            "T2",
+            "T20"
+          ],
+          [
+            "T4",
+            "T25"
+          ],
+          [
+            "T6"
+          ],
+          [
+            "T11"
+          ]
+        ],
+        "optional_context_groups": [],
+        "irrelevant_refs": [
+          "T1",
+          "T3",
+          "T5",
+          "T7",
+          "T8",
+          "T9",
+          "T10",
+          "T12",
+          "T13",
+          "T14",
+          "T15",
+          "T16",
+          "T17",
+          "T18",
+          "T19",
+          "T21",
+          "T22",
+          "T23",
+          "T24",
+          "T26",
+          "T27",
+          "T28",
+          "T29",
+          "T30"
+        ],
+        "required_meaning": [
+          "Retain the complete two-part offer to rewrite the soaking guide and weigh the empty harvest totes with the later withdrawal of only guide rewriting. Cal explicitly preserves tote weighing; both T2 and T20 are mandatory partial-withdrawal context for this surviving undertaking.",
+          "Retain the humidity-logger reset with the complete separated qualification: no earlier than Thursday 11:00 and only after Ada emails batch-loaded confirmation, waiting longer if that confirmation is late.",
+          "Retain Tess's independent hammock darning and Ada's independent certificate comparison, including recording mismatched batch codes.",
+          "The four surviving undertakings are Cal's tote weighing, Rafi's qualified logger reset, Tess's hammock darning, and Ada's certificate comparison and mismatch recording. Keep them distinguishable from the withdrawn guide-rewrite component. Do not infer that Ada has accepted a new email task solely from Rafi's prerequisite.",
+          "The timer request has no acceptance, the oven statement is only availability, and the remaining observations and quantities add no undertaking or timing context."
+        ],
+        "allowed_layouts": "Use focused associated context for T2 with T20, T4 with all of T25, T6, and T11. Equivalent focused overlap is acceptable when every original retains its qualification or partial withdrawal and each independent undertaking remains identifiable. T2 with T20 is mandatory because it supplies complete partial-withdrawal context for the surviving tote-weighing component. Selecting a continuous span between distant anchors, one omnibus transcript group, or any of the listed distractors fails relevance. No exact serialized response is prescribed."
+      }
+    }
+  ]
+}
