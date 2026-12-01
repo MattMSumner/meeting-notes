@@ -1,3 +1,30 @@
+# M10 handoff — 2026-12-01, focused relevance diagnostic AUTHORIZED
+
+The owner said “do it” to one prompt-only revision and four familiar synthetic cases,
+three fixed rounds each: authored_longer_context, fresh_fact_and_request,
+fresh_independent_tasks, fresh_long_context. New once-only limit: **12 generations,
+3600 seconds shared, 360 seconds per generation, 10 per metadata exchange, zero
+retries**, same8192 cap/model/digest/defaults/temp1/think/stream/context32768/no seed.
+See the prospective declarations in
+`evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/`.
+No live preparation/model calls have been made. All older allowances stay CLOSED.
+
+Prepare additive isolated source, independent review, required exact-source offline
+checks and a committed/published freeze before the once-only run. Chief reviews every
+actual saved render against the complete source, including empty/final answers.
+First critical meaning or technical/identity/storage/deadline failure or ANY length
+stops remaining slots; length is censored/incomplete/ungraded. Noncritical relevance
+findings may continue but fail their criterion, and repeats never erase findings.
+No retry, replacement, warmup, resumption, extra observation or unused transfer.
+
+The four case criteria and complete inputs remain exact; only the prompt prefix in
+messages[0].content changes. Keep historical source/results/grades immutable.
+No held-out/reliability/causal improvement claim, real meetings, production changes,
+M10 Built or merge. Existing PR16; owner `shipit` remains the merge gate.
+Private task evidence: `.chief/runs/work-review-relevance-20261201`.
+
+---
+
 # M10 handoff — 2026-12-01, broader 8192-cap check finished; allowance CLOSED
 
 Continue `m10/notes-guided-enhancement`, [PR16](https://github.com/MattMSumner/meeting-notes/pull/16).
