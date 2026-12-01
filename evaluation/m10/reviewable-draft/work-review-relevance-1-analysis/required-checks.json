@@ -1,0 +1,67 @@
+{
+  "source_snapshot": "source-snapshot-1",
+  "complete": true,
+  "checks": [
+    {
+      "name": "format",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "format"
+      ],
+      "returncode": 0,
+      "seconds": 0.6622802499914542
+    },
+    {
+      "name": "lint",
+      "command": [
+        "uv",
+        "run",
+        "ruff",
+        "check"
+      ],
+      "returncode": 0,
+      "seconds": 0.09843699994962662
+    },
+    {
+      "name": "types",
+      "command": [
+        "uv",
+        "run",
+        "pyright"
+      ],
+      "returncode": 0,
+      "seconds": 11.898994041024707
+    },
+    {
+      "name": "tests",
+      "command": [
+        "uv",
+        "run",
+        "pytest"
+      ],
+      "returncode": 0,
+      "seconds": 1716.5167698750738
+    }
+  ],
+  "source_before": {
+    "prototypes/reviewable_draft/work_review_relevance.py": "c37736bda84929c5236a822389b712bd6127d568c74d0031e84b58acbfc73972",
+    "prototypes/reviewable_draft/_work_review_relevance_http.py": "8b9c2b7e37752c894f9811dc6bb25ff37f389d4961aa2fc58014ea8934d4f0a5",
+    "prototypes/reviewable_draft/test_work_review_relevance.py": "5f98f085f59dc6eae7668b4e9d48f0c84246a44f2ab225f5b82a2817d2fab95d",
+    "prototypes/reviewable_draft/test_work_review_relevance_http.py": "2e976a2624d6569d087ea4e00009f749ab3fe0f68b2b06fa357e9b82f52cf88e",
+    "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE.md": "9107493c9b734d081c954a383c53d798f1148e541bdbe58be3b64249527123a7"
+  },
+  "source_after": {
+    "prototypes/reviewable_draft/work_review_relevance.py": "c37736bda84929c5236a822389b712bd6127d568c74d0031e84b58acbfc73972",
+    "prototypes/reviewable_draft/_work_review_relevance_http.py": "8b9c2b7e37752c894f9811dc6bb25ff37f389d4961aa2fc58014ea8934d4f0a5",
+    "prototypes/reviewable_draft/test_work_review_relevance.py": "5f98f085f59dc6eae7668b4e9d48f0c84246a44f2ab225f5b82a2817d2fab95d",
+    "prototypes/reviewable_draft/test_work_review_relevance_http.py": "2e976a2624d6569d087ea4e00009f749ab3fe0f68b2b06fa357e9b82f52cf88e",
+    "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE.md": "9107493c9b734d081c954a383c53d798f1148e541bdbe58be3b64249527123a7"
+  },
+  "protected_files": 4302,
+  "protected_unchanged": true,
+  "wall_seconds": 1718.1960983329918,
+  "model_requests": 0,
+  "live_metadata_requests": 0
+}

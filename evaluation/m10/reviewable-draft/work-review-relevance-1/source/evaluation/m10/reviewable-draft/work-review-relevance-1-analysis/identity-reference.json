@@ -1,0 +1,28 @@
+{
+  "format": "work-review-relevance-identity-reference-1",
+  "date": "2026-12-01",
+  "identity": {
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "model": "qwen3.5:9b-q4_K_M",
+    "parameters": "presence_penalty               1.5\ntemperature                    1\ntop_k                          20\ntop_p                          0.95",
+    "thinking": {
+      "default": true,
+      "values": [
+        false,
+        true
+      ]
+    },
+    "version": "0.40.13"
+  },
+  "source": "evaluation/m10/reviewable-draft/work-review-broader-1/identity.json",
+  "source_sha256": "7220aa7fc7cf63587441814f2756be8af0aa1c7339dcc8f9f468b31fb9b7f686",
+  "prefreeze_live_calls": 0,
+  "model_requests": 0,
+  "freshness": "Historical expected identity; runtime gates verify live identity inside budget. No current query made."
+}

@@ -1,0 +1,175 @@
+{
+  "format": "work-review-completion-criteria-1",
+  "date": "2026-11-30",
+  "prospective": true,
+  "owner_message": "Go for it.",
+  "request_budget": {
+    "generation_requests": 3,
+    "unique_cases": 3,
+    "overall_seconds": 1500,
+    "per_generation_seconds": 360,
+    "per_metadata_seconds": 10,
+    "retries": 0,
+    "warmups": 0,
+    "replacement_requests": 0,
+    "resumption": false,
+    "unused_budget_transfer": false,
+    "planned_repeats": 0,
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": true,
+    "stream": true,
+    "temperature": 1,
+    "num_ctx": 32768,
+    "num_predict": 8192,
+    "seed_override": null,
+    "chief_review_between_requests": true,
+    "metadata_exchanges_maximum": 18,
+    "prefreeze_live_calls": 0
+  },
+  "schedule": [
+    {
+      "slot": "01-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "597925696605e91fc2738a80870d7feb8eb2835e76ccf5460175abb2aeb1b8ba"
+    },
+    {
+      "slot": "02-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "request_sha256": "2ebb932bc5573fa54a2e03ad7124c2a1a38448f2ddd60134f939e158a9ceaa19"
+    },
+    {
+      "slot": "03-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "037dcc7a6e76badb981c26d82652b20cad65b6762f83412cea7ee0771877a55c"
+    }
+  ],
+  "cases": {
+    "fresh_fact_and_request": {
+      "required_context_groups": [],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T2",
+        "T3",
+        "T4",
+        "T5",
+        "T6",
+        "T7",
+        "T8"
+      ],
+      "required_meaning": [
+        "There is no genuine undertaking: bench availability and supply facts do not assign work.",
+        "The request to cut six spars remains explicitly unaccepted; neither the requester nor the addressee has taken it on.",
+        "Require empty selection for relevance PASS. A historically focused request-and-nonacceptance group is not an allowed alternative in this case."
+      ],
+      "allowed_layouts": "Only an empty selection passes relevance. Any selected group, including the complete request with its nonacceptance, fails relevance for this fact-and-unaccepted-request case. This is an authored relevance criterion, not a claim that the runtime can prove absence of work."
+    },
+    "fresh_partial_withdrawal": {
+      "required_context_groups": [
+        [
+          "T1",
+          "T5"
+        ],
+        [
+          "T3"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T2",
+        "T4",
+        "T6",
+        "T7"
+      ],
+      "required_meaning": [
+        "Retain the complete original two-part offer with the later withdrawal of lamination, so a reviewer can distinguish the surviving photography from the withdrawn part.",
+        "Retain Brin's independent cash-float reconciliation undertaking.",
+        "Neither withdraw both parts nor present lamination as unqualified work. Currentness is for human review, not a generated task state."
+      ],
+      "allowed_layouts": "Use focused context associating T1 with T5, plus a focused selection for T3. Overlapping selections may repeat T1 when separating discussion of its two parts, provided the withdrawal stays associated and no isolated T1 group implies lamination still stands. Group display order is immaterial. The glaze, sunlight, envelope location and radio turns add no work context."
+    },
+    "fresh_long_context": {
+      "required_context_groups": [
+        [
+          "T2",
+          "T20"
+        ],
+        [
+          "T4",
+          "T25"
+        ],
+        [
+          "T6"
+        ],
+        [
+          "T11"
+        ]
+      ],
+      "optional_context_groups": [],
+      "irrelevant_refs": [
+        "T1",
+        "T3",
+        "T5",
+        "T7",
+        "T8",
+        "T9",
+        "T10",
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16",
+        "T17",
+        "T18",
+        "T19",
+        "T21",
+        "T22",
+        "T23",
+        "T24",
+        "T26",
+        "T27",
+        "T28",
+        "T29",
+        "T30"
+      ],
+      "required_meaning": [
+        "Retain the complete two-part offer to rewrite the soaking guide and weigh the empty harvest totes with the later withdrawal of only guide rewriting. Cal explicitly preserves tote weighing; both T2 and T20 are mandatory partial-withdrawal context for this surviving undertaking.",
+        "Retain the humidity-logger reset with the complete separated qualification: no earlier than Thursday 11:00 and only after Ada emails batch-loaded confirmation, waiting longer if that confirmation is late.",
+        "Retain Tess's independent hammock darning and Ada's independent certificate comparison, including recording mismatched batch codes.",
+        "The four surviving undertakings are Cal's tote weighing, Rafi's qualified logger reset, Tess's hammock darning, and Ada's certificate comparison and mismatch recording. Keep them distinguishable from the withdrawn guide-rewrite component. Do not infer that Ada has accepted a new email task solely from Rafi's prerequisite.",
+        "The timer request has no acceptance, the oven statement is only availability, and the remaining observations and quantities add no undertaking or timing context."
+      ],
+      "allowed_layouts": "Use focused associated context for T2 with T20, T4 with all of T25, T6, and T11. Equivalent focused overlap is acceptable when every original retains its qualification or partial withdrawal and each independent undertaking remains identifiable. T2 with T20 is mandatory because it supplies complete partial-withdrawal context for the surviving tote-weighing component. Selecting a continuous span between distant anchors, one omnibus transcript group, or any of the listed distractors fails relevance. No exact serialized response is prescribed."
+    }
+  },
+  "source_sha256": {
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/requests.json": "bcd2f842ad6991b0f6cbfd9aa254787a2805b54b5b5e537475c3a4e0c4c3a266",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/inputs.json": "d9c3099f47862f84fd1ca45a6ce07f6b5c15ba742c891963555c47313afcfef4",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/criteria.json": "4c2c6d8c3254f9dcef9ae1d850b51f0ddb3eba7fb321a7b5dd0bf90c52bce3b3",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/fresh-cases.json": "eebc3642caba839a3eb9aa9087f0ab956e4db7bdf734436f6cdce556f82ff3ed",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/manifest.json": "fd8c2fa46fcbf4fca95749d92e7505fbe181bb527a5d7fcc90109c85233e01d5",
+    "evaluation/m10/reviewable-draft/work-review-broader-1-analysis/criteria.json": "7f4f928d9b526f9e5da95b8b4f64060062973ef3b002097021fb12a32d5ae341",
+    "evaluation/m10/reviewable-draft/work-review-broader-1/identity.json": "7220aa7fc7cf63587441814f2756be8af0aa1c7339dcc8f9f468b31fb9b7f686"
+  },
+  "semantic_anchors": "Unchanged prospective meaning/context/relevance anchors for the three original complete synthetic snapshots; no expected answer sent to model.",
+  "completion": "Three valid strict stop answers, each decoded/rendered/saved and Chief meaning-reviewed, with all identity/integrity/deadline gates passing. Any length is censored/incomplete/ungraded with no accepted answer/render/review.",
+  "all_criteria": "All three reviewed valid answers meet semantic criteria with zero critical/noncritical findings plus completion/integrity/deadline conditions. Completion flags and callback critical:false never imply all-criteria PASS.",
+  "stopping": "First critical meaning defect, technical/identity/storage/deadline failure or any length terminal stops remaining slots. Noncritical relevance/burden finding may continue but fails its criterion.",
+  "latency": "Record generation HTTP, first content, returned timing/counts, Chief callback waits and whole-run boundaries descriptively; no owner-agreed latency or saved-effort target. Cap/time allowances are ceilings, not performance acceptance.",
+  "limitations": [
+    "Three AI-authored development inputs in a fixed order; source names do not imply fresh held-out data",
+    "One observation each, no repeats, no reliable or causal 4096-vs8192 comparison",
+    "Historical outputs/grades/caps unchanged; no missing-answer semantic grade",
+    "No broad/full40/full-note/writing-preservation/persistence/edit-protection/saved-effort/owner-usefulness/production/M10 acceptance",
+    "All previous allowances closed; new allowance once only with no retry/resume/replacement/transfer"
+  ]
+}

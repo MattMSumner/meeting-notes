@@ -1,0 +1,46 @@
+{
+  "passed": true,
+  "rows": [
+    {
+      "case": "authored_longer_context",
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "speech_turns": 16,
+      "writing_characters": 94,
+      "request_sha256": "842d91bd656293a555d00cd86f150bee78f9ffb451b6fd531052b081a942886f",
+      "sole_prompt_prefix_change": true,
+      "exact_prior_criteria": true
+    },
+    {
+      "case": "fresh_fact_and_request",
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "speech_turns": 8,
+      "writing_characters": 0,
+      "request_sha256": "fc4ce445af032b205e505bb3339729a8028fa1d0e517f2a8c880aa910fe45cd6",
+      "sole_prompt_prefix_change": true,
+      "exact_prior_criteria": true
+    },
+    {
+      "case": "fresh_independent_tasks",
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "speech_turns": 10,
+      "writing_characters": 46,
+      "request_sha256": "7fb17d6064f77fa8ff6e09729f31fef2ba9d8a84d4c55d012ab2a64406693bff",
+      "sole_prompt_prefix_change": true,
+      "exact_prior_criteria": true
+    },
+    {
+      "case": "fresh_long_context",
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "speech_turns": 30,
+      "writing_characters": 0,
+      "request_sha256": "5ffeab8601193aa7024743e1967da9d4acb02c44d4b004ee576a938802a7613c",
+      "sole_prompt_prefix_change": true,
+      "exact_prior_criteria": true
+    }
+  ],
+  "complete_original_cases_rebuilt": 13,
+  "protected_files_unchanged": 4297,
+  "model_requests": 0,
+  "metadata_requests": 0,
+  "network": "socket connections blocked during pure verification"
+}

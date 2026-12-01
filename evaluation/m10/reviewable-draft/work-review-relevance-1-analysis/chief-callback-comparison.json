@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "assessment_ready_same_ast": true,
+  "assessment_same_ast_except_declared_deadline_message": true,
+  "old_message_seconds": 1500,
+  "new_message_seconds": 3600,
+  "initial_comparison_assumption_failure": "Chief comparison first assumed1800 in old message; actual old source says1500. Corrected comparison only; source unchanged.",
+  "source_changes": 0,
+  "local_model_requests": 0,
+  "live_metadata_requests": 0
+}

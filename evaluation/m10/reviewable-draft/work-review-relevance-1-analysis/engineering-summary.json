@@ -1,0 +1,60 @@
+{
+  "format": "relevance-engineering-summary-1",
+  "source_candidate": "1c1c88c9dbe6eb4e910d1f7c45a4cfd07658f3fa",
+  "five_file_sha256": {
+    "prototypes/reviewable_draft/work_review_relevance.py": "c37736bda84929c5236a822389b712bd6127d568c74d0031e84b58acbfc73972",
+    "prototypes/reviewable_draft/_work_review_relevance_http.py": "8b9c2b7e37752c894f9811dc6bb25ff37f389d4961aa2fc58014ea8934d4f0a5",
+    "prototypes/reviewable_draft/test_work_review_relevance.py": "5f98f085f59dc6eae7668b4e9d48f0c84246a44f2ab225f5b82a2817d2fab95d",
+    "prototypes/reviewable_draft/test_work_review_relevance_http.py": "2e976a2624d6569d087ea4e00009f749ab3fe0f68b2b06fa357e9b82f52cf88e",
+    "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE.md": "9107493c9b734d081c954a383c53d798f1148e541bdbe58be3b64249527123a7"
+  },
+  "independent_source_review": {
+    "status": "PASS",
+    "snapshot": "S1",
+    "reviewer": "t54",
+    "formal_repair_rounds": 0,
+    "critical": 0,
+    "noncritical": 0,
+    "five_file_sha256": {
+      "prototypes/reviewable_draft/work_review_relevance.py": "c37736bda84929c5236a822389b712bd6127d568c74d0031e84b58acbfc73972",
+      "prototypes/reviewable_draft/_work_review_relevance_http.py": "8b9c2b7e37752c894f9811dc6bb25ff37f389d4961aa2fc58014ea8934d4f0a5",
+      "prototypes/reviewable_draft/test_work_review_relevance.py": "5f98f085f59dc6eae7668b4e9d48f0c84246a44f2ab225f5b82a2817d2fab95d",
+      "prototypes/reviewable_draft/test_work_review_relevance_http.py": "2e976a2624d6569d087ea4e00009f749ab3fe0f68b2b06fa357e9b82f52cf88e",
+      "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE.md": "9107493c9b734d081c954a383c53d798f1148e541bdbe58be3b64249527123a7"
+    },
+    "review_scope_sha256": {
+      "prototypes/reviewable_draft/work_review_relevance.py": "c37736bda84929c5236a822389b712bd6127d568c74d0031e84b58acbfc73972",
+      "prototypes/reviewable_draft/_work_review_relevance_http.py": "8b9c2b7e37752c894f9811dc6bb25ff37f389d4961aa2fc58014ea8934d4f0a5",
+      "prototypes/reviewable_draft/test_work_review_relevance.py": "5f98f085f59dc6eae7668b4e9d48f0c84246a44f2ab225f5b82a2817d2fab95d",
+      "prototypes/reviewable_draft/test_work_review_relevance_http.py": "2e976a2624d6569d087ea4e00009f749ab3fe0f68b2b06fa357e9b82f52cf88e",
+      "prototypes/reviewable_draft/WORK_REVIEW_RELEVANCE.md": "9107493c9b734d081c954a383c53d798f1148e541bdbe58be3b64249527123a7",
+      ".chief/runs/work-review-relevance-20261201/execute.py": "99f4893608e807561e3028d3712279c853e380855490c3a03b8a16c0b5489708",
+      ".chief/runs/work-review-relevance-20261201/send_verdict.py": "f62f916613e88dd807924441cf063d88e3b84386c8729755c6a5ec93799d4aa4",
+      "evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/authorization.json": "937711f79dc35ad5478e88202f583b470be6de8ca3ef97cfbfa00721188c9805",
+      "evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/criteria.json": "c25ae4a4ed85423b5e7e63f758f046f5a4c7dab49063a01df41cbe0a261d472b",
+      "evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/identity-reference.json": "f636ec0293e6bbd8e9e24d415dd872c956a208014288f486752433f6e5db3537",
+      "evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/prompt.txt": "d2a9dc25f42a29fc13677636a40b003bc4f38794401743221d9687688d0e02d5",
+      "evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/requests.json": "3868360787051b6f7fbbce49b3f68832720e578ac9fc56991a3add08ed95e9cd"
+    },
+    "terminal_archive": ".chief/results/work-review-relevance-source-s1-review-final-20261201.txt",
+    "terminal_sha256": "d72e8fbab6f355796a31fdcb9f1367b2b6e4777b48c53f5ea07f2bc37dfd004f",
+    "source_files": 120,
+    "runtime_files": 31,
+    "loaded_project_files": 31,
+    "accepted_pins": 67,
+    "reviewer_live_calls": 0,
+    "earlier_terminal_archive": ".chief/results/work-review-relevance-source-s1-review-20261201.txt",
+    "earlier_terminal_sha256": "d72e8fbab6f355796a31fdcb9f1367b2b6e4777b48c53f5ea07f2bc37dfd004f",
+    "terminal_observation": "Settled idle reviewer; full SOURCE_S1_PASS handoff recovered from terminal history."
+  },
+  "required_checks_complete": true,
+  "targeted_tests_passed": 151,
+  "targeted_test_seconds": 216.2,
+  "initial_attempts": "Before S1:30pass/1import-drift setup error after sibling-policy edit during initial run; worktree type dependency-resolution errors corrected with existingRoot interpreter; lint docstring/unused-variable repairs. Actual logs and terminal retained privately. Stable151test run and required final exact-source suite pass; no initial failure erased.",
+  "source_formal_repair_rounds": 0,
+  "protected_files": 4302,
+  "protected_unchanged": true,
+  "local_model_requests": 0,
+  "live_metadata_requests": 0,
+  "scope": "Engineering acceptance of exact frozen source only; no model quality, production, M10 Built or merge acceptance."
+}

@@ -1,0 +1,32 @@
+{
+  "format": "work-review-broader-identity-preparation-1",
+  "date": "2026-11-30",
+  "generation_requests": 0,
+  "metadata_requests": 3,
+  "all_http_200": true,
+  "all_children_reaped": true,
+  "retries": 0,
+  "full_preparation_wall_seconds": 0.14941954193636775,
+  "overrun_seconds": 0.0,
+  "historical_identity_matches": true,
+  "identity": {
+    "model": "qwen3.5:9b-q4_K_M",
+    "version": "0.40.13",
+    "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    "capabilities": [
+      "completion",
+      "vision",
+      "tools",
+      "thinking"
+    ],
+    "thinking": {
+      "values": [
+        false,
+        true
+      ],
+      "default": true
+    },
+    "parameters": "presence_penalty               1.5\ntemperature                    1\ntop_k                          20\ntop_p                          0.95"
+  },
+  "scope": "Separate read-only preparation before reviewed source freeze; execution must recheck identity/defaults before and after each generation under its3600-second deadline."
+}
