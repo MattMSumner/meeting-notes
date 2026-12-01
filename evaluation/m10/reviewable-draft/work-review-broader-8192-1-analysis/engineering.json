@@ -1,0 +1,53 @@
+{
+  "format": "work-review-broader-8192-engineering-1",
+  "date": "2026-12-01",
+  "source_candidate": "cbdf9f42178f3d9e849ab4b100c35b8608052e86",
+  "source_files_sha256": {
+    "prototypes/reviewable_draft/work_review_broader_8192.py": "c8177a8915c910f0e12faa5e24e124237ff8e2ccc57677a8c58f9d8bcdab50de",
+    "prototypes/reviewable_draft/_work_review_broader_8192_http.py": "8aea50ba2a1b2d694b3d366d9c8d621ca76d88008fd2fdafa2f806d31b448d8b",
+    "prototypes/reviewable_draft/test_work_review_broader_8192.py": "0386693e7c81b9db1748027d1c0e7554492e03ba6eb231df67f87a5122e1f1e1",
+    "prototypes/reviewable_draft/test_work_review_broader_8192_http.py": "18c4c8153ea8f34e1c985d55d4a7b11622571fa28ebf9be2fab94ac3a93fd4ac",
+    "prototypes/reviewable_draft/WORK_REVIEW_BROADER_8192.md": "d723548c007dae8664efa733e46da586fd9ba282accd31d1878ff6f2cd014cbb"
+  },
+  "independent_source_review": "PASS",
+  "source_review_scope_canonical_sha256": "1c1629b02200180c9dab5649b8cefcacd86bdad829bdd090707a4662c3ac81c4",
+  "source_repair_rounds": 0,
+  "verdict_helper_repair_rounds": 0,
+  "targeted_tests": {
+    "passed": 141,
+    "seconds": 308.7,
+    "method": "Composite coverage, not a single clean target run: initial140pass/1test-assertionfail; corrected assertion rerun1pass; exact final source independently covered by required full suite",
+    "initial_run": {
+      "passed": 140,
+      "failed": 1,
+      "seconds": 292.7,
+      "raw_log_sha256": "1a99b1f083f35c454d927aaa9166078152fa2a26e395af37f77dc76891bfd3e5"
+    },
+    "fixed_test_rerun": {
+      "passed": 1,
+      "seconds": 16.0,
+      "raw_log_sha256": "efdf0c54c0f847f2554d56d59b499783066e33fd123b0d93fcc4d85bf4f904e2"
+    }
+  },
+  "required_checks": {
+    "format": "PASS",
+    "lint": "PASS",
+    "strict_types": "PASS",
+    "unit_tests_passed": 2659,
+    "integration_excluded": 6,
+    "pytest_reported_seconds": 1202.87,
+    "all_check_wall_seconds": 1203.6418611670379
+  },
+  "exact_source_before_after": true,
+  "protected_files_unchanged": 3191,
+  "prior_evaluation_prototype_files_unchanged": 3046,
+  "offline_launcher_failure_boundary_cases_passed": 8,
+  "offline_verdict_validation_cases_passed": 10,
+  "source_inventory_files": 110,
+  "imported_runtime_files": 29,
+  "projected_freeze_files": 151,
+  "engineering_trials": "Pre-S1 checks and any corrections preserved in worker logs and actual handoffs; no historical result counts reused.",
+  "model_generation_requests": 0,
+  "live_metadata_requests": 0,
+  "quality_claim": "Engineering acceptance only; no completion, meaning, latency, production or M10 acceptance implied."
+}

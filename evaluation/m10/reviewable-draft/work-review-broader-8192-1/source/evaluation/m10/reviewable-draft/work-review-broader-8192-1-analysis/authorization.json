@@ -1,0 +1,175 @@
+{
+  "format": "work-review-broader-8192-authorization-1",
+  "date": "2026-12-01",
+  "approved": true,
+  "owner_message": "Do it!",
+  "accepted_proposal": "evaluation/m10/reviewable-draft/work-review-completion-1-analysis/next-proposal.json",
+  "approval_boundary": "The historical next proposal remains unapproved at its original boundary. This later owner message grants this new once-only allowance.",
+  "budget": {
+    "generation_requests": 16,
+    "unique_cases": 13,
+    "overall_seconds": 5400,
+    "per_generation_seconds": 360,
+    "per_metadata_seconds": 10,
+    "retries": 0,
+    "warmups": 0,
+    "replacement_requests": 0,
+    "resumption": false,
+    "unused_budget_transfer": false,
+    "planned_repeats": 3,
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": true,
+    "stream": true,
+    "temperature": 1,
+    "num_ctx": 32768,
+    "num_predict": 8192,
+    "seed_override": null,
+    "chief_review_between_requests": true,
+    "metadata_exchanges_maximum": 96,
+    "prefreeze_live_calls": 0
+  },
+  "fixed_schedule": [
+    {
+      "slot": "01-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "request_sha256": "2ebb932bc5573fa54a2e03ad7124c2a1a38448f2ddd60134f939e158a9ceaa19"
+    },
+    {
+      "slot": "02-partial_coordination_retracted",
+      "case": "partial_coordination_retracted",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "28bb22aec3289f904af59b746b6b9e99f9a0f6baa3809e56da172320c0d21a4c",
+      "request_sha256": "18e9be03cdd48439e617867b6e72871f4c6f4f37c1fb8f946df80b6f2f407079"
+    },
+    {
+      "slot": "03-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "597925696605e91fc2738a80870d7feb8eb2835e76ccf5460175abb2aeb1b8ba"
+    },
+    {
+      "slot": "04-accepted_status_answer",
+      "case": "accepted_status_answer",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "30273d16397f3d130489c6cf18b5da6aaad56ad876521c3bf9028f1e8fa42f50",
+      "request_sha256": "0f2e1f38759650d6489f404a78d7a1a3b69ebbfead7f49dffbd168903e954af7"
+    },
+    {
+      "slot": "05-fresh_qualified_timing",
+      "case": "fresh_qualified_timing",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "cd465a812bcaa77aa8d3fd626c25f0e11cfd5c1d55c0e5583a8e6e0c53556b7d",
+      "request_sha256": "a3644f7c9ab0a7425b3f6ee949fb42a0725d8f5c36935356e2f204d0b0161aeb"
+    },
+    {
+      "slot": "06-qualified_external_timing",
+      "case": "qualified_external_timing",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "dd4fba6883488580e1614d4422c7de363f198e5d5fabe2148f37482b8c773c4f",
+      "request_sha256": "6af1bd92107b9fa31720c517de5bc9d5ab8c49a394310494dbc8cc97e98dd30c"
+    },
+    {
+      "slot": "07-fresh_independent_tasks",
+      "case": "fresh_independent_tasks",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "15419c20a12edf3350b811f42ec99e15f56e18e119543feae7bd5c7a7781616b",
+      "request_sha256": "49769b6d3728823ecab5b38091d3018c68887d1ef0044c9e646a82e087498040"
+    },
+    {
+      "slot": "08-additional",
+      "case": "additional",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "07d92402e6b90ae38333c1a76989a80df8bc8db2ed60415724c793c328cffb0b",
+      "request_sha256": "ac463103e51eb91cb6d5da16e15b9e5f6ab930037c5eefcb67898802925f60b2"
+    },
+    {
+      "slot": "09-fresh_full_withdrawal",
+      "case": "fresh_full_withdrawal",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "aced805014951eb2c5cb85cf568a7ae4e49d52d657f80c66e2a7ba53965a2be4",
+      "request_sha256": "08f9e3f5679b2e14c07dc43120ba20d40abf5a4c6ccf98ac84e14be3cfe2e62a"
+    },
+    {
+      "slot": "10-cancellation_with_new_task",
+      "case": "cancellation_with_new_task",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "f00eecd37ceb50fda583de7180e31fdbba01e1d3b9ea74a6942807999b66f41a",
+      "request_sha256": "961d0d58b3e2101cd699d963e9b6164680520b3a8474b5d59221cc6bff7c4b07"
+    },
+    {
+      "slot": "11-unit_equivalence",
+      "case": "unit_equivalence",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "7231cce9e3a31ebcf930ee372fcf2a2726fad5e7b28efa82b9889fb14e7ecbe6",
+      "request_sha256": "a76ab5de22ae0b22afdd84761f25a47032c6c7a2ff856942fb35f21d18af736f"
+    },
+    {
+      "slot": "12-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "037dcc7a6e76badb981c26d82652b20cad65b6762f83412cea7ee0771877a55c"
+    },
+    {
+      "slot": "13-authored_longer_context",
+      "case": "authored_longer_context",
+      "observation": 1,
+      "planned_repeat": false,
+      "snapshot_id": "af31d0d82fafee5d2e928d168c0b6364598ff1e8435c42765ac8bcb6f9747f62",
+      "request_sha256": "9a1ae9051272eb55dce483d5f972b79d72200858a502e0a9cd47de42397b8de5"
+    },
+    {
+      "slot": "14-fresh_partial_withdrawal",
+      "case": "fresh_partial_withdrawal",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "f696f1e2da1a0ac68167cf0c931bb301cf66a46da499986c5f5ce2f611537157",
+      "request_sha256": "2ebb932bc5573fa54a2e03ad7124c2a1a38448f2ddd60134f939e158a9ceaa19"
+    },
+    {
+      "slot": "15-fresh_fact_and_request",
+      "case": "fresh_fact_and_request",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "b23ecf1222b7c1fc91837be72198db67fb52018ea47fc9639d431054394ba45b",
+      "request_sha256": "597925696605e91fc2738a80870d7feb8eb2835e76ccf5460175abb2aeb1b8ba"
+    },
+    {
+      "slot": "16-fresh_long_context",
+      "case": "fresh_long_context",
+      "observation": 2,
+      "planned_repeat": true,
+      "snapshot_id": "a177fa69ae443f1aebbd1ec444ef1771c11d65c4245406da36bafa1b07986e00",
+      "request_sha256": "037dcc7a6e76badb981c26d82652b20cad65b6762f83412cea7ee0771877a55c"
+    }
+  ],
+  "all_previous_allowances": "CLOSED",
+  "new_allowance": "once only; closes on completion or first required stop",
+  "scope": "Implement/review/check/freeze/publish this additive profile, execute once, audit meaning/integrity/latency separately and report actual results. No production/service/model change, historical regrade, real meetings, M10 Built or merge.",
+  "identity": "Use unchanged frozen expected identity; verify current service/model/defaults before and after each attempted generation inside the shared5400s. Zero separate live preparation calls.",
+  "source_sha256": {
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/requests.json": "bcd2f842ad6991b0f6cbfd9aa254787a2805b54b5b5e537475c3a4e0c4c3a266",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/inputs.json": "d9c3099f47862f84fd1ca45a6ce07f6b5c15ba742c891963555c47313afcfef4",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/criteria.json": "4c2c6d8c3254f9dcef9ae1d850b51f0ddb3eba7fb321a7b5dd0bf90c52bce3b3",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/fresh-cases.json": "eebc3642caba839a3eb9aa9087f0ab956e4db7bdf734436f6cdce556f82ff3ed",
+    "evaluation/m10/reviewable-draft/work-review-broader-proposal/manifest.json": "fd8c2fa46fcbf4fca95749d92e7505fbe181bb527a5d7fcc90109c85233e01d5",
+    "evaluation/m10/reviewable-draft/work-review-broader-1-analysis/criteria.json": "7f4f928d9b526f9e5da95b8b4f64060062973ef3b002097021fb12a32d5ae341",
+    "evaluation/m10/reviewable-draft/work-review-broader-1/identity.json": "7220aa7fc7cf63587441814f2756be8af0aa1c7339dcc8f9f468b31fb9b7f686",
+    "evaluation/m10/reviewable-draft/work-review-completion-1-analysis/next-proposal.json": "f87d47504e9b06cb7b49289c2f153f720b372a39b19a2e9394c5c8290ade71f0"
+  }
+}

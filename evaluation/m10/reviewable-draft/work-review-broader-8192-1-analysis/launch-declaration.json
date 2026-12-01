@@ -1,0 +1,25 @@
+{
+  "directory": "/Users/matthewsumner/development/meeting-notes/evaluation/m10/reviewable-draft/work-review-broader-8192-1",
+  "manifest_sha256": "d334a3051f1bbcd1c15d769eb02eca56472aa8b61144ead0905c8e7e66c5abc8",
+  "candidate_commit": "cbdf9f42178f3d9e849ab4b100c35b8608052e86",
+  "generation_id": "work-review-broader-8192-18de90979caa4f9b8fc72c1deb75cf8c",
+  "launch_source_sha256": "7ca4bb14100c42f87c70400bedac21a5379e51a274c29643ee22d05182301399",
+  "verdict_source_sha256": "f62f916613e88dd807924441cf063d88e3b84386c8729755c6a5ec93799d4aa4",
+  "analysis_source_sha256": {
+    "criteria.json": "d03108000921786dec8d836013c29defd7b1c67de1fd04d8174cfcaf69ba18c0",
+    "authorization.json": "a4d14289dcdd2f3f4d39fa5ad8c56ccd9df2dcb0a6bdf66783a69fbf428dd5d8",
+    "requests.json": "42911e7125d9d5828cafbb1d28a6cb6c40ee2054e1c896c2daf7600d9a35e791",
+    "identity-reference.json": "cfd0e617279aaf1918b03d887f860db9a01b4c4fcac107a3f11c6f9c3f89b64a",
+    "launch-script.txt": "7ca4bb14100c42f87c70400bedac21a5379e51a274c29643ee22d05182301399",
+    "verdict-script.txt": "f62f916613e88dd807924441cf063d88e3b84386c8729755c6a5ec93799d4aa4"
+  },
+  "owner_message": "Do it!",
+  "generation_requests_maximum": 16,
+  "overall_seconds": 5400,
+  "per_generation_seconds": 360,
+  "per_metadata_seconds": 10,
+  "retries": 0,
+  "generations_sent": 0,
+  "strict_inventory": 151,
+  "boundary": "Offline freeze and reviewed launch/helper copies; publication HEAD is recorded separately after commit/push and verified before execution"
+}
