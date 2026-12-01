@@ -2055,3 +2055,46 @@ Completion, meaning and descriptive latency remain separate; no latency/saved-ef
 target was agreed. Three development observations establish no reliability or causal
 4096-vs8192 benefit. No subsequent broader/model run, old regrading, production or
 service/model change, real-meeting pilot, M10 Built or merge follows from this allowance.
+
+
+**Completion-budget diagnostic finished (2026-11-30; M10 remains unbuilt).** All3
+once-only observations returned strict valid stop answers and met prospective meaning
+criteria in Chief review: negative facts/unaccepted request[], partial withdrawal
+T1/T5+T3, long contextT2/T20+T4/T25+T6+T11. Independent semantic grades were locked
+before Chief-grade exposure and agree3PASS/0critical/0noncritical. Independent primary-
+capture integrity PASS, no derivative corrections or divergences; its final record
+and joined assessment are linked from the [report](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/report.md).
+
+The only model-body change from each exact original approved body was cap4096→8192;
+prompt/model/identity/temp1/thinktrue/streamtrue/context32768/original full inputs/
+criteria/decoder/renderer stayed fixed. All3output counts6086/4259/5856 exceeded4096
+and stopped below8192. HTTP generation walls176.548/119.027/216.336seconds;
+fullcall655.041141459s andpost-audit655.041435042s, within1500s. Three attempts,
+0failed/censored/unsent/retries/timeouts/overruns,21HTTP200/owned children reaped,
+6matching before/after identity/default gates,0separate live preparation calls.
+Callback walls include noticing/tool/submission delays, not pure reading time.
+No owner-agreed latency or saved-effort target exists.
+
+Source48987d34c8499640d46705d8aaffbe1e4d12daf7; published freeze
+07bafb676bb760ae478a253802a269e3d769d860; freeze114artifacts+manifest115,
+SHA184665d122c2db138cb57a93c5164111c4ee71fa7d3cc2380da87a203a02e0a5;
+capture174artifacts+manifest175, SHA71a5f989bedbfff5552788205613fd22c664a0eae39aa4770129821e09d6d55c.
+Exact source passed independent review,122targeted andfull2518tests/6integration
+excluded893.75s, plusformat/lint/strict types. All2870protected files, including
+2725prior evaluation/prototype files, remain exact. Source formal repair rounds0;
+one private verdict-helper duplicate-key fix passed10offline cases, alongside
+8launcher cases. Historical evidence/grades and productionV11 stay unchanged.
+
+The new and all prior allowances are CLOSED. No continuation, retry, replacement,
+resumption, repeat, warmup or unused transfer. Any next broader check needs fresh
+agreed scope and budget. Three fixed-order AI-authored development observations,
+no repeats and two prior4096attempts establish no held-out performance, reliability,
+causal cap benefit or saved effort. Nonempty writing was not exercised. Actual
+synthetic outputs and complete sources are in a fresh disposable preview; owner
+usefulness remains unassessed. Full40/full-note quality, persistence/edit protection,
+owner usefulness, M10 unbuilt status and owner shipit gate remain unchanged.
+
+The next broader check is proposed only, not approved:16generations/5400seconds
+overall/360seconds each/10seconds metadata/0retry atcap8192, original13cases plus
+3named repeats and the same stopping policy. No next execution has started or gained
+authority; see [unapproved proposal](evaluation/m10/reviewable-draft/work-review-completion-1-analysis/next-proposal.json).
