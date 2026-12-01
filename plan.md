@@ -2184,3 +2184,47 @@ No retries/replacements/warmups/resumption/unused transfer; all older allowances
 remain CLOSED. This focused development diagnostic grants no historical regrade,
 reliability/causal improvement claim, full40/full-note qualification, production or
 service change, real-meeting pilot, M10 Built or merge.
+
+
+**Focused relevance diagnostic finished (2026-12-01; M10 remains unbuilt).**
+The approved one-prompt revision completed 12/12 strict valid stop answers with saved
+renders and required Chief source reviews. Chief and independently locked meaning
+review agree 12 PASS/0 critical/0 noncritical; primary-capture integrity PASS, no grade,
+severity, source-reason or count differences. All prospective criteria are met for
+this focused development diagnostic. See the
+[report](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/report.md)
+and [joined assessment](evaluation/m10/reviewable-draft/work-review-relevance-1-analysis/assessment.json).
+
+Four unchanged synthetic inputs, three fixed rounds each: both previously failing
+relevance cases exclude the PDF/file-location extras and unaccepted cutting request
+in every observation. Independent spoken tasks/proposal-dependent acceptance/writing,
+partial withdrawal and full AND/late-confirmation timing context remain intact in
+all guard observations. Only the system prompt prefix changed; exact inputs/criteria,
+schema appendix, decoder/renderer, model/digest/defaults/temp1/think/stream/context32768/
+cap8192/no seed are retained. All 12 actual wires/host bindings and full source copies
+are frozen separately from unchanged model-neutral Prepared packets.
+
+Exactly 12 attempts/eight planned repeats,0 failed/censored/unsent/retries/warmups or
+extra preparation calls. All 84 HTTP 200/owned children reaped, 72 metadata/24 matching
+identity-default sets. Launcher wall 2213.430485042s, post-audit 2213.431120375s,
+within 3600; generation 69.429–199.778s/output 2421–6827 tokens. Callback waits 585.374s
+include operational costs, not pure reading or saved effort; no latency target exists.
+Source 1c1c88c/published freeze 0e21a01, 153 freeze/688 capture files including manifests;
+strict hashes in the report. Source formal repair 0; 151 targeted PASS and required
+2810 PASS/6 excluded 1715.82s/format/lint/types PASS on identical bytes; older 4297 protected
+and 4156 historical evaluation/prototype files remain exact. Initial pre-S1 failures
+are retained. Hosted source CI attempt 1 acquired no runners/ran no steps; one hosted
+workflow rerun only, source/workflow unchanged/local model retries 0. Later CI status is
+kept in PR/private ledger, separate from immutable analysis.
+
+Independent grades locked before Chief/aggregate exposure; terminal-wrap recovery
+preserved the exact grade object beyond terminal whitespace. A separate Chief rationale
+count-wording correction retained its original and changed no grade/callback/capture.
+All 12 actual work-section renders/full sources/snapshots are copied into a fresh 37-file
+scratch preview; owner usefulness remains pending and production vault/app untouched.
+These familiar AI-authored inputs and three observations establish no held-out
+performance, reliability, causal prompt benefit or saved effort. The allowance and
+all older allowances are CLOSED, with no retry/resumption/replacement/extra observation
+or unused transfer. No further model experiment is approved. Broader/full forty-case/full-note,
+persistence/edit protection, owner usefulness, M10 Built and owner shipit remain gates;
+production V11 unchanged, no real-meeting pilot or merge.
