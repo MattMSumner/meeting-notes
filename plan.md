@@ -2436,3 +2436,36 @@ candidate must preserve the difference between an agreement and an undertaking b
 another reviewed, freshly authorized test. No full-forty semantic, reliability, saved
 effort, complete-workflow usefulness or production acceptance is established. Production
 V11 stays unchanged; owner `shipit` remains the merge gate.
+
+
+**Offline agreement-passage candidate checked (2026-12-02; M10 remains unbuilt).**
+The [new isolated candidate](prototypes/reviewable_draft/DECISION_REVIEW.md) returns
+speech references for one agreement anchor plus explicit context and copies complete
+literal turns. It avoids generated decision titles while leaving Summary, Work,
+full-note workflow/archive and production interfaces unchanged. Wrong legal anchors
+remain visibly UNVERIFIED; parser validity does not certify agreement semantics.
+
+The [five AUTHORED illustrations](prototypes/reviewable_draft/decision-previews/index.md)
+include the unchanged motivating release agreement, with tagging/rollback promises
+separate in Work, plus proposal/acceptance, qualifications and withdrawal. These are
+not captured model output, a repair of the failed generation or owner-usefulness proof.
+Source `751c6701a15602822852e17e994cba99587ec1cb` passed independent source review with zero source repair cycles,
+192 targeted tests and 3770 unit passes/6 integration exclusions in
+2073.43s, plus format/lint/strict types. The [report](evaluation/m10/reviewable-draft/decision-review-1/report.md)
+retains original worker failures, Main setup error and owner-meeting-interrupted NOTPASS
+history separately from the completed resumed proof. All 6473 prior protected
+paths and old captures/grades remain exact.
+
+The [separate six-observation proposal](evaluation/m10/reviewable-draft/decision-review-1/diagnostic-proposal.md)
+passed independent prospective review after one role clarification and one proposal
+repair. It is NOT AUTHORIZED: six generations/36 metadata exchanges/1800 shared seconds,
+zero retries/warmups/replacements/resumption/preparation queries/unused transfer.
+All older grants stay CLOSED0. Future reviewed collector/freeze/actual guards and a
+fresh owner run approval remain required. All six accepted observations, six Chief
+reviews, six valid independently hash-locked grades, complete integrity and zero both
+finding severities are needed for PASS; missing grades remain UNGRADED/null.
+
+No model/live metadata calls were made. Familiar synthetic/AI-authored evidence is
+not held-out reliability, all-forty semantic quality, full-note/archive integration,
+saved effort or production acceptance. Production V11 unchanged; complete-workflow
+usefulness and M10 Built remain open, and owner `shipit` remains the merge gate.
