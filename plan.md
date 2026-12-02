@@ -2331,3 +2331,40 @@ and [verification](evaluation/m10/reviewable-draft/full-note-persistence-1/verif
 Full-note model quality, complete-workflow usefulness and production integration remain
 open. All model/live-metadata budgets remain CLOSED with zero remaining; no real-meeting
 pilot, M10 Built or merge follows. Only owner `shipit` authorizes merging.
+
+
+**Full-note generation-workflow preparation checkpoint (2026-12-01; M10 remains unbuilt).**
+The owner authorized advancing the remaining full-note work. The additive
+[model-facing workflow](prototypes/reviewable_draft/FULL_NOTE_WORKFLOW.md) prepares
+three independently bound requests, strictly decodes complete response records with source
+references, retains independent optional results and explicitly saves each validated note
+as a separate immutable generation. Production defaults, CLI, vault and prior outputs
+remain unchanged. New prose quality is untested; Work uses the accepted revised prompt
+and unchanged schema, with thirteen historical bodies verified exact.
+
+Independent source review passed after one repair cycle for two P2 isolation defects:
+nested escaped surrogate prose and blank/whitespace/unencodable expected transport
+diagnostics now become unavailable section outcomes while valid independent sections
+survive. Input/integrity/unexpected/control/save failures remain fatal. The new targeted
+suite passed 272 tests in 2.36 seconds; required format, lint, strict types and
+3578 unit tests passed on exact S2, with 6 integration tests excluded, in
+2153.95s. The first Root unit run was deliberately interrupted for repairs and is NOTPASS;
+original source/logs/failing regressions remain preserved. All 6366 older protected paths
+and historical model captures/grades/seals remain exact. Forty input roundtrips and six
+fake transport calls with two saved generations/edit preservation are mechanical
+engineering evidence. [Report](evaluation/m10/reviewable-draft/full-note-workflow-1/report.md)
+and [verification](evaluation/m10/reviewable-draft/full-note-workflow-1/verification.json)
+record the scope and actual source/check hashes.
+
+The separately reviewed [fresh diagnostic proposal](evaluation/m10/reviewable-draft/full-note-workflow-1/diagnostic-proposal.md)
+is pending owner agreement, not execution: six original familiar cases once each x3
+sections, with at most 18 generation requests, 108 metadata checks and 7200 shared seconds;
+each generation has a 360-second cap and each metadata check a 10-second cap.
+There are zero retries, warmups, replacements, resumption or transfer. All 18 bodies, bindings and original
+snapshots are prepared offline. Exact section/note review checkpoints, global deadline,
+fixed historical identity gates, strict stop rule and zero-critical/zero-noncritical
+PASS rule are declared. Actual launcher/published freeze/guards still require review.
+All prior allowances stay closed, with zero calls remaining; no inference follows from this checkpoint. Fresh
+model quality, semantic coverage of all forty inputs, complete-workflow owner usefulness and production
+integration remain gates. Only owner `shipit` authorizes merging. Source
+`11bb15b9321d7c3375921c058145420708308043`.
