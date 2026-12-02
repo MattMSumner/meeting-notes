@@ -1,3 +1,52 @@
+# M10 handoff — 2026-12-02, first fresh full-note diagnostic approved; preparing execution
+
+The owner explicitly approved the [reviewed six-case proposal](evaluation/m10/reviewable-draft/full-note-workflow-1/diagnostic-proposal.md).
+This fresh allowance permits at most **18 generation requests and 108 live metadata checks**
+within **7200 shared seconds**, with **360 seconds per generation** and **10 seconds per
+metadata exchange**. There are no retries, warmups, replacements, resumption, separate
+live preparation queries or transfer of unused calls. Every older allowance remains closed.
+
+Use the exact fixed order: empty, additional, multi_claim_notes, tentative_confirmed,
+partial_coordination_retracted and qualified_external_timing; Summary, Suggested decisions,
+then Work for each, once. Original inputs, writing, criteria, settings and all eighteen
+[prepared bodies](evaluation/m10/reviewable-draft/full-note-workflow-1/proposed-requests.json)
+remain unchanged. Fresh authorization references proposal SHA256
+`ca5720891369f40e6ae91332ee784ba99898ce9128c309c36f7f092a1c6f4b35`.
+The source head `2c55179193bb91e31127394a8d9728cce5da4ad3` has passed Python and Swift CI;
+its accepted model/decoder/archive source remains unchanged.
+
+The current task prepares a private once-only runner and owned HTTP child, checks them
+with offline faults and independent review, then freezes and publishes the exact inputs,
+source and script declarations. Actual Root read-only launch guards require review before
+any service call. No model or live metadata call has occurred during preparation. The
+execution clock starts at actual launcher entry before guards/claim and includes gates,
+review waits, storage, cleanup, sealing and execution-audit saving. The global cap dominates
+all individual maxima; physical overruns are recorded and prevent complete/PASS.
+
+Save and review every accepted section, including empty/final sections, before the next
+generation. Compose, save and review each complete note before the next case. Stop at the
+first critical meaning, malformed/length/transport/identity/evidence/deadline failure;
+noncritical findings may permit continuation but prevent PASS. The ordinary workflow's
+optional-failure continuation must not replace this diagnostic loop. PASS requires all
+18 sections, six saved notes, all required reviews/integrity and zero critical AND
+noncritical findings. Preserve missing/unsent/incomplete/ungraded distinctions and
+independently lock actual meaning grades before Chief/aggregate exposure.
+
+The [frozen authorization and run declaration](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/README.md)
+and [input manifest](evaluation/m10/reviewable-draft/full-note-diagnostic-1/manifest.json)
+pin the accepted preparation. The private runner passed independent source review after
+one repair cycle and all 34 offline tests under the project Python 3.13 environment.
+Those checks establish the runner's mechanics; actual model quality remains untested.
+
+Private evidence and current allowance state: `.chief/runs/full-note-diagnostic-20261202`.
+Source/evaluation history and older capture seals stay unchanged. These familiar synthetic
+single observations cannot establish held-out reliability, saved effort, all-forty semantic
+coverage, owner usefulness or production acceptance. Production V11 remains unchanged,
+M10 remains unbuilt and only owner `shipit` authorizes merging. Continue the existing
+`m10/notes-guided-enhancement` / PR16; no new merge or production authority follows.
+
+---
+
 # M10 handoff — 2026-12-01, full-note model-facing workflow prepared; fresh budget pending
 
 The offline full-note workflow now prepares independent Summary/key points, Suggested

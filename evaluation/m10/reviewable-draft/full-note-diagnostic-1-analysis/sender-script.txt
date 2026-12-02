@@ -1,0 +1,100 @@
+"""Explicit file-to-owned-runner callback. No effects on import; never guesses a target."""
+
+import importlib.util
+import json
+import os
+import re
+import stat
+import subprocess
+from pathlib import Path
+
+CORE = "/Users/matthewsumner/.local/bin/herdr-core"
+CAP = 768
+PYTHON = "/Users/matthewsumner/development/meeting-notes/.venv/bin/python"
+_LOADED_SOURCE = Path(__file__).read_bytes()
+
+
+def load_runner():
+    path = Path(__file__).absolute().with_name("runner.py")
+    spec = importlib.util.spec_from_file_location("_diagnostic_sender_contract", path)
+    module = importlib.util.module_from_spec(spec)
+    exec(compile(path.read_bytes(), str(path), "exec", dont_inherit=True), module.__dict__)
+    return module
+
+
+def canonical(raw):
+    contract = load_runner()
+    value = contract.verdict(raw)
+    text = json.dumps(
+        value, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")
+    )
+    if len(text.encode()) + 1 > CAP:
+        raise ValueError("Canonical terminal line exceeds bound")
+    return text
+
+
+def send(path, terminal, *, run=subprocess.run, caller=None):
+    """Verify a live explicitly owned child that is running this exact reviewed script."""
+    if not re.fullmatch(r"t[0-9a-z]+", terminal):
+        raise ValueError("Explicit core terminal address required")
+    if Path(__file__).read_bytes() != _LOADED_SOURCE:
+        raise ValueError("Sender source changed after load")
+    caller = os.environ.get("HC_TERMINAL_ID") if caller is None else caller
+    if not caller or caller == terminal:
+        raise ValueError("Sender must identify the owning Chief")
+    contract = load_runner()
+    contract.absolute_dirs(path.absolute().parent)
+    info = path.lstat()
+    if not stat.S_ISREG(info.st_mode):
+        raise ValueError("Review file must be ordinary")
+    with path.open("rb") as stream:
+        raw = stream.read(CAP + 1)
+    text = canonical(raw)
+    result = run([CORE, "get", terminal, "--json"], check=True, capture_output=True, timeout=10)
+    contract = load_runner()
+    obj = contract.loads(result.stdout)
+    runner = str(Path(__file__).absolute().with_name("runner.py"))
+    if type(obj) is not dict:
+        raise ValueError("Core metadata must be an object")
+    foreground = obj.get("foreground")
+    status = obj.get("status")
+    if (
+        any(type(obj.get(key)) is not str for key in ("address", "parent", "state"))
+        or type(foreground) is not dict
+        or (status is not None and type(status) is not dict)
+    ):
+        raise ValueError("Malformed Core target metadata")
+    argv = foreground.get("argv")
+    if type(argv) is not list or any(type(arg) is not str for arg in argv):
+        raise ValueError("Core argv must be a list of strings")
+    app = status.get("app") if status is not None else None
+    if app is not None and type(app) is not str:
+        raise ValueError("Malformed Core application metadata")
+    if (
+        obj["address"] != terminal
+        or obj["parent"] != caller
+        or obj["state"] != "live"
+        or argv != [PYTHON, "-B", runner, "--execute"]
+        or app == "codex"
+    ):
+        raise ValueError("Target is not the explicitly owned exact runner invocation")
+    # Sender and controller both gate exact public/private mirrors and published source.
+    contract.guard()
+    return run(
+        [CORE, "send", "--json", terminal, text], check=True, capture_output=True, timeout=10
+    )
+
+
+def main():
+    import argparse
+
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("file", type=Path)
+    parser.add_argument("--terminal", required=True)
+    args = parser.parse_args()
+    send(args.file, args.terminal)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

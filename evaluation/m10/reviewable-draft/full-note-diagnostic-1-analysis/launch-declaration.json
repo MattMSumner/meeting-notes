@@ -1,0 +1,44 @@
+{
+  "analysis_dir": "/Users/matthewsumner/development/meeting-notes/evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis",
+  "analysis_pins": {
+    "README.md": "e0b18e9e3146a2b78bd27bb989d9469409af6fdca3911f2b9f3967de36afd868",
+    "authorization.json": "ef24c79977bd1eae1ab4d54738f641bfcbdd9b628da6ca624bb81383d63e014f",
+    "criteria.json": "2a9b74449ba7b5bad0549d02e7830bfec0abba83320bab3caedb38b26af79d12",
+    "http-script.txt": "2ac85a45725e5ec85cb956792274105516628cfff4acdee894d5e183cde302be",
+    "identity-reference.json": "e58cfc015898fe9676aa61d4830ae648c7821f05cc76b4c5a8788143bdb67984",
+    "proposal.json": "ca5720891369f40e6ae91332ee784ba99898ce9128c309c36f7f092a1c6f4b35",
+    "requests.json": "637390de1bbcad4012082aa1d15d242c4832b2adb7e4c042532c27bd9ad32060",
+    "runner-script.txt": "7f885260fe612774d3e41c974f97cd53aa3da9efaf2ad3884d75e50eabe3a7aa",
+    "sender-script.txt": "c768c38411b2be6ec2a9833e3a71337ac80566fb8d0c456e0ff4163340093f36",
+    "snapshots.json": "8f03c2506f93bd1c1d76ed86050815ac5f987f1ba58d64f34de4bc568a8a9848"
+  },
+  "audit": "/Users/matthewsumner/development/meeting-notes/.chief/runs/full-note-diagnostic-20261202",
+  "authorization_sha256": "ef24c79977bd1eae1ab4d54738f641bfcbdd9b628da6ca624bb81383d63e014f",
+  "format": "full-note-diagnostic-launch-1",
+  "freeze_dir": "/Users/matthewsumner/development/meeting-notes/evaluation/m10/reviewable-draft/full-note-diagnostic-1",
+  "manifest_sha256": "c18398063d2d3232a1c609319439c54c390d9a2fb4d2cf71eac95db7c5ef68e5",
+  "proposal_sha256": "ca5720891369f40e6ae91332ee784ba99898ce9128c309c36f7f092a1c6f4b35",
+  "requests_sha256": "637390de1bbcad4012082aa1d15d242c4832b2adb7e4c042532c27bd9ad32060",
+  "root": "/Users/matthewsumner/development/meeting-notes",
+  "script_pins": {
+    "http_capture.py": "2ac85a45725e5ec85cb956792274105516628cfff4acdee894d5e183cde302be",
+    "runner.py": "7f885260fe612774d3e41c974f97cd53aa3da9efaf2ad3884d75e50eabe3a7aa",
+    "send_verdict.py": "c768c38411b2be6ec2a9833e3a71337ac80566fb8d0c456e0ff4163340093f36"
+  },
+  "snapshots_sha256": "8f03c2506f93bd1c1d76ed86050815ac5f987f1ba58d64f34de4bc568a8a9848",
+  "source_files": {
+    "prototypes/__init__.py": "fd0e01840c8a446201f6f56472cf8651026befbbbb6f9a460cd39d8dd9a6e718",
+    "prototypes/reviewable_draft/FULL_NOTE_WORKFLOW.md": "79d6a6dbebfe1a7308e4cc0845c54164e00c52a659c1cf88040471c23eb11b0f",
+    "prototypes/reviewable_draft/__init__.py": "612bbd8c3fc33dc6bd0bbc43b2e601e6bd08cea8150da117fe4c165cbdb5f417",
+    "prototypes/reviewable_draft/full_note.py": "703293edd9cbdfe623479a678eb6156f4517b83d5ad8e3b7fed23620a23b8fa7",
+    "prototypes/reviewable_draft/full_note_generation.py": "d6d73c132171065dc449d0890114b2b8daebec168f080403a3ac4ec89ac1520c",
+    "prototypes/reviewable_draft/full_note_store.py": "81654d0a27596001a2cbc8a49ce05ce1db7d9aa0b6e8e7b5029adaf47040297e",
+    "prototypes/reviewable_draft/full_note_workflow.py": "8446b99d39f1b7c2694c2989116f26c7865d697d52a7780eceb6f1d4277bd1bc",
+    "prototypes/reviewable_draft/generation.py": "69b1d51bafce8754f1b130dbf59e6904af5ccab9bf57ee2c7e03c81d75e94c24",
+    "prototypes/reviewable_draft/model.py": "28b6d23355e0f6a7a9a1391bb4502ea4fcf0417a87f721fe871ebff0ddf5ea16",
+    "prototypes/reviewable_draft/render.py": "cbe3218448fd555a56a27e5c297cafd088bfe9f335d995d4f2c44ad833cea370",
+    "prototypes/reviewable_draft/test_full_note_generation.py": "9885691930e8de3eec3bdf749c1be8436b0a7e5538ab9d6e4e39df266fd00df0",
+    "prototypes/reviewable_draft/test_full_note_workflow.py": "959defc8ef301e72e4ed5272797736430de0e36eaf517e958ca4e99e4d0b6745",
+    "prototypes/reviewable_draft/work_review.py": "2f942043ae90a892141d81b7d705666d4e15e2907ed09d6ec4c2c4f59c493a68"
+  }
+}

@@ -1,0 +1,1412 @@
+"""Private once-only diagnostic controller. Imports are inert; --guard is read-only."""
+
+import hashlib
+import importlib
+import importlib.abc
+import importlib.util
+import json
+import math
+import os
+import select
+import stat
+import subprocess
+import sys
+import time
+from dataclasses import asdict
+from pathlib import Path, PurePosixPath
+from types import SimpleNamespace
+
+ROOT = Path("/Users/matthewsumner/development/meeting-notes")
+AUDIT = ROOT / ".chief/runs/full-note-diagnostic-20261202"
+FREEZE = ROOT / "evaluation/m10/reviewable-draft/full-note-diagnostic-1"
+ANALYSIS = ROOT / "evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis"
+BASE = "2c55179193bb91e31127394a8d9728cce5da4ad3"
+SOURCE = "11bb15b9321d7c3375921c058145420708308043"
+PROPOSAL = "ca5720891369f40e6ae91332ee784ba99898ce9128c309c36f7f092a1c6f4b35"
+REQUESTS = "637390de1bbcad4012082aa1d15d242c4832b2adb7e4c042532c27bd9ad32060"
+SNAPSHOTS = "8f03c2506f93bd1c1d76ed86050815ac5f987f1ba58d64f34de4bc568a8a9848"
+CASES = (
+    "empty",
+    "additional",
+    "multi_claim_notes",
+    "tentative_confirmed",
+    "partial_coordination_retracted",
+    "qualified_external_timing",
+)
+KINDS = ("summary", "decisions", "work")
+SCHEDULE = [
+    dict(slot=i * 3 + j + 1, case=case, section=kind, observation=1)
+    for i, case in enumerate(CASES)
+    for j, kind in enumerate(KINDS)
+]
+ALLOWANCE = dict(
+    generation_requests_max=18,
+    live_metadata_requests_max=108,
+    global_wall_seconds_max=7200,
+    generation_seconds_max=360,
+    metadata_seconds_max=10,
+    repetitions_per_case=1,
+    retries=0,
+    warmups=0,
+    replacements=0,
+    resumption=False,
+    automatic_transfer_to_full40=False,
+    separate_live_preparation_calls=0,
+)
+SETTINGS = dict(
+    model="qwen3.5:9b-q4_K_M",
+    think=True,
+    stream=True,
+    temperature=1,
+    num_ctx=32768,
+    num_predict=8192,
+    seed=None,
+    seed_is_omitted=True,
+    historical_identity_is_not_freshly_verified=True,
+)
+MODEL = SETTINGS["model"]
+IDENTITY = dict(
+    model=MODEL,
+    version="0.40.13",
+    digest="56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+    capabilities=["completion", "vision", "tools", "thinking"],
+    thinking={"default": True, "values": [False, True]},
+    parameters=(
+        "presence_penalty               1.5\n"
+        "temperature                    1\n"
+        "top_k                          20\n"
+        "top_p                          0.95"
+    ),
+)
+MIRRORS = (
+    "authorization.json",
+    "proposal.json",
+    "criteria.json",
+    "requests.json",
+    "snapshots.json",
+    "identity-reference.json",
+)
+SCRIPT_MIRRORS = {
+    "runner.py": "runner-script.txt",
+    "http_capture.py": "http-script.txt",
+    "send_verdict.py": "sender-script.txt",
+}
+ANALYSIS_FILES = {*MIRRORS, *SCRIPT_MIRRORS.values(), "README.md"}
+RUNTIME = (
+    "prototypes/__init__.py",
+    "prototypes/reviewable_draft/__init__.py",
+    *(
+        "prototypes/reviewable_draft/" + s + ".py"
+        for s in (
+            "model",
+            "render",
+            "generation",
+            "work_review",
+            "full_note",
+            "full_note_generation",
+            "full_note_store",
+        )
+    ),
+)
+SOURCE_FILES = {
+    *RUNTIME,
+    *(
+        "prototypes/reviewable_draft/" + s
+        for s in (
+            "full_note_workflow.py",
+            "test_full_note_workflow.py",
+            "test_full_note_generation.py",
+            "FULL_NOTE_WORKFLOW.md",
+        )
+    ),
+}
+COUNTS = (
+    "total_duration",
+    "load_duration",
+    "prompt_eval_duration",
+    "eval_duration",
+    "prompt_eval_count",
+    "eval_count",
+    "prompt_eval_cached_count",
+)
+REVIEW_CAP = 768  # Safely below macOS canonical terminal limit after compact JSON encoding.
+_LOADED = None
+_LOADED_SCRIPT_BYTES = Path(__file__).read_bytes()
+AUTHORIZATION = "ef24c79977bd1eae1ab4d54738f641bfcbdd9b628da6ca624bb81383d63e014f"
+
+
+def need(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def encode(value):
+    return (json.dumps(value, ensure_ascii=False, allow_nan=False, sort_keys=True) + "\n").encode(
+        "utf-8"
+    )
+
+
+def unique(pairs):
+    result = {}
+    for key, value in pairs:
+        need(key not in result, "Duplicate JSON field")
+        result[key] = value
+    return result
+
+
+def bad_constant(_):
+    raise ValueError("Nonfinite JSON number")
+
+
+def loads(data):
+    need(type(data) is bytes, "JSON requires bytes")
+    text = data.decode("utf-8", errors="strict")
+    value = json.loads(text, object_pairs_hook=unique, parse_constant=bad_constant)
+
+    # Reject nested escaped surrogates and overflowed finite-number literals too.
+    def finite(obj):
+        if type(obj) is float:
+            need(math.isfinite(obj), "Nonfinite JSON number")
+        elif type(obj) is list:
+            for child in obj:
+                finite(child)
+        elif type(obj) is dict:
+            for child in obj.values():
+                finite(child)
+
+    finite(value)
+    json.dumps(value, ensure_ascii=False, allow_nan=False).encode("utf-8", errors="strict")
+    return value
+
+
+def relative(name):
+    need(type(name) is str and name and "\\" not in name, "Bad relative path")
+    path = PurePosixPath(name)
+    need(
+        not path.is_absolute()
+        and str(path) == name
+        and all(p not in (".", "..") and not p.startswith(".") for p in path.parts),
+        "Unsafe artifact path",
+    )
+    return path
+
+
+def ordinary(path, *, directory=False):
+    info = path.lstat()
+    need(
+        stat.S_ISDIR(info.st_mode) if directory else stat.S_ISREG(info.st_mode),
+        "Nonordinary artifact",
+    )
+    return info
+
+
+def safe_file(base, name):
+    rel = relative(name)
+    ordinary(base, directory=True)
+    current = base
+    for part in rel.parts[:-1]:
+        current /= part
+        ordinary(current, directory=True)
+    path = base / str(rel)
+    ordinary(path)
+    return path
+
+
+def absolute_dirs(path):
+    need(path.is_absolute() and ".." not in path.parts, "Unsafe absolute directory")
+    current = Path(path.anchor)
+    for part in path.parts[1:]:
+        current /= part
+        ordinary(current, directory=True)
+
+
+def inventory(base, *, hidden=False):
+    ordinary(base, directory=True)
+    result = {}
+
+    def walk(directory):
+        for path in sorted(directory.iterdir()):
+            rel = path.relative_to(base).as_posix()
+            if not hidden:
+                relative(rel)
+            mode = path.lstat().st_mode
+            if stat.S_ISDIR(mode):
+                walk(path)
+            else:
+                need(stat.S_ISREG(mode), "Symlink or special inventory artifact")
+                result[rel] = digest(path.read_bytes())
+
+    walk(base)
+    return result
+
+
+def write(path, data):
+    need(type(data) is bytes, "Evidence requires exact bytes")
+    with path.open("xb", buffering=0) as stream:
+        need(stream.write(data) == len(data), "Short evidence write")
+        os.fsync(stream.fileno())
+    need(path.read_bytes() == data, "Evidence readback differs")
+
+
+def git(root, *args):
+    return subprocess.check_output(["git", "-C", str(root), *args], stderr=subprocess.DEVNULL)
+
+
+def committed(root, commit, rel):
+    relative(rel)
+    meta = git(root, "ls-tree", commit, "--", rel).decode().split()
+    need(len(meta) >= 4 and meta[0] == "100644", "Committed artifact is not ordinary")
+    return git(root, "show", commit + ":" + rel)
+
+
+def module_name(rel):
+    return (
+        rel[:-12].replace("/", ".") if rel.endswith("/__init__.py") else rel[:-3].replace("/", ".")
+    )
+
+
+class PinnedLoader(importlib.abc.Loader):
+    def __init__(self, path, data):
+        self.path, self.data = path, data
+
+    def create_module(self, spec):
+        return None
+
+    def exec_module(self, module):
+        module.__file__ = str(self.path)
+        exec(compile(self.data, str(self.path), "exec", dont_inherit=True), module.__dict__)
+
+
+class PinnedFinder(importlib.abc.MetaPathFinder):
+    def __init__(self, root, files):
+        self.root, self.files = root, files
+
+    def find_spec(self, fullname, path=None, target=None):
+        if fullname != "prototypes" and not fullname.startswith("prototypes."):
+            return None
+        choices = [rel for rel in self.files if module_name(rel) == fullname]
+        need(len(choices) == 1, "Project import outside pinned pure closure")
+        rel = choices[0]
+        location = self.root / rel
+        spec = importlib.util.spec_from_loader(
+            fullname,
+            PinnedLoader(location, self.files[rel]),
+            origin=str(location),
+            is_package=rel.endswith("/__init__.py"),
+        )
+        if spec.submodule_search_locations is not None:
+            spec.submodule_search_locations[:] = [str(location.parent)]
+        return spec
+
+
+def load_pure(root, files):
+    """Compile actual pinned bytes, bypass pyc, and reject stale/preloaded project code."""
+    global _LOADED
+    wanted = {module_name(rel) for rel in RUNTIME}
+    observed = {
+        name for name in sys.modules if name == "prototypes" or name.startswith("prototypes.")
+    }
+    if _LOADED is None:
+        need(not observed, "Project modules already loaded before guarded import")
+        finder = PinnedFinder(root, {rel: files[rel] for rel in RUNTIME})
+        sys.meta_path.insert(0, finder)
+        try:
+            modules = {name: importlib.import_module(name) for name in sorted(wanted)}
+        finally:
+            sys.meta_path.remove(finder)
+        _LOADED = (
+            root,
+            files.copy(),
+            modules,
+            {name: dict(module.__dict__) for name, module in modules.items()},
+        )
+    saved_root, saved_files, modules, namespaces = _LOADED
+    need(saved_root == root and saved_files == files, "Loaded source bytes changed")
+    observed = {
+        name for name in sys.modules if name == "prototypes" or name.startswith("prototypes.")
+    }
+    need(observed == wanted, "Observed project imports differ from runtime closure")
+    for rel in RUNTIME:
+        name = module_name(rel)
+        module = modules[name]
+        need(
+            sys.modules[name] is module
+            and module.__file__ == str(root / rel)
+            and module.__spec__.origin == str(root / rel),
+            "Loaded module origin changed",
+        )
+        # Functions, classes and mutable module globals are not silently replaced between gates.
+        expected = namespaces[name]
+        need(
+            module.__dict__.keys() == expected.keys()
+            and all(module.__dict__[key] is value for key, value in expected.items()),
+            "Loaded namespace changed",
+        )
+    return SimpleNamespace(
+        g=modules["prototypes.reviewable_draft.full_note_generation"],
+        full=modules["prototypes.reviewable_draft.full_note"],
+        work=modules["prototypes.reviewable_draft.work_review"],
+        render=modules["prototypes.reviewable_draft.render"],
+        store=modules["prototypes.reviewable_draft.full_note_store"],
+    )
+
+
+def guard(
+    launch_path=AUDIT / "launch.json",
+    *,
+    root=ROOT,
+    audit=AUDIT,
+    freeze=FREEZE,
+    analysis=ANALYSIS,
+    script_dir=None,
+    git_call=git,
+    committed_call=committed,
+):
+    """Read-only actual publication verification; no claim, HTTP or archive writes."""
+    need(not sys.flags.optimize, "Optimized Python is refused before project imports")
+    for directory in (root, audit, freeze, analysis):
+        absolute_dirs(directory)
+    need(launch_path == audit / "launch.json", "Launch must use fixed declaration path")
+    launch_raw = safe_file(audit, "launch.json").read_bytes()
+    launch = loads(launch_raw)
+    keys = {
+        "format",
+        "root",
+        "audit",
+        "freeze_dir",
+        "analysis_dir",
+        "manifest_sha256",
+        "published_freeze_commit",
+        "authorization_sha256",
+        "proposal_sha256",
+        "requests_sha256",
+        "snapshots_sha256",
+        "source_files",
+        "script_pins",
+        "analysis_pins",
+    }
+    need(type(launch) is dict and set(launch) == keys, "Unexpected launch declaration fields")
+    need(launch["format"] == "full-note-diagnostic-launch-1", "Launch format")
+    for key, path in (
+        ("root", root),
+        ("audit", audit),
+        ("freeze_dir", freeze),
+        ("analysis_dir", analysis),
+    ):
+        need(launch[key] == str(path), "Launch path differs")
+    head = git_call(root, "rev-parse", "HEAD").decode().strip()
+    need(len(head) == 40 and head == launch["published_freeze_commit"], "Published HEAD differs")
+    need(
+        git_call(root, "rev-parse", "refs/remotes/origin/m10/notes-guided-enhancement")
+        .decode()
+        .strip()
+        == head,
+        "Published tracking HEAD differs",
+    )
+    declaration = safe_file(analysis, "launch-declaration.json").read_bytes()
+    need(
+        loads(declaration) == {k: v for k, v in launch.items() if k != "published_freeze_commit"},
+        "Private/public declaration differs",
+    )
+    need(
+        declaration
+        == committed_call(
+            root, head, (analysis / "launch-declaration.json").relative_to(root).as_posix()
+        ),
+        "Public declaration differs from committed HEAD",
+    )
+    manifest_raw = safe_file(freeze, "manifest.json").read_bytes()
+    need(digest(manifest_raw) == launch["manifest_sha256"], "Manifest SHA differs")
+    manifest = loads(manifest_raw)
+    need(
+        set(manifest)
+        == {
+            "format",
+            "files",
+            "source_files",
+            "base_commit",
+            "source_commit",
+            "authorization_sha256",
+            "proposal_sha256",
+            "requests_sha256",
+            "snapshots_sha256",
+            "schedule",
+            "allowance",
+            "settings",
+        },
+        "Manifest fields",
+    )
+    need(
+        manifest["format"] == "full-note-diagnostic-freeze-1"
+        and manifest["base_commit"] == BASE
+        and manifest["source_commit"] == SOURCE,
+        "Frozen source identity",
+    )
+    sources = launch["source_files"]
+    need(
+        type(sources) is dict
+        and set(sources) == SOURCE_FILES
+        and manifest["source_files"] == sources,
+        "Complete thirteen-path source inventory required",
+    )
+    names = {
+        *MIRRORS,
+        "original-inputs/pairs.json",
+        "show-request.json",
+        *("source/" + rel for rel in sources),
+        *(f"requests/{row['slot']:02d}-{row['section']}.json" for row in SCHEDULE),
+    }
+    found = inventory(freeze)
+    found.pop("manifest.json")
+    need(set(found) == names and found == manifest["files"], "Strict frozen inventory differs")
+    for rel in {*names, "manifest.json"}:
+        data = safe_file(freeze, rel).read_bytes()
+        need(
+            data == committed_call(root, head, (freeze / rel).relative_to(root).as_posix()),
+            "Freeze differs from HEAD blob",
+        )
+    actual_source = {}
+    for rel in sources:
+        data = safe_file(root, rel).read_bytes()
+        actual_source[rel] = data
+        need(
+            digest(data) == sources[rel]
+            and data == safe_file(freeze, "source/" + rel).read_bytes(),
+            "Actual source differs",
+        )
+        need(
+            data == committed_call(root, head, rel) and data == committed_call(root, SOURCE, rel),
+            "Source differs from accepted commit",
+        )
+    pins = launch["analysis_pins"]
+    need(type(pins) is dict and set(pins) == ANALYSIS_FILES, "Analysis pins differ")
+    need(
+        set(inventory(analysis)) == ANALYSIS_FILES | {"launch-declaration.json"},
+        "Analysis inventory differs",
+    )
+    for rel, pin in pins.items():
+        data = safe_file(analysis, rel).read_bytes()
+        need(
+            digest(data) == pin
+            and data == committed_call(root, head, (analysis / rel).relative_to(root).as_posix()),
+            "Published analysis bytes differ",
+        )
+    need(set(launch["script_pins"]) == set(SCRIPT_MIRRORS), "Script inventory differs")
+    scripts = Path(__file__).absolute().parent if script_dir is None else script_dir
+    absolute_dirs(scripts)
+    for rel, mirror in SCRIPT_MIRRORS.items():
+        data = safe_file(scripts, rel).read_bytes()
+        if rel == "runner.py":
+            need(data == _LOADED_SCRIPT_BYTES, "Loaded runner source differs")
+        need(
+            digest(data) == launch["script_pins"][rel]
+            and data == safe_file(analysis, mirror).read_bytes(),
+            "Private script differs",
+        )
+    declarations = {}
+    for rel in MIRRORS:
+        raw = safe_file(audit, rel).read_bytes()
+        need(
+            raw == safe_file(freeze, rel).read_bytes() == safe_file(analysis, rel).read_bytes(),
+            "Declaration mirror differs",
+        )
+        declarations[rel] = loads(raw)
+    auth, proposal, requests, snapshots = (
+        declarations[n + ".json"] for n in ("authorization", "proposal", "requests", "snapshots")
+    )
+    for name, expected in (
+        ("proposal", PROPOSAL),
+        ("requests", REQUESTS),
+        ("snapshots", SNAPSHOTS),
+        ("authorization", AUTHORIZATION),
+    ):
+        need(
+            digest(safe_file(audit, name + ".json").read_bytes())
+            == expected
+            == launch[name + "_sha256"]
+            == manifest[name + "_sha256"],
+            "Declaration SHA differs",
+        )
+    need(
+        auth["format"] == "full-note-diagnostic-authorization-1"
+        and auth["owner_response"] == "Approved!"
+        and auth["status_at_declaration"] == "APPROVED_NOT_STARTED"
+        and auth["base_commit"] == BASE
+        and auth["source_commit"] == SOURCE
+        and auth["approved_proposal_sha256"] == PROPOSAL
+        and auth["prepared_requests_sha256"] == REQUESTS
+        and auth["snapshots_sha256"] == SNAPSHOTS
+        and auth["previous_allowances"] == "CLOSED0",
+        "Authorization differs",
+    )
+    for name in ("preparation_model_calls", "preparation_live_metadata_calls"):
+        need(type(auth[name]) is int and auth[name] == 0, "Preparation calls are prohibited")
+    for name in (
+        "ordinary_workflow_continuation_allowed",
+        "production_changes_authorized",
+        "merge_authorized",
+    ):
+        need(auth[name] is False, "Authorization scope differs")
+    for obj in (auth, manifest, proposal):
+        need(
+            encode(obj["schedule"]) == encode(SCHEDULE)
+            and encode(obj["settings"]) == encode(SETTINGS),
+            "Schedule/settings differ",
+        )
+        limits = obj["proposed_allowance"] if obj is proposal else obj["allowance"]
+        need(encode(limits) == encode(ALLOWANCE), "Allowance differs")
+    need(
+        declarations["identity-reference.json"]["identity"]
+        == IDENTITY
+        == proposal["identity_and_metadata_plan"]["expected_identity"],
+        "Identity reference differs",
+    )
+    criteria = declarations["criteria.json"]
+    need(
+        criteria == {key: proposal[key] for key in criteria}
+        and set(criteria)
+        == {
+            "prospective_common_criteria",
+            "case_criteria",
+            "finding_unit",
+            "diagnostic_pass_rule",
+            "stopping_rule",
+            "independent_review",
+            "execution_checkpoint_order",
+            "global_clock_contract",
+        },
+        "Criteria differs",
+    )
+    need(
+        safe_file(freeze, "show-request.json").read_bytes()
+        == json.dumps({"model": MODEL}, sort_keys=True).encode(),
+        "Show bytes differ",
+    )
+    original = safe_file(freeze, "original-inputs/pairs.json").read_bytes()
+    need(
+        digest(original) == proposal["input"]["sha256"]
+        and original == safe_file(root, proposal["input"]["path"]).read_bytes()
+        and original == committed_call(root, head, proposal["input"]["path"]),
+        "Original input bytes differ",
+    )
+    api = load_pure(root, actual_source)
+    bundles = rebuild(api, requests, snapshots, loads(original), freeze)
+    return SimpleNamespace(
+        launch=launch,
+        api=api,
+        bundles=bundles,
+        requests=requests,
+        root=root,
+        audit=audit,
+        freeze=freeze,
+        analysis=analysis,
+        scripts=scripts,
+    )
+
+
+def rebuild(api, requests, snapshots, originals, freeze=None):
+    need(
+        requests["request_count"] == 18
+        and requests["bundle_count"] == 6
+        and len(requests["requests"]) == 18
+        and len(requests["bundles"]) == 6,
+        "Request counts differ",
+    )
+    need(set(snapshots) == set(CASES), "Snapshot inventory differs")
+    source_pins = requests["source_sha256"]
+    for rel in source_pins:
+        need(rel in SOURCE_FILES, "Unrecognized S2 source")
+    bundles = []
+    # Original v11 document is a JSON list of original case records.
+    original_cases = originals if type(originals) is list else originals["pairs"]
+    case_map = {row["id"]: row for row in original_cases}
+    need(len(case_map) == 40, "Original forty-case inventory differs")
+    for index, case in enumerate(CASES):
+        data = snapshots[case]["snapshot"]
+        row = case_map[case]
+        original_data = {
+            **row["meeting"],
+            "transcript": row["transcript"],
+            "handwritten_text": row["handwritten_text"],
+        }
+        need(data == original_data, "Snapshot differs from original decoded input")
+        snapshot = api.full.snapshot_from_data(data)
+        need(snapshot.snapshot_id == snapshots[case]["snapshot_id"], "Snapshot identity differs")
+        canonical = json.dumps(data, ensure_ascii=False, sort_keys=True).encode()
+        need(
+            digest(canonical) == snapshots[case]["canonical_snapshot_sha256"]
+            and digest(snapshot.transcript.encode()) == snapshots[case]["transcript_utf8_sha256"]
+            and digest(snapshot.handwritten_text.encode())
+            == snapshots[case]["writing_utf8_sha256"],
+            "Snapshot raw hash differs",
+        )
+        bundle = api.g.prepare(snapshot, "full-note-diagnostic-1/" + case)
+        bundles.append(bundle)
+        need(
+            requests["bundles"][index]
+            == dict(
+                case=case,
+                generation_id=bundle.generation_id,
+                snapshot_id=snapshot.snapshot_id,
+                binding=bundle.binding,
+            ),
+            "Bundle binding differs",
+        )
+        for j, packet in enumerate(bundle.packets):
+            item = requests["requests"][index * 3 + j]
+            expected = dict(
+                slot=index * 3 + j + 1,
+                case=case,
+                section=packet.kind,
+                generation_id=packet.generation_id,
+                snapshot_id=packet.snapshot_id,
+                writing_sha256=packet.writing_sha256,
+                request_id=packet.request_id,
+                request_body_utf8=packet.body.decode(),
+                body_sha256=packet.body_sha256,
+                binding=packet.binding,
+                body=packet.payload(),
+            )
+            need(item == expected, "Rebuilt request/binding differs")
+            if freeze is not None:
+                need(
+                    safe_file(
+                        freeze, f"requests/{index * 3 + j + 1:02d}-{packet.kind}.json"
+                    ).read_bytes()
+                    == packet.body,
+                    "Frozen canonical request differs",
+                )
+    return tuple(bundles)
+
+
+def verdict(raw):
+    need(type(raw) is bytes and 0 < len(raw) <= REVIEW_CAP, "Review size outside bound")
+    obj = loads(raw)
+    need(
+        type(obj) is dict and set(obj) == {"critical", "assessment"},
+        "Review needs exact two fields",
+    )
+    need(
+        type(obj["critical"]) is bool
+        and type(obj["assessment"]) is str
+        and obj["assessment"].strip(),
+        "Review types/blank assessment",
+    )
+    need(
+        not any(ord(c) < 32 or ord(c) == 127 for c in obj["assessment"]),
+        "Review contains terminal controls",
+    )
+    return obj
+
+
+def stdin_review(
+    identifier,
+    display,
+    deadline,
+    *,
+    clock=time.monotonic,
+    fd=0,
+    output=None,
+    select_call=select.select,
+    read=os.read,
+):
+    """Wait for exactly one bounded LF-terminated JSON line on the same global cap."""
+    target = sys.stdout if output is None else output
+    target.write("CHIEF_REVIEW_REQUIRED " + identifier + "\n" + display)
+    target.flush()
+    raw = bytearray()
+    while True:
+        remaining = deadline - clock()
+        if remaining <= 0:
+            raise TimeoutError("Review deadline reached")
+        readable, _, _ = select_call([fd], [], [], remaining)
+        if not readable:
+            raise TimeoutError("Review deadline reached")
+        part = read(fd, 1)
+        if not part:
+            raise EOFError("Review input ended")
+        raw.extend(part)
+        need(len(raw) <= REVIEW_CAP, "Review input too large")
+        if clock() >= deadline:
+            raise TimeoutError("Review arrived late")
+        if part == b"\n":
+            break
+    # Never buffer pre-submitted later reviews: any bytes already queued are fatal.
+    if select_call([fd], [], [], 0)[0]:
+        extra = read(fd, 1)
+        need(not extra, "Trailing or pre-submitted review input")
+    verdict(bytes(raw))
+    return bytes(raw)
+
+
+def observe(raw):
+    """Strict stream replay with counts only; g.decode remains the sole outcome decoder."""
+    need(type(raw) is bytes and raw and raw.endswith(b"\n"), "Incomplete stream")
+    terminal = False
+    thinking_bytes = content_bytes = events = 0
+    counts = {}
+    reason = None
+    for line in raw.split(b"\n")[:-1]:
+        need(not terminal, "Trailing stream event")
+        event = loads(line)
+        need(
+            type(event) is dict
+            and {"model", "message", "done"} <= set(event)
+            and set(event) <= {"model", "created_at", "message", "done", "done_reason", *COUNTS}
+            and event["model"] == MODEL
+            and type(event["done"]) is bool,
+            "Malformed stream identity/event",
+        )
+        if "created_at" in event:
+            need(type(event["created_at"]) is str, "Malformed timestamp")
+        message = event["message"]
+        need(
+            type(message) is dict
+            and {"role", "content"} <= set(message)
+            and set(message) <= {"role", "content", "thinking"}
+            and message["role"] == "assistant"
+            and type(message["content"]) is str
+            and type(message.get("thinking", "")) is str,
+            "Malformed assistant message",
+        )
+        supplied = {key: event[key] for key in COUNTS if key in event}
+        need(
+            all(type(n) is int and n >= 0 for n in supplied.values())
+            and supplied.get("eval_count", 0) <= 8192,
+            "Invalid counters",
+        )
+        terminal = event["done"]
+        reason = event.get("done_reason")
+        if terminal:
+            need(reason in ("stop", "length"), "Missing/unknown terminal reason")
+            counts = supplied
+        else:
+            need(
+                reason is None and "done_reason" not in event and not supplied,
+                "Terminal fields before done",
+            )
+        events += 1
+        content_bytes += len(message["content"].encode())
+        thinking_bytes += len(message.get("thinking", "").encode())
+    need(terminal, "Missing terminal event")
+    return dict(
+        events=events,
+        thinking_bytes=thinking_bytes,
+        content_bytes=content_bytes,
+        counters=counts,
+        done_reason=reason,
+        censored=reason == "length",
+    )
+
+
+def section_display(api, packet, accepted):
+    if packet.kind == "work":
+        return api.work.render_result(accepted.outcome)
+    section = accepted.outcome
+    section.validate()
+    r = api.render
+    sources = {s.id: s for s in packet.snapshot.sources}
+    cited = []
+    out = [
+        "## " + ("Summary / key points" if packet.kind == "summary" else "Suggested decisions"),
+        "**Draft — review required**",
+    ]
+    for item in section.items:
+        out.extend(("- " + r._escape(item.text), "Sources: " + ", ".join(item.sources)))
+        for ref in item.sources:
+            if ref not in cited:
+                cited.append(ref)
+    if not section.items:
+        out.append("No suggestions supplied.")
+    for ref in cited:
+        out.extend(("### " + ref, r._source(sources[ref])))
+    out.extend(
+        (
+            "## Original handwritten notes",
+            "Written by " + r._escape(packet.snapshot.my_name) + "; kept as supplied.",
+            r._literal(packet.snapshot.handwritten_text)
+            if packet.snapshot.handwritten_text
+            else "No handwritten notes.",
+        )
+    )
+    return "\n\n".join(out) + "\n"
+
+
+class Controller:
+    def __init__(
+        self,
+        context,
+        started,
+        *,
+        clock=time.monotonic,
+        exchange=None,
+        review=stdin_review,
+        save=write,
+        source_check=None,
+    ):
+        self.context = context
+        self.clock = clock
+        self.started = started
+        self.deadline = started + 7200
+        self.exchange = exchange
+        self.review = review
+        self.save = save
+        self.source_check = source_check
+        self.capture = context.audit / "capture"
+        self.generation_attempts = 0
+        self.metadata_attempts = 0
+        self.accepted = 0
+        self.notes = 0
+        self.reviews = 0
+        self.review_seconds = 0.0
+        self.slots = [dict(**row, status="unsent", graded=False) for row in SCHEDULE]
+        self.issues = []
+        self.primary = None
+        self.capture_complete = False
+
+    def check(self):
+        if self.clock() >= self.deadline:
+            raise TimeoutError("Shared global deadline reached")
+
+    def saved(self, path, data):
+        self.check()
+        self.save(path, data)
+        self.check()
+
+    def json(self, path, obj):
+        self.saved(path, encode(obj))
+
+    def sources(self):
+        self.check()
+        if self.source_check is not None:
+            self.source_check()
+        self.check()
+
+    def call(self, row, phase, method, endpoint, request, pin):
+        self.check()
+        generation = endpoint == "/api/chat"
+        if generation:
+            need(self.generation_attempts < 18, "Generation allowance exhausted")
+            self.generation_attempts += 1
+            row["status"] = "attempted"
+            count = self.generation_attempts
+            cap = 360
+        else:
+            need(self.metadata_attempts < 108, "Metadata allowance exhausted")
+            self.metadata_attempts += 1
+            count = self.metadata_attempts
+            cap = 10
+        # Conservative durable journal precedes any spawn/POST, even if the save fails.
+        kind = "generation" if generation else "metadata"
+        deadline = min(self.deadline, self.clock() + cap)
+        self.json(
+            self.capture / f"{kind}-{count:03d}-attempt.json",
+            dict(
+                slot=row["slot"],
+                phase=phase,
+                method=method,
+                endpoint=endpoint,
+                request_sha256=pin,
+                deadline_monotonic=deadline,
+                conservative_attempt=True,
+            ),
+        )
+        self.check()
+        folder = self.capture / f"{row['slot']:02d}-{phase}-{kind}-{count:03d}"
+        try:
+            state = self.exchange(
+                method, endpoint, request, folder, deadline, pin, clock=self.clock
+            )
+            self.check()
+            need(
+                state["error_type"] is None
+                and state["reaped"]
+                and state["returncode"] == 0
+                and state["overrun_seconds"] == 0
+                and not state["cleanup_errors"],
+                "Exchange incomplete",
+            )
+            need(
+                loads(safe_file(folder, "headers.json").read_bytes())["status"] == 200,
+                "HTTP status differs",
+            )
+            raw = safe_file(folder, "body.raw").read_bytes()
+            # Verify complete physical byte coverage and monotonic receive offsets.
+            offset = 0
+            last = -1
+            for line in safe_file(folder, "chunks.jsonl").read_bytes().splitlines():
+                item = loads(line)
+                need(
+                    set(item) == {"offset", "length", "seconds"}
+                    and type(item["offset"]) is int
+                    and item["offset"] == offset
+                    and type(item["length"]) is int
+                    and item["length"] > 0
+                    and type(item["seconds"]) in (int, float)
+                    and last <= item["seconds"] < deadline - state["started_monotonic"],
+                    "Invalid chunk evidence",
+                )
+                offset += item["length"]
+                last = item["seconds"]
+            need(offset == len(raw), "Chunk coverage differs")
+            self.check()
+            return raw
+        except BaseException:
+            if generation:
+                row["status"] = "attempted_failed"
+            raise
+
+    def identity(self, row, phase):
+        values = {}
+        for method, endpoint in (
+            ("GET", "/api/version"),
+            ("GET", "/api/tags"),
+            ("POST", "/api/show"),
+        ):
+            request = self.context.freeze / "show-request.json" if method == "POST" else None
+            pin = digest(request.read_bytes()) if request else None
+            raw = self.call(row, phase, method, endpoint, request, pin)
+            obj = loads(raw)
+            need(type(obj) is dict, "Malformed metadata")
+            if endpoint.endswith("version"):
+                need(obj.get("version") == IDENTITY["version"], "Version drift")
+            elif endpoint.endswith("tags"):
+                models = obj.get("models")
+                need(
+                    type(models) is list and all(type(m) is dict for m in models), "Malformed tags"
+                )
+                selected = [m for m in models if m.get("name") == MODEL]
+                need(
+                    len(selected) == 1 and selected[0].get("digest") == IDENTITY["digest"],
+                    "Model digest drift",
+                )
+            else:
+                need(
+                    all(
+                        encode(obj.get(key)) == encode(IDENTITY[key])
+                        for key in ("capabilities", "thinking", "parameters")
+                    ),
+                    "Capabilities/default drift",
+                )
+            values[endpoint] = digest(raw)
+        self.json(self.capture / f"{row['slot']:02d}-{phase}-identity.json", values)
+
+    def human(self, identifier, display):
+        started = self.clock()
+        self.check()
+        raw = self.review(identifier, display, self.deadline, clock=self.clock)
+        self.check()
+        obj = verdict(raw)
+        self.saved(self.capture / (identifier + "-review.raw"), raw)
+        self.json(
+            self.capture / (identifier + "-review.json"),
+            dict(
+                review=obj,
+                raw_sha256=digest(raw),
+                identifier=identifier,
+                wait_seconds=self.clock() - started,
+            ),
+        )
+        self.review_seconds += self.clock() - started
+        self.reviews += 1
+        if obj["critical"]:
+            raise ValueError("Critical Chief finding")
+
+    def loop(self):
+        self.check()
+        self.capture.mkdir(exist_ok=False)
+        archive = self.capture / "note-archive"
+        archive.mkdir()
+        store = self.context.api.store.Store(archive)
+        for i, bundle in enumerate(self.context.bundles):
+            outcomes = []
+            for j, packet in enumerate(bundle.packets):
+                row = self.slots[i * 3 + j]
+                identifier = f"{row['slot']:02d}-{packet.kind}"
+                self.sources()
+                self.identity(row, "before")
+                self.sources()
+                raw = self.call(
+                    row,
+                    "chat",
+                    "POST",
+                    "/api/chat",
+                    self.context.freeze / f"requests/{identifier}.json",
+                    packet.body_sha256,
+                )
+                try:
+                    observation = observe(raw)
+                except BaseException as error:
+                    row["status"] = "attempted_failed"
+                    try:
+                        self.json(
+                            self.capture / (identifier + "-observation.json"),
+                            dict(valid=False, error_type=type(error).__name__),
+                        )
+                    except BaseException as save_error:
+                        self.issues.append(
+                            dict(stage="invalid-observation-save", type=type(save_error).__name__)
+                        )
+                    raise error
+                self.json(self.capture / (identifier + "-observation.json"), observation)
+                if observation["censored"]:
+                    row["status"] = "censored"
+                    raise ValueError("Length output is censored and ungraded")
+                try:
+                    accepted = self.context.api.g.decode(packet, raw)
+                except BaseException:
+                    row["status"] = "attempted_failed"
+                    raise
+                row["status"] = "decoded_unreviewed"
+                self.identity(row, "after")
+                self.sources()
+                display = section_display(self.context.api, packet, accepted)
+                self.json(
+                    self.capture / (identifier + "-accepted.json"),
+                    dict(
+                        packet_binding=packet.binding,
+                        raw_sha256=accepted.raw_sha256,
+                        binding=accepted.binding,
+                        outcome=asdict(accepted.outcome),
+                    ),
+                )
+                self.saved(self.capture / (identifier + "-display.md"), display.encode())
+                self.json(
+                    self.capture / (identifier + "-hashes.json"),
+                    dict(display_sha256=digest(display.encode()), raw_sha256=digest(raw)),
+                )
+                row["status"] = "accepted_pending_review"
+                self.accepted += 1
+                try:
+                    self.human(identifier, display)
+                except BaseException:
+                    row["status"] = "accepted_review_stopped"
+                    raise
+                row["status"] = "accepted"
+                outcomes.append(accepted.outcome)
+            self.check()
+            note = self.context.api.full.assemble(bundle.snapshot, bundle.generation_id, *outcomes)
+            need(not note.incomplete, "Actual note is incomplete")
+            note.validate()
+            record = self.context.api.full.dumps(note)
+            display = self.context.api.full.render(note)
+            self.check()
+            store.save(note)
+            self.check()
+            loaded = store.load(bundle.generation_id)
+            self.check()
+            need(
+                loaded.note == note
+                and not loaded.markdown_changed
+                and loaded.markdown_bytes == display.encode(),
+                "Saved note reload differs",
+            )
+            identifier = f"case-{i + 1:02d}-full-note"
+            self.saved(self.capture / (identifier + ".json"), record.encode())
+            self.saved(self.capture / (identifier + ".md"), display.encode())
+            self.json(
+                self.capture / (identifier + "-hashes.json"),
+                dict(
+                    record_sha256=digest(record.encode()),
+                    display_sha256=digest(display.encode()),
+                    binding=note.binding,
+                ),
+            )
+            self.notes += 1
+            self.human(identifier, display)
+        self.sources()
+        self.check()
+        need(
+            (
+                self.generation_attempts,
+                self.metadata_attempts,
+                self.accepted,
+                self.notes,
+                self.reviews,
+            )
+            == (18, 108, 18, 6, 24),
+            "Incomplete schedule/accounting",
+        )
+
+    def accounting(self):
+        now = self.clock()
+        return dict(
+            generation_attempts=self.generation_attempts,
+            metadata_attempts=self.metadata_attempts,
+            accepted_sections=self.accepted,
+            complete_notes=self.notes,
+            saved_reviews=self.reviews,
+            review_seconds=self.review_seconds,
+            elapsed=now - self.started,
+            deadline_monotonic=self.deadline,
+            overrun_seconds=max(0, now - self.deadline),
+            slots=self.slots,
+            remaining_generation_allowance=0,
+            remaining_metadata_allowance=0,
+            resumption=False,
+            transfer=False,
+            semantic_grade="OUTSIDE_RUNNER",
+            capture_complete=self.capture_complete,
+            issues=self.issues,
+        )
+
+    def run(self):
+        primary = None
+        try:
+            self.loop()
+        except BaseException as error:
+            primary = error
+        # Never replace the original failure, including RuntimeError and control exceptions.
+        try:
+            self.check()
+            self.capture_complete = primary is None
+        except BaseException as error:
+            primary = primary or error
+            self.capture_complete = False
+
+        def failure(stage, error):
+            nonlocal primary
+            self.issues.append(dict(stage=stage, type=type(error).__name__))
+            primary = primary or error
+            self.capture_complete = False
+
+        try:
+            capture_present = self.capture.exists()
+        except BaseException as error:
+            failure("capture-observation", error)
+            # An observation fault must not suppress independent evidence-save attempts.
+            capture_present = True
+        if capture_present:
+            try:
+                self.save(
+                    self.capture / "final-state.json",
+                    encode(
+                        dict(
+                            nonauthoritative=True,
+                            completion_requires_successful_return=True,
+                            primary_error_type=None if primary is None else type(primary).__name__,
+                            **self.accounting(),
+                        )
+                    ),
+                )
+                self.check()
+            except BaseException as error:
+                failure("final-state", error)
+            # Attempt the one seal even after state/deadline failure; never resume live calls.
+            try:
+                files = inventory(self.capture, hidden=True)
+                try:
+                    self.check()
+                except BaseException as error:
+                    failure("pre-seal-deadline", error)
+                accounting = self.accounting()  # Measurement precedes the immutable manifest write.
+                self.save(
+                    self.capture / "capture-manifest.json",
+                    encode(
+                        dict(
+                            format="full-note-private-capture-1",
+                            files=files,
+                            accounting=accounting,
+                            authority="pre-manifest-write",
+                            completion_requires_successful_return=True,
+                        )
+                    ),
+                )
+                self.check()
+            except BaseException as error:
+                failure("seal", error)
+            try:
+                observed = self.accounting()
+                self.save(
+                    self.capture / "post-seal.json",
+                    encode(
+                        dict(
+                            measured_after_seal=True,
+                            completion_requires_successful_return=True,
+                            **observed,
+                        )
+                    ),
+                )
+                self.check()
+            except BaseException as error:
+                failure("post-seal", error)
+        self.primary = primary
+        if primary is not None:
+            raise primary
+        return self.accounting()
+
+
+def helper(path, pin=None):
+    spec = importlib.util.spec_from_file_location("_owned_diagnostic_http", path)
+    module = importlib.util.module_from_spec(spec)
+    # Compile reviewed bytes directly; never load stale bytecode.
+    data = path.read_bytes()
+    if pin is not None:
+        need(digest(data) == pin, "Helper source changed after guard")
+    exec(compile(data, str(path), "exec", dont_inherit=True), module.__dict__)
+    return module
+
+
+def execute(
+    started,
+    *,
+    clock=time.monotonic,
+    audit=AUDIT,
+    guard_fn=guard,
+    save=write,
+    controller_factory=Controller,
+):
+    """One permanent claim. Any actual entry closes this allowance, including preflight errors."""
+    primary = None
+    claimed = False
+    claim_started = False
+    controller = None
+    complete = False
+    issues = []
+    result = None
+    deadline = started + 7200
+    try:
+        absolute_dirs(audit)
+        need(
+            not any(
+                (audit / name).exists() or (audit / name).is_symlink()
+                for name in (
+                    "execution-claim.json",
+                    "execution.json",
+                    "capture",
+                    "post-execution.json",
+                )
+            ),
+            "Execution already consumed",
+        )
+        # The permanent exclusive file survives partial writes and all later failures.
+        claim_started = True
+        try:
+            save(
+                audit / "execution-claim.json",
+                encode(
+                    dict(
+                        started_monotonic=started,
+                        pid=os.getpid(),
+                        allowance_closed_on_entry=True,
+                        resume=False,
+                    )
+                ),
+            )
+        except FileExistsError:
+            # A competing entry owns this claim; do not publish its audit.
+            claim_started = False
+            raise
+        claimed = True
+        need(not sys.flags.optimize, "Optimized Python refused before project imports")
+        if clock() >= deadline:
+            raise TimeoutError("Entry deadline reached")
+        context = guard_fn()
+        if clock() >= deadline:
+            raise TimeoutError("Guard exceeded deadline")
+        http = helper(
+            context.scripts / "http_capture.py",
+            context.launch["script_pins"]["http_capture.py"]
+            if hasattr(context, "launch")
+            else None,
+        )
+        need(
+            tuple(item["body_sha256"] for item in context.requests["requests"]) == http.CHAT_PINS,
+            "Helper request whitelist differs",
+        )
+        controller = controller_factory(
+            context, started, clock=clock, exchange=http.exchange, source_check=guard_fn, save=save
+        )
+        result = controller.run()
+        complete = controller.capture_complete
+    except BaseException as error:
+        primary = error
+    finally:
+        full_call = clock()
+        if full_call >= deadline:
+            primary = primary or TimeoutError("Launcher full-call deadline reached")
+            complete = False
+        # A partly created claim must also produce an audit when feasible.
+        owns_claim = claimed
+        if not owns_claim and claim_started:
+            try:
+                owns_claim = (audit / "execution-claim.json").exists()
+            except BaseException as error:
+                primary = primary or error
+                complete = False
+                issues.append({"stage": "claim-observation", "type": type(error).__name__})
+                # An uncertain partial claim still needs both independent audit attempts.
+                owns_claim = True
+        if owns_claim:
+            before_audit = clock()
+            execution = dict(
+                format="full-note-diagnostic-execution-1",
+                capture_complete=complete and primary is None,
+                primary_error_type=None if primary is None else type(primary).__name__,
+                completion_requires_successful_return=True,
+                launcher_full_call_seconds=full_call - started,
+                pre_audit_save_seconds=before_audit - started,
+                global_deadline_monotonic=deadline,
+                allowance_closed=True,
+                remaining_generation_allowance=0,
+                remaining_metadata_allowance=0,
+                result=result if controller is None else controller.accounting(),
+            )
+            try:
+                save(audit / "execution.json", encode(execution))
+            except BaseException as error:
+                primary = primary or error
+                complete = False
+                issues.append({"stage": "execution-save", "type": type(error).__name__})
+            after_audit = clock()
+            if after_audit >= deadline:
+                primary = primary or TimeoutError("Actual post-audit deadline reached")
+                complete = False
+            # The execution file records pre-save evidence; this observation follows its save.
+            post = dict(
+                completion_requires_successful_return=True,
+                actual_post_execution_save_seconds=after_audit - started,
+                overrun_seconds=max(0, after_audit - deadline),
+                capture_complete=complete and primary is None,
+                issues=issues,
+                primary_error_type=None if primary is None else type(primary).__name__,
+            )
+            try:
+                save(audit / "post-execution.json", encode(post))
+                if clock() >= deadline:
+                    raise TimeoutError("Final timing-save deadline reached")
+            except BaseException as error:
+                primary = primary or error
+                complete = False
+    if primary is not None:
+        raise primary
+    return result
+
+
+def main():
+    started = (
+        time.monotonic()
+    )  # One entry origin, before argument/optimizer/preflight/claim checks.
+    if sys.argv[1:] == ["--guard"]:
+        guard()
+        print("READ_ONLY_GUARD_OK")
+        return 0
+
+    # Even malformed actual execution arguments consume the entry; never create a reset path.
+    def actual_guard():
+        need(
+            sys.argv[1:] == ["--execute"],
+            "Use --guard for read-only verification or --execute once",
+        )
+        return guard()
+
+    execute(started, guard_fn=actual_guard)
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

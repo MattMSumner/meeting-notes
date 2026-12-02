@@ -1,0 +1,262 @@
+"""Owned child, fixed wire bytes and private evidence; importing performs no IO."""
+
+import hashlib
+import http.client
+import json
+import math
+import os
+import subprocess
+import sys
+import time
+from datetime import UTC, datetime
+from pathlib import Path
+
+MODEL = "qwen3.5:9b-q4_K_M"
+SHOW = json.dumps({"model": MODEL}, sort_keys=True).encode()
+CHAT_PINS = (
+    "434a4a5b8068a0b64aebae0c6df8be2ffc67fae3e599335ff2fc8087040a0774",
+    "d89659b0daed578db5306028f8f0b7662a3d4c78a3a52d0486790f2187b2d825",
+    "1bbc2db865eb3dafa003dfd06eaf84426ed5da5bfc53d127e3d866d8da735da3",
+    "28e2e10a782f5dbda3920cba714ac875790bef8b95e8922a2dcaa7cd869e3e40",
+    "6cfbbd5b5b137db420a6b79c42dd4831c9209698530db30640c14cca53e1aa77",
+    "ef714723a7552b7b4723a9cac06ddd1a3dc65c2c072838095b01a4b587c9972b",
+    "f587b7cd4b6a1486cbdc66fb15ca1df7f34e276f257d79788f002ddaddb83be3",
+    "27e6ba1304a282dccef11ed4860ca8e29e5791bd7a9d53d4a8775b3c966b2dd7",
+    "41c46ed5dabb7bdd4f8dec13ad07ae04de70d68487b96e43dc54c114501fbd4d",
+    "0cda0884bc39548eefed700a580c223911335609d22d4bc55f13dfc17d66e938",
+    "17a777cab9d8fd18e614c0264b0ad96d2c9fb322f7607ebd099ed4354a7e09c9",
+    "344f8ed436ce55b8b7c6a56be8e0e49b304106ad5cbf2df95b714ebad4f11ded",
+    "8b5ecd21af0e1dfee8b3af6f5e4f7bc47eb1a8389a0caa5b8543702421a8b229",
+    "c91210aa0ec49f7f919ae5cc56a44bd03d82a4024a5ca6cc9676fafcce0a7852",
+    "c6a7cb701a7a175bacd0a04f120b156a852ca2c017d3fa9791b487a8a5bfb3ab",
+    "716f46ac86977fbec96e56efd164d9839702e6cce6100cd5c8a0efd0d625426f",
+    "eeff61438af55b08d0805bd656bff3cd07fd2f0ef5d1c3a16f2acc6fbfec4119",
+    "33123e1b4ae9cbaafef2f850801fb69f6e7d56c692e710f777e9a873371919de",
+)
+
+
+def save(path, value):
+    data = (json.dumps(value, sort_keys=True, allow_nan=False) + "\n").encode()
+    with path.open("xb", buffering=0) as stream:
+        if stream.write(data) != len(data):
+            raise OSError("Short evidence write")
+        os.fsync(stream.fileno())
+
+
+def validate(method, endpoint, body, pin):
+    if (method, endpoint) not in {
+        ("GET", "/api/version"),
+        ("GET", "/api/tags"),
+        ("POST", "/api/show"),
+        ("POST", "/api/chat"),
+    }:
+        raise ValueError("Disallowed endpoint")
+    if method == "GET":
+        if body is not None or pin is not None:
+            raise ValueError("Metadata GET cannot have a body")
+    elif (
+        type(body) is not bytes
+        or hashlib.sha256(body).hexdigest() != pin
+        or (endpoint == "/api/show" and body != SHOW)
+        or (endpoint == "/api/chat" and pin not in CHAT_PINS)
+    ):
+        raise ValueError("Request differs from fixed bytes")
+
+
+def capture(
+    method,
+    endpoint,
+    request,
+    output,
+    timeout,
+    pin,
+    *,
+    connect=http.client.HTTPConnection,
+    clock=time.monotonic,
+):
+    """Only explicit child entry opens a fixed loopback connection; no retry."""
+    if (
+        not math.isfinite(timeout)
+        or timeout <= 0
+        or timeout > (360 if endpoint == "/api/chat" else 10)
+    ):
+        raise ValueError("Invalid client budget")
+    body = request.read_bytes() if request is not None else None
+    validate(method, endpoint, body, pin)
+    origin = clock()
+    save(output / "origin.json", {"monotonic": origin, "utc": datetime.now(UTC).isoformat()})
+    connection = None
+    primary = None
+    streams = []
+    try:
+        raw = (output / "body.raw").open("xb", buffering=0)
+        streams.append(raw)
+        chunks = (output / "chunks.jsonl").open("xb", buffering=0)
+        streams.append(chunks)
+        offset = 0
+
+        def record(chunk):
+            nonlocal offset
+            if chunk:
+                event = {"offset": offset, "length": len(chunk), "seconds": clock() - origin}
+                if raw.write(chunk) != len(chunk):
+                    raise OSError("Short response write")
+                line = (json.dumps(event, allow_nan=False) + "\n").encode()
+                if chunks.write(line) != len(line):
+                    raise OSError("Short chunk write")
+                offset += len(chunk)
+
+        connection = connect("127.0.0.1", 11434, timeout=timeout)
+        connection.request(method, endpoint, body, {"Content-Type": "application/json"})
+        response = connection.getresponse()
+        save(output / "headers.json", {"status": response.status, "headers": response.getheaders()})
+        while True:
+            try:
+                chunk = response.read1(65536)
+            except http.client.IncompleteRead as error:
+                record(error.partial)
+                raise
+            if not chunk:
+                break
+            record(chunk)
+        if response.length not in (None, 0):
+            raise http.client.IncompleteRead(b"", response.length)
+        for stream in streams:
+            os.fsync(stream.fileno())
+    except BaseException as error:
+        primary = error
+    finally:
+        for obj in [connection, *reversed(streams)]:
+            if obj is not None:
+                try:
+                    obj.close()
+                except BaseException as error:
+                    primary = primary or error
+        if primary is not None:
+            try:
+                save(output / "error.json", {"error_type": type(primary).__name__})
+            except BaseException:
+                pass
+    if primary is not None:
+        raise primary
+    return 0
+
+
+def exchange(
+    method,
+    endpoint,
+    request,
+    output,
+    deadline,
+    pin,
+    *,
+    spawn=subprocess.Popen,
+    clock=time.monotonic,
+    opener=None,
+    journal=save,
+):
+    """Hard parent wait deadline; preserve the first BaseException through cleanup."""
+    started = clock()
+    if not math.isfinite(deadline):
+        raise ValueError("Nonfinite deadline")
+    deadline = min(deadline, started + (360 if endpoint == "/api/chat" else 10))
+    output.mkdir(parents=True, exist_ok=False)
+    state = dict(
+        started_monotonic=started,
+        deadline_monotonic=deadline,
+        killed=False,
+        reaped=False,
+        returncode=None,
+        error_type=None,
+        server_compute_cancellation_guaranteed=False,
+        cleanup_errors=[],
+    )
+    child = None
+    streams = []
+    primary = None
+    try:
+        remaining = min(deadline - clock(), 360 if endpoint == "/api/chat" else 10)
+        if remaining <= 0:
+            raise TimeoutError("Exchange deadline before spawn")
+        open_stream = opener or (lambda path: path.open("xb", buffering=0))
+        stderr = open_stream(output / "stderr.raw")
+        streams.append(stderr)
+        stdout = open_stream(output / "stdout.raw")
+        streams.append(stdout)
+        child = spawn(
+            [
+                sys.executable,
+                "-I",
+                "-B",
+                "-u",
+                str(Path(__file__).absolute()),
+                method,
+                endpoint,
+                "-" if request is None else str(request),
+                str(output),
+                str(remaining),
+                "-" if pin is None else pin,
+            ],
+            stdin=subprocess.DEVNULL,
+            stdout=stdout,
+            stderr=stderr,
+        )
+        remaining = deadline - clock()
+        if remaining <= 0:
+            raise TimeoutError("Exchange deadline after spawn")
+        state["returncode"] = child.wait(timeout=remaining)
+        state["reaped"] = True
+        if state["returncode"] != 0:
+            raise OSError("HTTP child failed")
+        if clock() >= deadline:
+            raise TimeoutError("Exchange deadline reached")
+    except BaseException as error:
+        primary = error
+    finally:
+        if child is not None and not state["reaped"]:
+            try:
+                child.kill()
+                state["killed"] = True
+            except BaseException as error:
+                state["cleanup_errors"].append({"stage": "kill", "type": type(error).__name__})
+                primary = primary or error
+            try:
+                state["returncode"] = child.wait(timeout=1.0)
+                state["reaped"] = True
+            except BaseException as error:
+                state["cleanup_errors"].append({"stage": "reap", "type": type(error).__name__})
+                primary = primary or error
+        for stream in reversed(streams):
+            try:
+                stream.close()
+            except BaseException as error:
+                state["cleanup_errors"].append({"stage": "close", "type": type(error).__name__})
+                primary = primary or error
+        ended = clock()
+        state.update(
+            elapsed=ended - started,
+            overrun_seconds=max(0.0, ended - deadline),
+            timed_out=isinstance(primary, (TimeoutError, subprocess.TimeoutExpired)),
+            error_type=None if primary is None else type(primary).__name__,
+        )
+        try:
+            journal(output / "exchange.json", state)
+        except BaseException as error:
+            primary = primary or error
+    if primary is not None:
+        raise primary
+    return state
+
+
+if __name__ == "__main__":
+    method, endpoint, request, output, timeout, pin = sys.argv[1:]
+    raise SystemExit(
+        capture(
+            method,
+            endpoint,
+            None if request == "-" else Path(request),
+            Path(output),
+            float(timeout),
+            None if pin == "-" else pin,
+        )
+    )
