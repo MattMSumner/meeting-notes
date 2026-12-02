@@ -1,0 +1,14 @@
+{
+  "initial_proposal_sha256": "99b1fdf85de084029a10064f4dc49decab7b3514c57e51674398507f54cd0ce8",
+  "current_proposal_sha256": "758d590c8dc0a4d410a7deb1541d218ba01f9fad15803c6f40cad016e0613626",
+  "requests_sha256": "1b1b447ed56dc23b8ba5f73210cb5e24da6261ae5bd4bda3ce1fac349feff1ea",
+  "review_contract_sha256": "49239cd5e1b89aec6e7b033b655bdb3c8ad60042b82467d842eff9e935d9aa59",
+  "changes": [
+    "Explicit all6 independently saved/locked grades and actual zero-both-severity counts forPASS; missing/invalidUG/null",
+    "Exact callbackschema/768UTF8bytes/LF/globaldeadline pinned; malformed/missing/late/unsaved stop"
+  ],
+  "source_repairs": 0,
+  "proposal_review_repair_cycles": 1,
+  "input_clarification_revisions": 1,
+  "execution_authorized": false
+}

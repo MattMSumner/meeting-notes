@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "ARCHITECTURE_AND_PROSPECTIVE_INPUTS_ONLY",
+  "source_acceptance": false,
+  "execution_authorized": false,
+  "inputs_sha256": "0929584c01d3ed52f48b90ef6780c21a5766d7d10900668fbee3338895053eb4",
+  "snapshots_sha256": "e73e9ca701b93878c89f07b59d965f0d1c0071a481ef466c5e987d4605c24353",
+  "proposal_clarification_revisions": 1,
+  "source_repair_cycles": 0,
+  "review_terminal_sha256": "c7418aa29b8a3e0897ca8bb53e526ced5fa9b87585b007d304a068fa4bc14849",
+  "model_calls": 0,
+  "metadata_calls": 0
+}

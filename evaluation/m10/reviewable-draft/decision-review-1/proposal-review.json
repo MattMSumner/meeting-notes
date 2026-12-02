@@ -1,0 +1,13 @@
+{
+  "status": "PASS",
+  "scope": "PROSPECTIVE_PROPOSAL_ONLY",
+  "proposal_sha256": "758d590c8dc0a4d410a7deb1541d218ba01f9fad15803c6f40cad016e0613626",
+  "requests_sha256": "1b1b447ed56dc23b8ba5f73210cb5e24da6261ae5bd4bda3ce1fac349feff1ea",
+  "review_contract_sha256": "49239cd5e1b89aec6e7b033b655bdb3c8ad60042b82467d842eff9e935d9aa59",
+  "review_terminal_sha256": "70f5408768571a0d30adb373007cf7111ebbbddb98827748caa7f2428f9296d8",
+  "review_text_sha256": "72d6dc77214c2dd308e3235adc453ce08f7080552a23e73f95a4b889b5c9c4ff",
+  "input_clarification_revisions": 1,
+  "proposal_repair_cycles": 1,
+  "source_repairs": 0,
+  "execution_authorized": false
+}

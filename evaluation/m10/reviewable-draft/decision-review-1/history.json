@@ -1,0 +1,25 @@
+{
+  "input_clarifications": 1,
+  "live_metadata_calls": 0,
+  "main_setup_history": {
+    "corrected_stage": "Source16 ordinary files exact; evidence alias metadata preserved separately",
+    "formal_source_repairs": 0,
+    "initial_required_result": "Missing manifest before any check/test; NOTPASS",
+    "initial_required_terminal": "t65",
+    "initial_stage_error": "Blanket symlink rejection included benign pytest current-alias",
+    "metadata_calls": 0,
+    "model_calls": 0,
+    "source_files_always_unchanged": true
+  },
+  "model_calls": 0,
+  "original_proposal": "Accepted draft bytes preserved, including its then-pending source_snapshot state. This source integration proof closes engineering gates only, not future collector/publication guards or owner inference authority.",
+  "original_source_receipt": "PENDING_SEPARATE_GATE is preserved as the source-review-time status; later completed proof is separate.",
+  "proposal_repair_cycles": 1,
+  "required_runs": {
+    "t65": "SETUP_FAILURE_BEFORE_ANY_CHECK",
+    "t66": "OWNER_MEETING_INTERRUPTED_NOTPASS",
+    "t67": "COMPLETED_PASS"
+  },
+  "source_repairs": 0,
+  "worker_history": "Initial fixture escaping, format/lint/type failures were corrected before held S1; original logs and snapshots retained."
+}

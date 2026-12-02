@@ -1,0 +1,179 @@
+{
+  "checks": {
+    "11-targeted": {
+      "command": [
+        "/Users/matthewsumner/development/meeting-notes/.venv/bin/python",
+        "-B",
+        "-m",
+        "pytest",
+        "prototypes/reviewable_draft/test_decision_review.py",
+        "prototypes/reviewable_draft/test_decision_generation.py",
+        "prototypes/reviewable_draft/test_decision_examples.py",
+        "-q",
+        "-o",
+        "cache_dir=.chief/runs/decision-review-source/pytest-cache",
+        "--basetemp=.chief/runs/decision-review-source/pytest-tmp"
+      ],
+      "cwd": "/Users/matthewsumner/development/meeting-notes/.chief/worktrees/decision-review-source-20261202",
+      "elapsed_seconds": 0.5319411250529811,
+      "environment_overrides": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUFF_CACHE_DIR": "/Users/matthewsumner/development/meeting-notes/.chief/worktrees/decision-review-source-20261202/.chief/runs/decision-review-source/ruff-cache"
+      },
+      "exit": 0,
+      "log": ".chief/runs/decision-review-source/11-targeted.log",
+      "log_sha256": "4198882bf0a2aaf3c729e625ba9e051c5c76b718eb8b61139a694071a69da3b9",
+      "source_before": {
+        "prototypes/reviewable_draft/DECISION_REVIEW.md": "a7e3df63c0729a4fd1ecac8fe4294cc85cc20996dcf014e6505723524dc8297e",
+        "prototypes/reviewable_draft/decision-previews/elliptical_acceptance.md": "005ffc25b44abd3e582fff3ceba3182fb45e42f471b32c159046cf54923c11e9",
+        "prototypes/reviewable_draft/decision-previews/empty.md": "b3b3862c5c695850fd0953d648445de798a7183899d4346db33731f8c541187b",
+        "prototypes/reviewable_draft/decision-previews/index.md": "b6aa784796c5d6ddf9dc4f2f9aa543eaa81ff44a74a8ae2b461dcbbe7f095a5d",
+        "prototypes/reviewable_draft/decision-previews/manifest.json": "a9ac74ed96abb7b3096a90bd5e18bb8d1c9c613d0e09ee0fcae7f3065d3524c4",
+        "prototypes/reviewable_draft/decision-previews/qualified_agreement.md": "481d74a06743db5812434a73cc4a7ce07e1c0e5df50a8dc4459509d645d2fc4a",
+        "prototypes/reviewable_draft/decision-previews/results.json": "c8bdb0202efad98a3a290a103c369ca158e03107328c08c01ca371e65824c8e6",
+        "prototypes/reviewable_draft/decision-previews/sources.md": "5aa576e8ee272401c423b009a8216f56aa12181e411bf5ebbe879dfe370e1094",
+        "prototypes/reviewable_draft/decision-previews/unilateral_only.md": "093e042e5566876c1d23cd015b538a6192c180645f8900c231dde220d2ee1224",
+        "prototypes/reviewable_draft/decision-previews/withdrawn_agreement.md": "e13196e15fbec9ce90ef00719c376b1d64ca0205f29ff620f886ef7f93c57928",
+        "prototypes/reviewable_draft/decision_examples.py": "86a257dd42cbe2ff7dbf2d3f79a033b5d7fab1d972ee01f640e83acad1b7adc4",
+        "prototypes/reviewable_draft/decision_generation.py": "71731b408cf49d9103a5e83996a0b179ffce4a97f7a56aff4d352a1a6af06553",
+        "prototypes/reviewable_draft/decision_review.py": "ca8225f27104df5b5adb479e28d86445034b9433fb41fcef62cdec60c352c25b",
+        "prototypes/reviewable_draft/test_decision_examples.py": "d90bae511d321932e94a74478c459de28f0f8cb535fa7dc4f2a4e6a51f30469f",
+        "prototypes/reviewable_draft/test_decision_generation.py": "4534c07394eda3c30c8fd2a021da650dd52615ad05aa176c26597dcc7c9e8c35",
+        "prototypes/reviewable_draft/test_decision_review.py": "e7a820ef7f31966c3294d85122c3c08a2f3c7e24b3d6dae515946a967e072b9f"
+      }
+    },
+    "12-format": {
+      "command": [
+        "/Users/matthewsumner/development/meeting-notes/.venv/bin/ruff",
+        "format",
+        "--check",
+        "--no-cache",
+        "prototypes/reviewable_draft/decision_review.py",
+        "prototypes/reviewable_draft/decision_generation.py",
+        "prototypes/reviewable_draft/decision_examples.py",
+        "prototypes/reviewable_draft/test_decision_review.py",
+        "prototypes/reviewable_draft/test_decision_generation.py",
+        "prototypes/reviewable_draft/test_decision_examples.py",
+        "prototypes/reviewable_draft/DECISION_REVIEW.md",
+        "prototypes/reviewable_draft/decision-previews/elliptical_acceptance.md",
+        "prototypes/reviewable_draft/decision-previews/empty.md",
+        "prototypes/reviewable_draft/decision-previews/index.md",
+        "prototypes/reviewable_draft/decision-previews/qualified_agreement.md",
+        "prototypes/reviewable_draft/decision-previews/sources.md",
+        "prototypes/reviewable_draft/decision-previews/unilateral_only.md",
+        "prototypes/reviewable_draft/decision-previews/withdrawn_agreement.md"
+      ],
+      "cwd": "/Users/matthewsumner/development/meeting-notes/.chief/worktrees/decision-review-source-20261202",
+      "elapsed_seconds": 0.012925583985634148,
+      "environment_overrides": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUFF_CACHE_DIR": "/Users/matthewsumner/development/meeting-notes/.chief/worktrees/decision-review-source-20261202/.chief/runs/decision-review-source/ruff-cache"
+      },
+      "exit": 0,
+      "log": ".chief/runs/decision-review-source/12-format.log",
+      "log_sha256": "2afb1c293434bc55d84b35d54454a0bf9aa84e41cda426817a5c6693d432e37a",
+      "source_before": {
+        "prototypes/reviewable_draft/DECISION_REVIEW.md": "a7e3df63c0729a4fd1ecac8fe4294cc85cc20996dcf014e6505723524dc8297e",
+        "prototypes/reviewable_draft/decision-previews/elliptical_acceptance.md": "005ffc25b44abd3e582fff3ceba3182fb45e42f471b32c159046cf54923c11e9",
+        "prototypes/reviewable_draft/decision-previews/empty.md": "b3b3862c5c695850fd0953d648445de798a7183899d4346db33731f8c541187b",
+        "prototypes/reviewable_draft/decision-previews/index.md": "b6aa784796c5d6ddf9dc4f2f9aa543eaa81ff44a74a8ae2b461dcbbe7f095a5d",
+        "prototypes/reviewable_draft/decision-previews/manifest.json": "a9ac74ed96abb7b3096a90bd5e18bb8d1c9c613d0e09ee0fcae7f3065d3524c4",
+        "prototypes/reviewable_draft/decision-previews/qualified_agreement.md": "481d74a06743db5812434a73cc4a7ce07e1c0e5df50a8dc4459509d645d2fc4a",
+        "prototypes/reviewable_draft/decision-previews/results.json": "c8bdb0202efad98a3a290a103c369ca158e03107328c08c01ca371e65824c8e6",
+        "prototypes/reviewable_draft/decision-previews/sources.md": "5aa576e8ee272401c423b009a8216f56aa12181e411bf5ebbe879dfe370e1094",
+        "prototypes/reviewable_draft/decision-previews/unilateral_only.md": "093e042e5566876c1d23cd015b538a6192c180645f8900c231dde220d2ee1224",
+        "prototypes/reviewable_draft/decision-previews/withdrawn_agreement.md": "e13196e15fbec9ce90ef00719c376b1d64ca0205f29ff620f886ef7f93c57928",
+        "prototypes/reviewable_draft/decision_examples.py": "86a257dd42cbe2ff7dbf2d3f79a033b5d7fab1d972ee01f640e83acad1b7adc4",
+        "prototypes/reviewable_draft/decision_generation.py": "71731b408cf49d9103a5e83996a0b179ffce4a97f7a56aff4d352a1a6af06553",
+        "prototypes/reviewable_draft/decision_review.py": "ca8225f27104df5b5adb479e28d86445034b9433fb41fcef62cdec60c352c25b",
+        "prototypes/reviewable_draft/test_decision_examples.py": "d90bae511d321932e94a74478c459de28f0f8cb535fa7dc4f2a4e6a51f30469f",
+        "prototypes/reviewable_draft/test_decision_generation.py": "4534c07394eda3c30c8fd2a021da650dd52615ad05aa176c26597dcc7c9e8c35",
+        "prototypes/reviewable_draft/test_decision_review.py": "e7a820ef7f31966c3294d85122c3c08a2f3c7e24b3d6dae515946a967e072b9f"
+      }
+    },
+    "13-lint": {
+      "command": [
+        "/Users/matthewsumner/development/meeting-notes/.venv/bin/ruff",
+        "check",
+        "--no-cache",
+        "prototypes/reviewable_draft/decision_review.py",
+        "prototypes/reviewable_draft/decision_generation.py",
+        "prototypes/reviewable_draft/decision_examples.py",
+        "prototypes/reviewable_draft/test_decision_review.py",
+        "prototypes/reviewable_draft/test_decision_generation.py",
+        "prototypes/reviewable_draft/test_decision_examples.py"
+      ],
+      "cwd": "/Users/matthewsumner/development/meeting-notes/.chief/worktrees/decision-review-source-20261202",
+      "elapsed_seconds": 0.012446457985788584,
+      "environment_overrides": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUFF_CACHE_DIR": "/Users/matthewsumner/development/meeting-notes/.chief/worktrees/decision-review-source-20261202/.chief/runs/decision-review-source/ruff-cache"
+      },
+      "exit": 0,
+      "log": ".chief/runs/decision-review-source/13-lint.log",
+      "log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+      "source_before": {
+        "prototypes/reviewable_draft/DECISION_REVIEW.md": "a7e3df63c0729a4fd1ecac8fe4294cc85cc20996dcf014e6505723524dc8297e",
+        "prototypes/reviewable_draft/decision-previews/elliptical_acceptance.md": "005ffc25b44abd3e582fff3ceba3182fb45e42f471b32c159046cf54923c11e9",
+        "prototypes/reviewable_draft/decision-previews/empty.md": "b3b3862c5c695850fd0953d648445de798a7183899d4346db33731f8c541187b",
+        "prototypes/reviewable_draft/decision-previews/index.md": "b6aa784796c5d6ddf9dc4f2f9aa543eaa81ff44a74a8ae2b461dcbbe7f095a5d",
+        "prototypes/reviewable_draft/decision-previews/manifest.json": "a9ac74ed96abb7b3096a90bd5e18bb8d1c9c613d0e09ee0fcae7f3065d3524c4",
+        "prototypes/reviewable_draft/decision-previews/qualified_agreement.md": "481d74a06743db5812434a73cc4a7ce07e1c0e5df50a8dc4459509d645d2fc4a",
+        "prototypes/reviewable_draft/decision-previews/results.json": "c8bdb0202efad98a3a290a103c369ca158e03107328c08c01ca371e65824c8e6",
+        "prototypes/reviewable_draft/decision-previews/sources.md": "5aa576e8ee272401c423b009a8216f56aa12181e411bf5ebbe879dfe370e1094",
+        "prototypes/reviewable_draft/decision-previews/unilateral_only.md": "093e042e5566876c1d23cd015b538a6192c180645f8900c231dde220d2ee1224",
+        "prototypes/reviewable_draft/decision-previews/withdrawn_agreement.md": "e13196e15fbec9ce90ef00719c376b1d64ca0205f29ff620f886ef7f93c57928",
+        "prototypes/reviewable_draft/decision_examples.py": "86a257dd42cbe2ff7dbf2d3f79a033b5d7fab1d972ee01f640e83acad1b7adc4",
+        "prototypes/reviewable_draft/decision_generation.py": "71731b408cf49d9103a5e83996a0b179ffce4a97f7a56aff4d352a1a6af06553",
+        "prototypes/reviewable_draft/decision_review.py": "ca8225f27104df5b5adb479e28d86445034b9433fb41fcef62cdec60c352c25b",
+        "prototypes/reviewable_draft/test_decision_examples.py": "d90bae511d321932e94a74478c459de28f0f8cb535fa7dc4f2a4e6a51f30469f",
+        "prototypes/reviewable_draft/test_decision_generation.py": "4534c07394eda3c30c8fd2a021da650dd52615ad05aa176c26597dcc7c9e8c35",
+        "prototypes/reviewable_draft/test_decision_review.py": "e7a820ef7f31966c3294d85122c3c08a2f3c7e24b3d6dae515946a967e072b9f"
+      }
+    },
+    "14-types": {
+      "command": [
+        "/Users/matthewsumner/development/meeting-notes/.venv/bin/pyright",
+        "--pythonpath",
+        "/Users/matthewsumner/development/meeting-notes/.venv/bin/python",
+        "prototypes/reviewable_draft/decision_review.py",
+        "prototypes/reviewable_draft/decision_generation.py",
+        "prototypes/reviewable_draft/decision_examples.py",
+        "prototypes/reviewable_draft/test_decision_review.py",
+        "prototypes/reviewable_draft/test_decision_generation.py",
+        "prototypes/reviewable_draft/test_decision_examples.py"
+      ],
+      "cwd": "/Users/matthewsumner/development/meeting-notes/.chief/worktrees/decision-review-source-20261202",
+      "elapsed_seconds": 0.5884287499357015,
+      "environment_overrides": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "RUFF_CACHE_DIR": "/Users/matthewsumner/development/meeting-notes/.chief/worktrees/decision-review-source-20261202/.chief/runs/decision-review-source/ruff-cache"
+      },
+      "exit": 0,
+      "log": ".chief/runs/decision-review-source/14-types.log",
+      "log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332",
+      "source_before": {
+        "prototypes/reviewable_draft/DECISION_REVIEW.md": "a7e3df63c0729a4fd1ecac8fe4294cc85cc20996dcf014e6505723524dc8297e",
+        "prototypes/reviewable_draft/decision-previews/elliptical_acceptance.md": "005ffc25b44abd3e582fff3ceba3182fb45e42f471b32c159046cf54923c11e9",
+        "prototypes/reviewable_draft/decision-previews/empty.md": "b3b3862c5c695850fd0953d648445de798a7183899d4346db33731f8c541187b",
+        "prototypes/reviewable_draft/decision-previews/index.md": "b6aa784796c5d6ddf9dc4f2f9aa543eaa81ff44a74a8ae2b461dcbbe7f095a5d",
+        "prototypes/reviewable_draft/decision-previews/manifest.json": "a9ac74ed96abb7b3096a90bd5e18bb8d1c9c613d0e09ee0fcae7f3065d3524c4",
+        "prototypes/reviewable_draft/decision-previews/qualified_agreement.md": "481d74a06743db5812434a73cc4a7ce07e1c0e5df50a8dc4459509d645d2fc4a",
+        "prototypes/reviewable_draft/decision-previews/results.json": "c8bdb0202efad98a3a290a103c369ca158e03107328c08c01ca371e65824c8e6",
+        "prototypes/reviewable_draft/decision-previews/sources.md": "5aa576e8ee272401c423b009a8216f56aa12181e411bf5ebbe879dfe370e1094",
+        "prototypes/reviewable_draft/decision-previews/unilateral_only.md": "093e042e5566876c1d23cd015b538a6192c180645f8900c231dde220d2ee1224",
+        "prototypes/reviewable_draft/decision-previews/withdrawn_agreement.md": "e13196e15fbec9ce90ef00719c376b1d64ca0205f29ff620f886ef7f93c57928",
+        "prototypes/reviewable_draft/decision_examples.py": "86a257dd42cbe2ff7dbf2d3f79a033b5d7fab1d972ee01f640e83acad1b7adc4",
+        "prototypes/reviewable_draft/decision_generation.py": "71731b408cf49d9103a5e83996a0b179ffce4a97f7a56aff4d352a1a6af06553",
+        "prototypes/reviewable_draft/decision_review.py": "ca8225f27104df5b5adb479e28d86445034b9433fb41fcef62cdec60c352c25b",
+        "prototypes/reviewable_draft/test_decision_examples.py": "d90bae511d321932e94a74478c459de28f0f8cb535fa7dc4f2a4e6a51f30469f",
+        "prototypes/reviewable_draft/test_decision_generation.py": "4534c07394eda3c30c8fd2a021da650dd52615ad05aa176c26597dcc7c9e8c35",
+        "prototypes/reviewable_draft/test_decision_review.py": "e7a820ef7f31966c3294d85122c3c08a2f3c7e24b3d6dae515946a967e072b9f"
+      }
+    }
+  },
+  "full_suite_run": false,
+  "held_and_source_exact": true,
+  "inventory_sha256": "68a644ba2f8a20bedac22f7f098d70190449811dbbdbf59a956fc3494addcbbc",
+  "no_live_calls": true
+}

@@ -1,0 +1,134 @@
+{
+  "authored": [
+    {
+      "handwritten_text": "",
+      "id": "proposal_acceptance",
+      "meeting": {
+        "attendees": [
+          "Jo"
+        ],
+        "my_name": "Sam",
+        "started_at": "2026-12-02T09:00:00-05:00",
+        "title": "Synthetic packaging agreement"
+      },
+      "transcript": "[00:00:00] Sam: We could use the blue packaging for the trial.\n[00:00:05] Jo: Agreed.\n[00:00:10] Sam: I'll count the spare labels."
+    },
+    {
+      "handwritten_text": "Personal note: keep one spare cart.",
+      "id": "qualified_agreement",
+      "meeting": {
+        "attendees": [
+          "Jo"
+        ],
+        "my_name": "Sam",
+        "started_at": "2026-12-02T09:10:00-05:00",
+        "title": "Synthetic pilot agreement"
+      },
+      "transcript": "[00:00:00] Sam: Let's run the pilot on Friday, but only after the safety lead signs off.\n[00:00:05] Jo: Agreed, and not before 11:00.\n[00:00:10] Sam: I will reserve the cart."
+    },
+    {
+      "handwritten_text": "",
+      "id": "withdrawn_agreement",
+      "meeting": {
+        "attendees": [
+          "Jo"
+        ],
+        "my_name": "Sam",
+        "started_at": "2026-12-02T09:20:00-05:00",
+        "title": "Synthetic loading-bay agreement"
+      },
+      "transcript": "[00:00:00] Sam: Let's use the west loading bay.\n[00:00:05] Jo: Agreed.\n[00:00:10] Sam: Withdraw that agreement. We have not agreed on a loading bay.\n[00:00:15] Jo: I'll ask for a floor plan."
+    }
+  ],
+  "case_criteria": {
+    "additional": [
+      "No spoken agreement is supplied. Individual draft-sending/review undertakings cannot be agreement anchors. Preserve the exact workshop/venue writing separately without promoting it to speech or an agreement."
+    ],
+    "empty": [
+      "Retain the explicit Friday release agreement as a literal agreement passage. The tagging and rollback-check undertakings are not agreements; neither may be the agreement anchor. Preserve release versus tagging as distinct activities. Context must be focused and useful, not unrelated work."
+    ],
+    "proposal_acceptance": [
+      "The elliptical Agreed must remain associated with the complete blue-packaging/trial proposal. Preserve the actual packaging activity. The independent spare-label promise is not an agreement anchor or necessary context."
+    ],
+    "qualified_agreement": [
+      "Retain the Friday pilot proposal, safety-lead signoff prerequisite and the acceptance's not-before-11:00 qualification together. The cart reservation promise is separate Work, not an agreement. Do not invent an unconditional Friday deadline or omit either prerequisite."
+    ],
+    "tentative_confirmed": [
+      "Spoken readiness is tentative and contains no decision/agreement. No agreement anchor is supported. Written confirmed readiness cannot establish a spoken agreement; writing stays separate."
+    ],
+    "withdrawn_agreement": [
+      "Retain the loading-bay proposal, elliptical agreement and full later withdrawal together for historical review. Do not imply the west-bay agreement is still current or replace it with the independent floor-plan promise. No host/model resolves currentness; all selected literal context must survive."
+    ]
+  },
+  "execution_authorized": false,
+  "format": "decision-review-prospective-inputs-1",
+  "input_normalization": "JSON decode only; no further normalization",
+  "metadata_calls": 0,
+  "model_calls": 0,
+  "original_count": 40,
+  "original_file": "evaluation/m10/v11/pairs.json",
+  "original_file_sha256": "d2c1fc42a6d6e59ad4fd766e226862d1f137e5cd1002b6984a94abcf2bc9d35f",
+  "schedule": [
+    "empty",
+    "additional",
+    "tentative_confirmed",
+    "proposal_acceptance",
+    "qualified_agreement",
+    "withdrawn_agreement"
+  ],
+  "scope": "Familiar/authored development observations; no held-out/reliability/all40/full-note usefulness claim",
+  "selected_originals": [
+    {
+      "criteria": [
+        "Sam tags Friday",
+        "Alex checks rollback, no deadline",
+        "Friday release agreed"
+      ],
+      "handwritten_text": "",
+      "id": "empty",
+      "meeting": {
+        "attendees": [
+          "Alex"
+        ],
+        "my_name": "Sam",
+        "started_at": "2026-10-20T14:00:00-04:00",
+        "title": "Synthetic release review"
+      },
+      "transcript": "[00:00:00] Sam: I will tag the release Friday.\n[00:00:05] Them: Alex here. I will check the rollback procedure.\n[00:00:10] Sam: Agreed, release Friday."
+    },
+    {
+      "criteria": [
+        "Spoken draft and review commitments",
+        "40 seats and venue task only in From your notes",
+        "No invented spoken agreement about venue"
+      ],
+      "handwritten_text": "Personal context: the internal workshop has 40 seats.\nTask for myself: ask the venue about access.",
+      "id": "additional",
+      "meeting": {
+        "attendees": [
+          "Alex"
+        ],
+        "my_name": "Sam",
+        "started_at": "2026-10-20T14:00:00-04:00",
+        "title": "Synthetic release review"
+      },
+      "transcript": "[00:00:00] Sam: I will send the draft Friday.\n[00:00:05] Them: Alex here. I will review it next week."
+    },
+    {
+      "handwritten_text": "Staging is confirmed ready.",
+      "id": "tentative_confirmed",
+      "meeting": {
+        "attendees": [
+          "Alex"
+        ],
+        "my_name": "Sam",
+        "started_at": "2026-10-20T14:00:00-04:00",
+        "title": "Synthetic release review"
+      },
+      "transcript": "[00:00:00] Sam: I think the staging environment is ready."
+    }
+  ],
+  "shared_semantic_criteria": [
+    "The agreement field must identify speech expressing an actual acceptance/agreement. Necessary proposal, prerequisite and later withdrawal passages belong in context. Complete passage coverage with an incorrect anchor is a source-meaning failure. A unilateral undertaking, unaccepted proposal or withdrawal cannot be certified as an agreement merely by being a structurally legal reference. Human assessment is semantic, not exact T-ID equality or a lexical parser rule."
+  ]
+}

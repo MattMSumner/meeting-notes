@@ -1,0 +1,20 @@
+{
+  "actual_model_output": false,
+  "all_checked_in_bytes_exact": true,
+  "authored": true,
+  "count": 9,
+  "files": {
+    "elliptical_acceptance.md": "005ffc25b44abd3e582fff3ceba3182fb45e42f471b32c159046cf54923c11e9",
+    "empty.md": "b3b3862c5c695850fd0953d648445de798a7183899d4346db33731f8c541187b",
+    "index.md": "b6aa784796c5d6ddf9dc4f2f9aa543eaa81ff44a74a8ae2b461dcbbe7f095a5d",
+    "manifest.json": "a9ac74ed96abb7b3096a90bd5e18bb8d1c9c613d0e09ee0fcae7f3065d3524c4",
+    "qualified_agreement.md": "481d74a06743db5812434a73cc4a7ce07e1c0e5df50a8dc4459509d645d2fc4a",
+    "results.json": "c8bdb0202efad98a3a290a103c369ca158e03107328c08c01ca371e65824c8e6",
+    "sources.md": "5aa576e8ee272401c423b009a8216f56aa12181e411bf5ebbe879dfe370e1094",
+    "unilateral_only.md": "093e042e5566876c1d23cd015b538a6192c180645f8900c231dde220d2ee1224",
+    "withdrawn_agreement.md": "e13196e15fbec9ce90ef00719c376b1d64ca0205f29ff620f886ef7f93c57928"
+  },
+  "metadata_calls": 0,
+  "model_calls": 0,
+  "production_or_vault_modified": false
+}

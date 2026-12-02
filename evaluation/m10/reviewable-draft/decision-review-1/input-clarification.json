@@ -1,0 +1,12 @@
+{
+  "initial_inputs_sha256": "f7b0d01a1c470980f6718906c7af1ead1a2b7496c72ecd154222e68a1d7f9649",
+  "current_inputs_sha256": "0929584c01d3ed52f48b90ef6780c21a5766d7d10900668fbee3338895053eb4",
+  "snapshots_sha256": "e73e9ca701b93878c89f07b59d965f0d1c0071a481ef466c5e987d4605c24353",
+  "only_change": "Added shared semantic anchor/context criterion",
+  "other_fields_unchanged": true,
+  "source_repair_cycles": 0,
+  "proposal_clarification_revisions": 1,
+  "shared_semantic_criteria": [
+    "The agreement field must identify speech expressing an actual acceptance/agreement. Necessary proposal, prerequisite and later withdrawal passages belong in context. Complete passage coverage with an incorrect anchor is a source-meaning failure. A unilateral undertaking, unaccepted proposal or withdrawal cannot be certified as an agreement merely by being a structurally legal reference. Human assessment is semantic, not exact T-ID equality or a lexical parser rule."
+  ]
+}

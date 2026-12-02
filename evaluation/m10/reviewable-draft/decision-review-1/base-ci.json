@@ -1,0 +1,119 @@
+{
+  "attempt": 1,
+  "conclusion": "failure",
+  "databaseId": 46921507744,
+  "headSha": "258c4e5b7118e4a959bc706af0ddde4d1c02207d",
+  "jobs": [
+    {
+      "completedAt": "2026-12-02T16:15:25Z",
+      "conclusion": "cancelled",
+      "databaseId": 143603926963,
+      "name": "swift",
+      "startedAt": "2026-12-02T16:00:23Z",
+      "status": "completed",
+      "steps": [],
+      "url": "https://github.com/MattMSumner/meeting-notes/actions/runs/46921507744/job/143603926963"
+    },
+    {
+      "completedAt": "2026-12-02T16:39:27Z",
+      "conclusion": "success",
+      "databaseId": 143603927945,
+      "name": "python",
+      "startedAt": "2026-12-02T16:00:28Z",
+      "status": "completed",
+      "steps": [
+        {
+          "completedAt": "2026-12-02T16:00:30Z",
+          "conclusion": "success",
+          "name": "Set up job",
+          "number": 1,
+          "startedAt": "2026-12-02T16:00:28Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:00:36Z",
+          "conclusion": "success",
+          "name": "Run actions/checkout@v4",
+          "number": 2,
+          "startedAt": "2026-12-02T16:00:30Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:00:39Z",
+          "conclusion": "success",
+          "name": "Run astral-sh/setup-uv@v6",
+          "number": 3,
+          "startedAt": "2026-12-02T16:00:36Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:00:45Z",
+          "conclusion": "success",
+          "name": "Run uv sync --locked",
+          "number": 4,
+          "startedAt": "2026-12-02T16:00:39Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:00:45Z",
+          "conclusion": "success",
+          "name": "Run uv run ruff check",
+          "number": 5,
+          "startedAt": "2026-12-02T16:00:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:00:46Z",
+          "conclusion": "success",
+          "name": "Run uv run ruff format --check",
+          "number": 6,
+          "startedAt": "2026-12-02T16:00:45Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:00:58Z",
+          "conclusion": "success",
+          "name": "Run uv run pyright",
+          "number": 7,
+          "startedAt": "2026-12-02T16:00:46Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:39:20Z",
+          "conclusion": "success",
+          "name": "Run uv run pytest",
+          "number": 8,
+          "startedAt": "2026-12-02T16:00:58Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:39:21Z",
+          "conclusion": "success",
+          "name": "Post Run astral-sh/setup-uv@v6",
+          "number": 15,
+          "startedAt": "2026-12-02T16:39:20Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:39:21Z",
+          "conclusion": "success",
+          "name": "Post Run actions/checkout@v4",
+          "number": 16,
+          "startedAt": "2026-12-02T16:39:21Z",
+          "status": "completed"
+        },
+        {
+          "completedAt": "2026-12-02T16:39:23Z",
+          "conclusion": "success",
+          "name": "Complete job",
+          "number": 17,
+          "startedAt": "2026-12-02T16:39:21Z",
+          "status": "completed"
+        }
+      ],
+      "url": "https://github.com/MattMSumner/meeting-notes/actions/runs/46921507744/job/143603927945"
+    }
+  ],
+  "status": "completed",
+  "url": "https://github.com/MattMSumner/meeting-notes/actions/runs/46921507744"
+}

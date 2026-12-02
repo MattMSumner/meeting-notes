@@ -1,0 +1,26 @@
+{
+  "assessment": "Nonblank strictUTF8 text afterstrip; no C0/DEL control characters",
+  "critical_false": "May continue fixed schedule, but any noncritical finding prevents final PASS",
+  "critical_true": "Save review then stop every later slot; no retry/resubmission/resumption",
+  "deadline": "At most remaining shared global clock; late, absent, malformed or unsaved review stops before any next generation",
+  "format": "decision-review-chief-verdict-contract-1",
+  "input": "Exactly one LF-terminated strictJSON object; reject duplicate keys, extra/missing fields, invalidUTF8, wrongtypes, nonfinite values, trailing/presubmitted input and EOF",
+  "json_schema": {
+    "additionalProperties": false,
+    "properties": {
+      "assessment": {
+        "minLength": 1,
+        "type": "string"
+      },
+      "critical": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "critical",
+      "assessment"
+    ],
+    "type": "object"
+  },
+  "max_utf8_bytes_including_final_LF": 768
+}

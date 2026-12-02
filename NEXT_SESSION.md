@@ -1,3 +1,37 @@
+# M10 handoff — 2026-12-02, offline agreement-passage candidate checked
+
+The new isolated candidate copies complete agreement turns and explicit context instead
+of generated decision titles. The AUTHORED `empty` example selects the literal release
+agreement; tagging and rollback promises stay separate Work. Wrong legal anchors remain
+UNVERIFIED, so structural validation is not semantic agreement accuracy.
+
+Read the [report](evaluation/m10/reviewable-draft/decision-review-1/report.md),
+[five AUTHORED previews](prototypes/reviewable_draft/decision-previews/index.md),
+[API](prototypes/reviewable_draft/DECISION_REVIEW.md) and
+[verification](evaluation/m10/reviewable-draft/decision-review-1/verification.json).
+Source `751c6701a15602822852e17e994cba99587ec1cb` adds sixteen paths only. Independent source review passed with no
+source repairs; 192 targeted tests and 3770 unit tests passed (6 integration
+exclusions, 2073.43s). Format/lint/strict types passed. Initial worker failures,
+Main's setup error and the owner-meeting-interrupted NOTPASS suite are preserved;
+the fresh resumed run is the completed proof. All prior 6473 protected paths
+and captured failed observations/grades remain unchanged.
+
+The [prospective six-observation decision-only check](evaluation/m10/reviewable-draft/decision-review-1/diagnostic-proposal.md)
+has independent proposal acceptance, but is **NOT AUTHORIZED**. It proposes six
+generations/36 metadata exchanges/1800 shared seconds, zero retries or preparation
+queries. All old allowances remain CLOSED0. A fresh owner run grant and separately
+reviewed collector/published freeze/actual guards are required before any live call.
+Six complete accepted observations, six Chief reviews and six independently locked
+meaning grades with zero both severities plus integrity are required for PASS.
+
+Five illustrations are AUTHORED, not model/full-note output or owner usefulness. The
+six proposed inputs form a separate packet. Full-note/workflow/archive migration,
+semantic model quality and complete-workflow usefulness remain open. Production V11
+is unchanged, M10 unbuilt, and only owner `shipit` authorizes merging. Continue PR16.
+Private evidence: `.chief/runs/decision-review-20261202`.
+
+---
+
 # M10 handoff — 2026-12-02, fresh full-note diagnostic stopped on decision errors
 
 The approved diagnostic stopped after its second section under the prospective critical

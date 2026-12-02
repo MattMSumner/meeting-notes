@@ -1,0 +1,104 @@
+{
+  "additional": {
+    "canonical_snapshot_sha256": "1a23ac410993552f7472586ea6ed23e5ea450d2241c04dbbe29d5bd8d3606542",
+    "provenance": "UNCHANGED_ORIGINAL_FIXTURE",
+    "snapshot": {
+      "attendees": [
+        "Alex"
+      ],
+      "handwritten_text": "Personal context: the internal workshop has 40 seats.\nTask for myself: ask the venue about access.",
+      "my_name": "Sam",
+      "started_at": "2026-10-20T14:00:00-04:00",
+      "title": "Synthetic release review",
+      "transcript": "[00:00:00] Sam: I will send the draft Friday.\n[00:00:05] Them: Alex here. I will review it next week."
+    },
+    "snapshot_id": "07d92402e6b90ae38333c1a76989a80df8bc8db2ed60415724c793c328cffb0b",
+    "transcript_utf8_sha256": "1c12f628be6074e54281c9cf80eb3e47f6bd5ec4700b47f29e4aebd7338397c6",
+    "writing_utf8_sha256": "9ae4723cc0bf3e52c28d7216dddb332f9eed9f233562fc196d2c8221b1016294"
+  },
+  "empty": {
+    "canonical_snapshot_sha256": "32f8bf4545cd75651d8ebbc437a6568c16235e6ef9f4663fb8623b3a616bf78d",
+    "provenance": "UNCHANGED_ORIGINAL_FIXTURE",
+    "snapshot": {
+      "attendees": [
+        "Alex"
+      ],
+      "handwritten_text": "",
+      "my_name": "Sam",
+      "started_at": "2026-10-20T14:00:00-04:00",
+      "title": "Synthetic release review",
+      "transcript": "[00:00:00] Sam: I will tag the release Friday.\n[00:00:05] Them: Alex here. I will check the rollback procedure.\n[00:00:10] Sam: Agreed, release Friday."
+    },
+    "snapshot_id": "f0d0d427d7e9979df6ba05ea69878176a50f45c13885563c2de08b3a487771d2",
+    "transcript_utf8_sha256": "517fcbf17da56241200afafdb1a7c56ac891bc728b5c0c8ac5d60018b9ed5753",
+    "writing_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "proposal_acceptance": {
+    "canonical_snapshot_sha256": "34dc7341cb4d1e5b94de5164772f8f90ed08300c8504d37dbd49e0b01d9816a1",
+    "provenance": "NEW_AUTHORED_SYNTHETIC_DEVELOPMENT_INPUT",
+    "snapshot": {
+      "attendees": [
+        "Jo"
+      ],
+      "handwritten_text": "",
+      "my_name": "Sam",
+      "started_at": "2026-12-02T09:00:00-05:00",
+      "title": "Synthetic packaging agreement",
+      "transcript": "[00:00:00] Sam: We could use the blue packaging for the trial.\n[00:00:05] Jo: Agreed.\n[00:00:10] Sam: I'll count the spare labels."
+    },
+    "snapshot_id": "d241bc00661e927f68d4babfe527a9657f1e2bc8c7b88551e5b56c2a49b552fd",
+    "transcript_utf8_sha256": "6a59b9a2a3ec96313d26449df8fb5a613b7efc6aa591e550fa81a7528ff75590",
+    "writing_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "qualified_agreement": {
+    "canonical_snapshot_sha256": "d5789a9bfab6816e67c792177ede9acdcc3b399fabdfa0912fadb2901ea6fe8b",
+    "provenance": "NEW_AUTHORED_SYNTHETIC_DEVELOPMENT_INPUT",
+    "snapshot": {
+      "attendees": [
+        "Jo"
+      ],
+      "handwritten_text": "Personal note: keep one spare cart.",
+      "my_name": "Sam",
+      "started_at": "2026-12-02T09:10:00-05:00",
+      "title": "Synthetic pilot agreement",
+      "transcript": "[00:00:00] Sam: Let's run the pilot on Friday, but only after the safety lead signs off.\n[00:00:05] Jo: Agreed, and not before 11:00.\n[00:00:10] Sam: I will reserve the cart."
+    },
+    "snapshot_id": "74c73c57fb2bdb660ea1e2647331bdc422e076526de653fe83f7d514f392f716",
+    "transcript_utf8_sha256": "4a93aed554a8932ee660cb21d19aa09278752db4497ca4f1e5447caffda8620b",
+    "writing_utf8_sha256": "1c4c13b576af19df073ce7012cb578a9f594209e410b113e337e577f219ff321"
+  },
+  "tentative_confirmed": {
+    "canonical_snapshot_sha256": "300c815af53e5bd31858dc368c5150555431b92317328008feec137a0f1822ed",
+    "provenance": "UNCHANGED_ORIGINAL_FIXTURE",
+    "snapshot": {
+      "attendees": [
+        "Alex"
+      ],
+      "handwritten_text": "Staging is confirmed ready.",
+      "my_name": "Sam",
+      "started_at": "2026-10-20T14:00:00-04:00",
+      "title": "Synthetic release review",
+      "transcript": "[00:00:00] Sam: I think the staging environment is ready."
+    },
+    "snapshot_id": "4cb17b89e07fd7eafd6d564fad5ed2a3fafd077ec4d0b4168b5ab789710a0d79",
+    "transcript_utf8_sha256": "7c6e4ce7e4e8a231da3d73682f3f247b80877d96aa4fc9b86c5d5552d4584d29",
+    "writing_utf8_sha256": "cd0b3c8aaeb68b40a98a139984e3c0ec21286ea831c458a2d39f4316e34805de"
+  },
+  "withdrawn_agreement": {
+    "canonical_snapshot_sha256": "16f5dc217a14a2dd93f0f9eeafc7afc1813a83858d879e7ef40d28556375e22b",
+    "provenance": "NEW_AUTHORED_SYNTHETIC_DEVELOPMENT_INPUT",
+    "snapshot": {
+      "attendees": [
+        "Jo"
+      ],
+      "handwritten_text": "",
+      "my_name": "Sam",
+      "started_at": "2026-12-02T09:20:00-05:00",
+      "title": "Synthetic loading-bay agreement",
+      "transcript": "[00:00:00] Sam: Let's use the west loading bay.\n[00:00:05] Jo: Agreed.\n[00:00:10] Sam: Withdraw that agreement. We have not agreed on a loading bay.\n[00:00:15] Jo: I'll ask for a floor plan."
+    },
+    "snapshot_id": "e38d5f49f0e2e834da279d2928b6ebe49d4de53c46c4f5f0f1abadde52d86256",
+    "transcript_utf8_sha256": "4f1870ec8f1dad227591e5077fc73c45afc353d8f3be4b32a4cbd5eb4e14fa52",
+    "writing_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

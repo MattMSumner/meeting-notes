@@ -1,0 +1,19 @@
+{
+  "check_run_wall_seconds": 2080.8625261670677,
+  "critical": 0,
+  "integration_excluded": 6,
+  "metadata_calls": 0,
+  "model_calls": 0,
+  "noncritical": 0,
+  "proof_sha256": "91b55f050e034b259448f83e5c386aec0effc1b2ee6d64b70d8d923eb85bbb56",
+  "protected_files": 6473,
+  "pytest_seconds": 2073.43,
+  "review_terminal_sha256": "680266d73560360a277be9905bd95cf087b7c2a7924e640f4bb5eb667ce0f1af",
+  "review_text_sha256": "fd1d4613ee6ac186df533dde3b05888fd7be8551ce7115c09b254e5b0e4807d3",
+  "scope": "SEPARATE_COMPLETED_REQUIRED_CHECK_PROOF",
+  "source_files": 16,
+  "status": "PASS",
+  "test_reruns_by_reviewer": 0,
+  "unit_command_wall_seconds": 2073.85333158297,
+  "unit_passed": 3770
+}

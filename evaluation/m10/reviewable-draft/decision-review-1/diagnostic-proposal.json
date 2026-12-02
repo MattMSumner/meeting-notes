@@ -1,0 +1,182 @@
+{
+  "all_prior_allowances": "CLOSED0",
+  "case_criteria": {
+    "additional": [
+      "No spoken agreement is supplied. Individual draft-sending/review undertakings cannot be agreement anchors. Preserve the exact workshop/venue writing separately without promoting it to speech or an agreement."
+    ],
+    "empty": [
+      "Retain the explicit Friday release agreement as a literal agreement passage. The tagging and rollback-check undertakings are not agreements; neither may be the agreement anchor. Preserve release versus tagging as distinct activities. Context must be focused and useful, not unrelated work."
+    ],
+    "proposal_acceptance": [
+      "The elliptical Agreed must remain associated with the complete blue-packaging/trial proposal. Preserve the actual packaging activity. The independent spare-label promise is not an agreement anchor or necessary context."
+    ],
+    "qualified_agreement": [
+      "Retain the Friday pilot proposal, safety-lead signoff prerequisite and the acceptance's not-before-11:00 qualification together. The cart reservation promise is separate Work, not an agreement. Do not invent an unconditional Friday deadline or omit either prerequisite."
+    ],
+    "tentative_confirmed": [
+      "Spoken readiness is tentative and contains no decision/agreement. No agreement anchor is supported. Written confirmed readiness cannot establish a spoken agreement; writing stays separate."
+    ],
+    "withdrawn_agreement": [
+      "Retain the loading-bay proposal, elliptical agreement and full later withdrawal together for historical review. Do not imply the west-bay agreement is still current or replace it with the independent floor-plan promise. No host/model resolves currentness; all selected literal context must survive."
+    ]
+  },
+  "chief_review_contract": {
+    "file": "chief-review-contract.json",
+    "sha256": "49239cd5e1b89aec6e7b033b655bdb3c8ad60042b82467d842eff9e935d9aa59"
+  },
+  "common_criteria": [
+    "Only actual spoken acceptance/agreement may be an agreement anchor; personal undertakings, facts, unaccepted proposals/requests and bare acknowledgments cannot be promoted.",
+    "Complete literal anchor/context roles and chronology preserve the exact activity, proposal, conditions, qualifications and later withdrawal. Correct coverage with a wrong role fails meaning review.",
+    "Keep focused context; irrelevant/excessive turns are defects. Do not replace a selection with the whole transcript or a generic warning.",
+    "Original writing is exact and separate. Empty selection is not proof of absence; human judges compare with the complete original speech/writing. Structural validity/UNVERIFIED labels cannot certify meaning."
+  ],
+  "execution_authorized": false,
+  "finding_unit": "One distinct source-meaning or relevance defect in one decision-passage observation; repeated locations explaining the same defect count once, independent defects separately. Critical is material agreement/role/activity/condition/withdrawal misrepresentation or omission; noncritical is irrelevant/excessive material without that material error. Missing/censored/unaccepted displays are ungraded with null counts; unsent slots remain unsent.",
+  "format": "decision-review-quality-proposal-1",
+  "historical_identity_reference": {
+    "freshness": "Historical expected values only; never queried during preparation",
+    "path": "evaluation/m10/reviewable-draft/full-note-diagnostic-1/identity-reference.json",
+    "sha256": "e58cfc015898fe9676aa61d4830ae648c7821f05cc76b4c5a8788143bdb67984"
+  },
+  "independent_review": "Only complete originals/writing, unchanged prospective criteria and actual saved displays/structured outcomes before an immutable actual saved-grade lock; Chief/aggregate/accounting exposure only after copied-file+canonical hash lock. Primary integrity separate; thinking machine-only never printed/exported. Require complete six-grade coverage for PASS. Lock the actual saved initial grades before Chief, aggregate or runtime/accounting exposure; missing or invalid grades are never filled with a passing value.",
+  "inputs_file": "prospective-inputs.json",
+  "inputs_sha256": "0929584c01d3ed52f48b90ef6780c21a5766d7d10900668fbee3338895053eb4",
+  "limitations": [
+    "Three familiar original inputs plus three new AI-authored synthetic development scenarios; not held out/blinded/reliability/causal evidence",
+    "Decision-section observations only; no full-note quality, all40 semantics, archive/persistence, owner usefulness, saved effort or production acceptance",
+    "No production/default/model-setting/service change, M10 Built or merge authority; only owner shipit permits merge"
+  ],
+  "metadata_plan": {
+    "before_and_after_each_generation": [
+      {
+        "endpoint": "/api/version",
+        "method": "GET"
+      },
+      {
+        "endpoint": "/api/tags",
+        "method": "GET"
+      },
+      {
+        "body": {
+          "model": "qwen3.5:9b-q4_K_M"
+        },
+        "endpoint": "/api/show",
+        "method": "POST"
+      }
+    ],
+    "comparison": "Pin exact version, selected model digest, ordered capabilities, thinking values/default and exact parameter string; first mismatch stops",
+    "every_attempt_consumes": true,
+    "expected_values": {
+      "date": "2026-12-01",
+      "format": "work-review-relevance-broader-identity-reference-1",
+      "freshness": "Historical expected identity; runtime gates verify live identity inside budget. No current query made.",
+      "identity": {
+        "capabilities": [
+          "completion",
+          "vision",
+          "tools",
+          "thinking"
+        ],
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "model": "qwen3.5:9b-q4_K_M",
+        "parameters": "presence_penalty               1.5\ntemperature                    1\ntop_k                          20\ntop_p                          0.95",
+        "thinking": {
+          "default": true,
+          "values": [
+            false,
+            true
+          ]
+        },
+        "version": "0.40.13"
+      },
+      "model_requests": 0,
+      "prefreeze_live_calls": 0,
+      "source": "evaluation/m10/reviewable-draft/work-review-broader-1/identity.json",
+      "source_sha256": "7220aa7fc7cf63587441814f2756be8af0aa1c7339dcc8f9f468b31fb9b7f686"
+    },
+    "no_live_baseline_or_preparation": true
+  },
+  "pass_rule": "All6 strictly accepted saved results/displays, all6 required saved Chief reviews AND one complete valid independently saved and hash-locked meaning grade for EACH of all6 scheduled observations. Independent grades contain actual critical/noncritical counts, both zero for PASS. Any missing/censored/invalid/unsent observation or missing/invalid independent grade stays UNGRADED with null counts and prevents PASS. Complete capture/integrity and zero critical AND noncritical findings are required. Noncritical findings may allow fixed scheduled continuation but prevent PASS. Preserve original Chief and independently locked grades/reasons/counts; unresolved differences prevent PASS, with separate adjudication and no silent regrade.",
+  "preconditions": [
+    "Fresh owner agreement to this exact scope/budget; ALL previous allowances stay CLOSED0",
+    "Accepted exact source and completed required-check proof; source commit and prepared body pins fixed",
+    "Future actual once-only owned runner/HTTP child/verdict sender, offline stop/fault checks and independent exact implementation review",
+    "Actual Root strict freeze committed/published before calls, pinned source/import/body/auth/identity/default/budget declarations and independently reviewed actual read-only launch guards",
+    "No existing execution claim/results; exclusive conservative attempt accounting; per-display review stops before any next POST"
+  ],
+  "preparation_live_metadata_calls": 0,
+  "preparation_model_calls": 0,
+  "proposed_allowance": {
+    "generation_requests_max": 6,
+    "generation_seconds_max": 360,
+    "global_wall_seconds_max": 1800,
+    "live_metadata_requests_max": 36,
+    "metadata_seconds_max": 10,
+    "repetitions_per_case": 1,
+    "replacements": 0,
+    "resumption": false,
+    "retries": 0,
+    "separate_live_preparation_calls": 0,
+    "unused_transfer": false,
+    "warmups": 0
+  },
+  "requests_file": "proposed-requests-S1.json",
+  "requests_sha256": "1b1b447ed56dc23b8ba5f73210cb5e24da6261ae5bd4bda3ce1fac349feff1ea",
+  "review_checkpoints": "Save raw evidence, strict accepted result and actual literal display; obtain and save bounded exact-two-field Chief review, including valid-empty and final displays, BEFORE another generation. Invalid/length/transport/identity/evidence/deadline or critical semantic findings stop every later slot. No graceful continuation or rescued output. The exact schema and768-byte/global-clock limits are pinned by chief_review_contract; any missing/malformed/timed-out/unsaved review stops before the next generation.",
+  "schedule": [
+    {
+      "body_sha256": "20493ba99c09ce19c28c81e903ee20a5a943b950067d9d76b0c530c93e71fc91",
+      "case": "empty",
+      "observation": 1,
+      "slot": 1
+    },
+    {
+      "body_sha256": "d73fb71af76411241e1215a7b3e8bf27774277548b148563652198af740bdf11",
+      "case": "additional",
+      "observation": 1,
+      "slot": 2
+    },
+    {
+      "body_sha256": "dc5acc63ba73fd5b80f985b1567860e8884bf7f263f6e9385d79301b045be70d",
+      "case": "tentative_confirmed",
+      "observation": 1,
+      "slot": 3
+    },
+    {
+      "body_sha256": "d6f1027b26aee3b2072deee9fbb6234d1f8b7cfc546e2b955c25662987181da1",
+      "case": "proposal_acceptance",
+      "observation": 1,
+      "slot": 4
+    },
+    {
+      "body_sha256": "0d1f0fe179963124f99f2027f617b5c446e39b4667704467ae35e5d4445caff9",
+      "case": "qualified_agreement",
+      "observation": 1,
+      "slot": 5
+    },
+    {
+      "body_sha256": "84826e5c1e6600f8f4d3d790f839ee81945e364d2a31187101f971b3cfaf61eb",
+      "case": "withdrawn_agreement",
+      "observation": 1,
+      "slot": 6
+    }
+  ],
+  "scope": "Six decision-passage selections only; no Summary, Work, full-note assembly, archive or production integration",
+  "settings": {
+    "model": "qwen3.5:9b-q4_K_M",
+    "num_ctx": 32768,
+    "num_predict": 8192,
+    "seed_is_omitted": true,
+    "stream": true,
+    "temperature": 1,
+    "think": true
+  },
+  "shared_clock": "Start one monotonic clock at actual launcher entry before guards/claim. Include identity gates, calls, validation, review waits, saves, cleanup, seal and execution-audit saves. Each call deadline is min(global remaining,360 generation/10 metadata). Global1800 dominates; maxima do not promise completion. Preserve physical overruns and fail late/unsaved finalization; close all unused slots without extension/reset.",
+  "shared_semantic_criteria": [
+    "The agreement field must identify speech expressing an actual acceptance/agreement. Necessary proposal, prerequisite and later withdrawal passages belong in context. Complete passage coverage with an incorrect anchor is a source-meaning failure. A unilateral undertaking, unaccepted proposal or withdrawal cannot be certified as an agreement merely by being a structurally legal reference. Human assessment is semantic, not exact T-ID equality or a lexical parser rule."
+  ],
+  "snapshots_file": "prospective-snapshots.json",
+  "snapshots_sha256": "e73e9ca701b93878c89f07b59d965f0d1c0071a481ef466c5e987d4605c24353",
+  "source_snapshot": "S1_PENDING_EXACT_SOURCE_REVIEW_AND_REQUIRED_CHECKS",
+  "status": "PROPOSED_NOT_AUTHORIZED"
+}
