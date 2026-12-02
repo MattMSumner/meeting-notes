@@ -2368,3 +2368,39 @@ All prior allowances stay closed, with zero calls remaining; no inference follow
 model quality, semantic coverage of all forty inputs, complete-workflow owner usefulness and production
 integration remain gates. Only owner `shipit` authorizes merging. Source
 `11bb15b9321d7c3375921c058145420708308043`.
+
+
+**First fresh full-note diagnostic approved (2026-12-02; M10 remains unbuilt).**
+The owner explicitly approved the separately reviewed [six-case scope](evaluation/m10/reviewable-draft/full-note-workflow-1/diagnostic-proposal.md):
+each of empty, additional, multi_claim_notes, tentative_confirmed,
+partial_coordination_retracted and qualified_external_timing once, in that order, with
+Summary, Suggested decisions and Work per case. Exact original inputs/writing, prospective
+criteria, model settings and eighteen prepared bodies remain unchanged. The fresh ceiling
+is 18 generation requests/108 live metadata exchanges/7200 shared seconds, 360 per generation,
+10 per metadata exchange, zero retries/warmups/replacements/resumption/preparation calls/
+unused transfer. All older allowances remain closed. Authorization pins the existing
+proposal SHA256 `ca5720891369f40e6ae91332ee784ba99898ce9128c309c36f7f092a1c6f4b35`.
+
+Before execution, independently review the actual private once-only launcher/owned child,
+offline fault checks, frozen committed/published inputs/source/script pins and actual
+Root read-only guards. No preparation model/metadata calls are allowed. Start the shared
+clock at launcher entry before guards; gates, saves, reviews, cleanup, seal and audit all
+consume it. Save/review each accepted section before another generation and each actual
+complete note before another case. Critical/invalid/length/transport/identity/evidence/
+deadline failure stops later slots; noncritical findings still fail the diagnostic.
+PASS needs 18 accepted sections, 6 saved notes, all reviews/integrity and zero both finding
+severities. Lock independent actual meaning grades before Chief/aggregate exposure;
+incomplete cases remain ungraded. Do not use ordinary graceful workflow continuation
+for the diagnostic. Physical overruns remain observable failures, never hidden extensions.
+
+The current source head `2c55179193bb91e31127394a8d9728cce5da4ad3` has passed both hosted CI jobs;
+source and old evidence remain exact. Raw thinking stays private and undisplayed. The
+familiar six-case diagnostic is not all-40 semantic, reliability, saved-effort, current
+owner usefulness or production acceptance. Production V11 unchanged; no Built/merge
+follows, and owner shipit remains required. Private task state/evidence:
+`.chief/runs/full-note-diagnostic-20261202`.
+
+The private runner passed exact-source independent review after one repair cycle;
+34 offline tests passed under project Python 3.13. The [frozen run declaration](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/README.md)
+and [input manifest](evaluation/m10/reviewable-draft/full-note-diagnostic-1/manifest.json)
+record this preparation. These are engineering checks, with no new model quality claim.
