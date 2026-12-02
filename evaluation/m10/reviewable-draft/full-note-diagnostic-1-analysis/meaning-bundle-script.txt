@@ -1,0 +1,81 @@
+"""Copy only original sources, prospective criteria and actual accepted displays."""
+
+import hashlib
+import json
+import shutil
+from pathlib import Path
+
+RUN = Path(__file__).resolve().parent
+CAPTURE = RUN / "capture"
+BUNDLE = RUN / "independent-meaning-inputs"
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+execution = load(RUN / "execution.json")
+post = load(RUN / "post-execution.json")
+if not (RUN / "runner-terminal-proof.json").is_file():
+    raise ValueError("Actual runner terminal must be archived first")
+if not (CAPTURE / "capture-manifest.json").is_file():
+    raise ValueError("No sealed primary capture is available")
+BUNDLE.mkdir(exist_ok=False)
+for name in ("snapshots.json", "criteria.json"):
+    shutil.copyfile(RUN / name, BUNDLE / name)
+source_dir = BUNDLE / "complete-original-sources"
+source_dir.mkdir()
+authorization = load(RUN / "authorization.json")
+cases = list(dict.fromkeys(row["case"] for row in authorization["schedule"]))
+for case in cases:
+    shutil.copyfile(RUN / "chief-source-cards" / (case + ".md"), source_dir / (case + ".md"))
+sections = BUNDLE / "actual-sections"
+notes = BUNDLE / "actual-full-notes"
+sections.mkdir()
+notes.mkdir()
+rows = []
+primary_copy_hashes = {}
+for i, case in enumerate(cases):
+    row = dict(case=case, observation=1, source=f"complete-original-sources/{case}.md", sections=[])
+    for j, kind in enumerate(("summary", "decisions", "work")):
+        slot = i * 3 + j + 1
+        identifier = f"{slot:02d}-{kind}"
+        accepted = CAPTURE / (identifier + "-accepted.json")
+        display = CAPTURE / (identifier + "-display.md")
+        if accepted.is_file() and display.is_file():
+            outcome = load(accepted)["outcome"]
+            target = sections / (identifier + "-outcome.json")
+            target.write_text(json.dumps(outcome, ensure_ascii=False, indent=2) + "\n")
+            shutil.copyfile(display, sections / display.name)
+            primary_copy_hashes["actual-sections/" + display.name] = sha(display.read_bytes())
+            row["sections"].append(dict(slot=slot, kind=kind, display="actual-sections/" + display.name,
+                                        outcome="actual-sections/" + target.name))
+        else:
+            row["sections"].append(dict(slot=slot, kind=kind, display=None, outcome=None))
+    identifier = f"case-{i + 1:02d}-full-note"
+    record = CAPTURE / (identifier + ".json")
+    display = CAPTURE / (identifier + ".md")
+    if record.is_file() and display.is_file():
+        for path in (record, display):
+            shutil.copyfile(path, notes / path.name)
+            primary_copy_hashes["actual-full-notes/" + path.name] = sha(path.read_bytes())
+        row.update(status="actual_complete_note", full_note="actual-full-notes/" + display.name,
+                   record="actual-full-notes/" + record.name)
+    else:
+        row.update(status="incomplete_case_ungraded", full_note=None, record=None)
+    rows.append(row)
+index = dict(format="full-note-independent-source-meaning-inputs-1", observations=rows,
+             finding_unit=load(RUN / "proposal.json")["finding_unit"],
+             restrictions="Original sources/criteria and actual accepted displays only; no Chief grades, runtime accounting or thinking.")
+(BUNDLE / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2) + "\n")
+files = {p.relative_to(BUNDLE).as_posix(): sha(p.read_bytes()) for p in sorted(BUNDLE.rglob("*")) if p.is_file()}
+seal = dict(format="full-note-independent-meaning-bundle-seal-1", files=files,
+            exact_primary_copies=primary_copy_hashes)
+(BUNDLE / "manifest.json").write_text(json.dumps(seal, indent=2, sort_keys=True) + "\n")
+print(json.dumps(dict(bundle=str(BUNDLE), files=len(files) + 1, cases=len(rows),
+                      complete_notes=sum(r["full_note"] is not None for r in rows),
+                      manifest_sha256=sha((BUNDLE / "manifest.json").read_bytes()))))

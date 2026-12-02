@@ -1,3 +1,48 @@
+# M10 handoff — 2026-12-02, fresh full-note diagnostic stopped on decision errors
+
+The approved diagnostic stopped after its second section under the prospective critical
+stop rule. It used **2 generations and 12 metadata exchanges** in 294.536 seconds,
+returned two sections and saved both Chief reviews. It produced **zero complete full
+notes**; the other 16 generation slots were unsent. All six complete-note cases remain
+**UNGRADED**, with null finding counts. **All model/metadata allowance is now CLOSED0**:
+no retries, warmups, replacements, resumption or unused transfer.
+
+Read the [report](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/report.md), [actual summary](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/meaning-inputs/actual-sections/01-summary-display.md),
+[actual decisions](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/meaning-inputs/actual-sections/02-decisions-display.md),
+[complete original speech](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/meaning-inputs/complete-original-sources/empty.md)
+and [verification](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/verification.json). The first case contains three speech turns
+and empty writing. Its decisions promote Alex's individual rollback-check promise into an agreement
+and substitute tagging for the actual Friday release agreement. The summary passed
+section-only review. The initial Chief decision callback recorded one critical error;
+the independently locked report recorded two. A separate [adjudication](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/adjudication.json)
+accepts the additional tagging/release finding while preserving both original counts,
+grades and reasons. No incomplete note is counted as passing or failing a full-note grade.
+
+Independent integrity review passed for the partial stopped capture. The expected exit1
+is the saved critical stop, with 14 HTTP200 exchanges, all owned children reaped and no
+overrun. The capture has 129 sealed payload files, a manifest and a separate post-seal
+observation (131 files total). Raw thinking remains private. Independent grades were
+saved and hash-locked before Chief/aggregate exposure. No actual archive generation was
+saved. The local export contains only the two actual partial sections and complete
+originals; its scratch path is in private `preview-private.json`, with a public
+[export proof](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/preview-export.json). No complete-note usefulness result is available.
+
+Runner source passed independent review after one repair cycle and 34 offline tests
+under project Python 3.13. Current format/lint/strict types passed; the unchanged
+model-facing source retains its earlier 3578 unit passes and 6 integration exclusions.
+No duplicate unit suite was run for data/docs additions. All 6379 older protected paths,
+accepted source bytes and older captures/grades/seals remain unchanged.
+
+Next, distinguish the agreed activity from individual undertakings in the decision
+candidate before a new reviewed and separately authorized quality run. Do not reuse
+this closed grant or modify the frozen evidence. Familiar partial development results
+establish no held-out reliability, all-forty semantic coverage, saved effort or production
+acceptance. Production V11 is unchanged, M10 remains unbuilt, and only owner `shipit`
+authorizes merging. Continue the existing M10 branch / PR16; no merge has been authorized.
+Private evidence: `.chief/runs/full-note-diagnostic-20261202`.
+
+---
+
 # M10 handoff — 2026-12-02, first fresh full-note diagnostic approved; preparing execution
 
 The owner explicitly approved the [reviewed six-case proposal](evaluation/m10/reviewable-draft/full-note-workflow-1/diagnostic-proposal.md).

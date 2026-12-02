@@ -1,0 +1,40 @@
+test_actual_incomplete_archive_preserves_prior_edited_note (__main__.Checks.test_actual_incomplete_archive_preserves_prior_edited_note) ... ok
+test_after_metadata_drift_stops_with_raw_available (__main__.Checks.test_after_metadata_drift_stops_with_raw_available) ... ok
+test_archive_previous_complete_edited_and_new_incomplete_preserved (__main__.Checks.test_archive_previous_complete_edited_and_new_incomplete_preserved) ... ok
+test_callback_reader_deadlines_eof_oversize_and_trailing (__main__.Checks.test_callback_reader_deadlines_eof_oversize_and_trailing) ... ok
+test_capture_authored_partial_and_connection_close_preserve_interrupt (__main__.Checks.test_capture_authored_partial_and_connection_close_preserve_interrupt) ... ok
+test_capture_exists_fault_preserves_primary_and_finalization_attempts (__main__.Checks.test_capture_exists_fault_preserves_primary_and_finalization_attempts) ... ok
+test_complete_authored_schedule_archives_and_reviews (__main__.Checks.test_complete_authored_schedule_archives_and_reviews) ... ok
+test_counter_exhaustion_has_no_exchange (__main__.Checks.test_counter_exhaustion_has_no_exchange) ... ok
+test_deadline_at_review_seal_and_post_seal (__main__.Checks.test_deadline_at_review_seal_and_post_seal) ... ok
+test_every_section_and_note_review_is_required_including_final (__main__.Checks.test_every_section_and_note_review_is_required_including_final) ... ok
+test_execute_entry_fullcall_and_actual_postsaves_deadlines (__main__.Checks.test_execute_entry_fullcall_and_actual_postsaves_deadlines) ... ok
+test_fixed_chief_freeze_candidate_compatibility (__main__.Checks.test_fixed_chief_freeze_candidate_compatibility) ... ok
+test_full_publication_guard_read_only_and_all_drift_boundaries (__main__.Checks.test_full_publication_guard_read_only_and_all_drift_boundaries) ... ok
+test_helper_wire_restrictions (__main__.Checks.test_helper_wire_restrictions) ... ok
+test_import_is_inert_and_optimizer_precedes_project_import (__main__.Checks.test_import_is_inert_and_optimizer_precedes_project_import) ... ok
+test_losing_exclusive_claim_does_not_audit_another_entry (__main__.Checks.test_losing_exclusive_claim_does_not_audit_another_entry) ... ok
+test_metadata_drift_stops_immediately_and_counts_attempt (__main__.Checks.test_metadata_drift_stops_immediately_and_counts_attempt) ... ok
+test_once_claim_preflight_errors_and_audit_fault_preserve_primary (__main__.Checks.test_once_claim_preflight_errors_and_audit_fault_preserve_primary) ... ok
+test_owned_child_cleanup_preserves_all_primary_exceptions (__main__.Checks.test_owned_child_cleanup_preserves_all_primary_exceptions) ... ok
+test_partial_claim_exists_fault_preserves_primary_and_independent_audits (__main__.Checks.test_partial_claim_exists_fault_preserves_primary_and_independent_audits) ... ok
+test_partial_claim_is_consumed_and_audited (__main__.Checks.test_partial_claim_is_consumed_and_audited) ... ok
+test_path_symlink_hidden_traversal_and_source_origin_guards (__main__.Checks.test_path_symlink_hidden_traversal_and_source_origin_guards) ... ok
+test_primary_preserved_through_all_seal_failures (__main__.Checks.test_primary_preserved_through_all_seal_failures) ... ok
+test_rebuild_all_exact_bodies_and_runtime_closure (__main__.Checks.test_rebuild_all_exact_bodies_and_runtime_closure) ... ok
+test_review_parse_missing_or_control_failure_stops (__main__.Checks.test_review_parse_missing_or_control_failure_stops) ... ok
+test_seal_is_attempted_after_final_state_save_failure (__main__.Checks.test_seal_is_attempted_after_final_state_save_failure) ... ok
+test_section_save_before_after_faults_never_continue (__main__.Checks.test_section_save_before_after_faults_never_continue) ... ok
+test_sender_accepts_only_owned_actual_runner_and_pinned_guard (__main__.Checks.test_sender_accepts_only_owned_actual_runner_and_pinned_guard) ... ok
+test_sender_json_line_bound_and_no_unverified_send (__main__.Checks.test_sender_json_line_bound_and_no_unverified_send) ... ok
+test_sender_rejects_command_operands_and_malformed_metadata_before_send (__main__.Checks.test_sender_rejects_command_operands_and_malformed_metadata_before_send) ... ok
+test_spawn_open_success_close_and_deadline_errors_are_fatal (__main__.Checks.test_spawn_open_success_close_and_deadline_errors_are_fatal) ... ok
+test_stop_at_each_generation_never_sends_next (__main__.Checks.test_stop_at_each_generation_never_sends_next) ... ok
+test_strict_raw_and_sole_source_decoder (__main__.Checks.test_strict_raw_and_sole_source_decoder) ... ok
+test_unpinned_project_import_and_origin_are_refused (__main__.Checks.test_unpinned_project_import_and_origin_are_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 7.383s
+
+OK
+{"tests": 34, "failures": 0, "errors": 0, "subchecks": "all stop positions and fault matrices", "live_http_calls": 0, "model_calls": 0}

@@ -1,0 +1,15 @@
+{
+  "status": "CLOSED",
+  "terminal": "t5z",
+  "generation_attempts": 2,
+  "metadata_attempts": 12,
+  "generation_remaining": 0,
+  "metadata_remaining": 0,
+  "unsent_generation_slots": 16,
+  "complete_notes": 0,
+  "elapsed_seconds": 294.5360590410419,
+  "retries": 0,
+  "resumption": false,
+  "unused_transfer": false,
+  "closed_utc": "2026-12-02T15:22:17.656865+00:00"
+}

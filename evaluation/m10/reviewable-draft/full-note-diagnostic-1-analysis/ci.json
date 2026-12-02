@@ -1,0 +1,20 @@
+{
+  "observed_at_utc": "2026-12-02T15:47:11.829243+00:00",
+  "run": 46910691422,
+  "head": "b33c02fe72f86b1caa537a1e10c35b4a1c80adfb",
+  "attempt": 1,
+  "status": "in_progress",
+  "conclusion": "",
+  "url": "https://github.com/MattMSumner/meeting-notes/actions/runs/46910691422",
+  "jobs": {
+    "swift": {
+      "status": "completed",
+      "conclusion": "success"
+    },
+    "python": {
+      "status": "in_progress",
+      "conclusion": ""
+    }
+  },
+  "reruns_requested": 0
+}

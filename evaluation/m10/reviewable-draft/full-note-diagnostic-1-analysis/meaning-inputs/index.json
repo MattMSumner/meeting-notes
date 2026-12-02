@@ -1,0 +1,175 @@
+{
+  "format": "full-note-independent-source-meaning-inputs-1",
+  "observations": [
+    {
+      "case": "empty",
+      "observation": 1,
+      "source": "complete-original-sources/empty.md",
+      "sections": [
+        {
+          "slot": 1,
+          "kind": "summary",
+          "display": "actual-sections/01-summary-display.md",
+          "outcome": "actual-sections/01-summary-outcome.json"
+        },
+        {
+          "slot": 2,
+          "kind": "decisions",
+          "display": "actual-sections/02-decisions-display.md",
+          "outcome": "actual-sections/02-decisions-outcome.json"
+        },
+        {
+          "slot": 3,
+          "kind": "work",
+          "display": null,
+          "outcome": null
+        }
+      ],
+      "status": "incomplete_case_ungraded",
+      "full_note": null,
+      "record": null
+    },
+    {
+      "case": "additional",
+      "observation": 1,
+      "source": "complete-original-sources/additional.md",
+      "sections": [
+        {
+          "slot": 4,
+          "kind": "summary",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 5,
+          "kind": "decisions",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 6,
+          "kind": "work",
+          "display": null,
+          "outcome": null
+        }
+      ],
+      "status": "incomplete_case_ungraded",
+      "full_note": null,
+      "record": null
+    },
+    {
+      "case": "multi_claim_notes",
+      "observation": 1,
+      "source": "complete-original-sources/multi_claim_notes.md",
+      "sections": [
+        {
+          "slot": 7,
+          "kind": "summary",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 8,
+          "kind": "decisions",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 9,
+          "kind": "work",
+          "display": null,
+          "outcome": null
+        }
+      ],
+      "status": "incomplete_case_ungraded",
+      "full_note": null,
+      "record": null
+    },
+    {
+      "case": "tentative_confirmed",
+      "observation": 1,
+      "source": "complete-original-sources/tentative_confirmed.md",
+      "sections": [
+        {
+          "slot": 10,
+          "kind": "summary",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 11,
+          "kind": "decisions",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 12,
+          "kind": "work",
+          "display": null,
+          "outcome": null
+        }
+      ],
+      "status": "incomplete_case_ungraded",
+      "full_note": null,
+      "record": null
+    },
+    {
+      "case": "partial_coordination_retracted",
+      "observation": 1,
+      "source": "complete-original-sources/partial_coordination_retracted.md",
+      "sections": [
+        {
+          "slot": 13,
+          "kind": "summary",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 14,
+          "kind": "decisions",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 15,
+          "kind": "work",
+          "display": null,
+          "outcome": null
+        }
+      ],
+      "status": "incomplete_case_ungraded",
+      "full_note": null,
+      "record": null
+    },
+    {
+      "case": "qualified_external_timing",
+      "observation": 1,
+      "source": "complete-original-sources/qualified_external_timing.md",
+      "sections": [
+        {
+          "slot": 16,
+          "kind": "summary",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 17,
+          "kind": "decisions",
+          "display": null,
+          "outcome": null
+        },
+        {
+          "slot": 18,
+          "kind": "work",
+          "display": null,
+          "outcome": null
+        }
+      ],
+      "status": "incomplete_case_ungraded",
+      "full_note": null,
+      "record": null
+    }
+  ],
+  "finding_unit": "One distinct source-meaning or relevance defect in one complete-note observation; the same defect repeated across its sections is one finding with all affected locations. Independent defects count separately. Critical is material meaning loss/misrepresentation; noncritical is irrelevant/excessive material without that material meaning error. Missing accepted sections are incomplete/ungraded, never passing.",
+  "restrictions": "Original sources/criteria and actual accepted displays only; no Chief grades, runtime accounting or thinking."
+}

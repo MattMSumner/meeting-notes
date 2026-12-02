@@ -1,0 +1,22 @@
+{
+  "exact_primary_copies": {
+    "actual-sections/01-summary-display.md": "7225a55dce7ce1d6112aee42fa491153956af860ee6de42b03bf8a9b0c813cde",
+    "actual-sections/02-decisions-display.md": "58c1fe94776348ff0d112070e81387932432a412964189adf501d578d53b84af"
+  },
+  "files": {
+    "actual-sections/01-summary-display.md": "7225a55dce7ce1d6112aee42fa491153956af860ee6de42b03bf8a9b0c813cde",
+    "actual-sections/01-summary-outcome.json": "41fa7e349dafc50a156ad1f792d7254d093b3e580dcf803a0f478034da836063",
+    "actual-sections/02-decisions-display.md": "58c1fe94776348ff0d112070e81387932432a412964189adf501d578d53b84af",
+    "actual-sections/02-decisions-outcome.json": "6975c167e691568c767b791ce5f351199f56a7126ca877628de04a8b2e9bed56",
+    "complete-original-sources/additional.md": "7cfd82cc04482b75f475ffd05b5269fee6212f589cc7cea311c17f2e2dc2aeba",
+    "complete-original-sources/empty.md": "c7d91703e56f69301afb3d3f571a1fd8a88a827a1089e50d9f740e323d0246ca",
+    "complete-original-sources/multi_claim_notes.md": "6c58296ba97998ee4802946fad0b132f73fc8b7da8827973a62e034725dfec4d",
+    "complete-original-sources/partial_coordination_retracted.md": "f10901f8615d534a609648c8273a0b5692d91a8712f3af6539152cd25949151c",
+    "complete-original-sources/qualified_external_timing.md": "6da1c65c21295dd81ea7b32a9deb8268f13103ffc7f502b266e3c9c06f6f0c9d",
+    "complete-original-sources/tentative_confirmed.md": "2b3b8f9171af78e886ba21e0b852d5ea5d02337592e5b3466534a2b66ec12675",
+    "criteria.json": "2a9b74449ba7b5bad0549d02e7830bfec0abba83320bab3caedb38b26af79d12",
+    "index.json": "135fd30327bb089a0de9d5791548f4bf6ffcf4ac4ac0d30babdc6baf8a4ab737",
+    "snapshots.json": "8f03c2506f93bd1c1d76ed86050815ac5f987f1ba58d64f34de4bc568a8a9848"
+  },
+  "format": "full-note-independent-meaning-bundle-seal-1"
+}

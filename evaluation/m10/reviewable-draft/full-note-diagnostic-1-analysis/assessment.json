@@ -1,0 +1,112 @@
+{
+  "adjudicated_available_critical_findings": 2,
+  "adjudicated_available_noncritical_findings": 0,
+  "automatic_quality_pass": false,
+  "available_section_grade_differences": 0,
+  "available_sections_reviewed": 2,
+  "chief_initial_sha256": "ebceb7b17415910bd07091b4a9dc481280cc48403ecb2004262395ace76396d9",
+  "comparisons": [
+    {
+      "available_sections": [
+        {
+          "chief_critical": 0,
+          "chief_grade": "PASS",
+          "chief_noncritical": 0,
+          "independent_critical": 0,
+          "independent_grade": "PASS",
+          "independent_noncritical": 0,
+          "kind": "summary"
+        },
+        {
+          "chief_critical": 1,
+          "chief_grade": "FAIL",
+          "chief_noncritical": 0,
+          "independent_critical": 2,
+          "independent_grade": "FAIL",
+          "independent_noncritical": 0,
+          "kind": "decisions"
+        }
+      ],
+      "case": "empty",
+      "chief_critical": null,
+      "chief_grade": "UNGRADED",
+      "chief_noncritical": null,
+      "complete_note_status": "incomplete",
+      "independent_critical": null,
+      "independent_grade": "UNGRADED",
+      "independent_noncritical": null,
+      "observation": 1
+    },
+    {
+      "available_sections": [],
+      "case": "additional",
+      "chief_critical": null,
+      "chief_grade": "UNGRADED",
+      "chief_noncritical": null,
+      "complete_note_status": "incomplete",
+      "independent_critical": null,
+      "independent_grade": "UNGRADED",
+      "independent_noncritical": null,
+      "observation": 1
+    },
+    {
+      "available_sections": [],
+      "case": "multi_claim_notes",
+      "chief_critical": null,
+      "chief_grade": "UNGRADED",
+      "chief_noncritical": null,
+      "complete_note_status": "incomplete",
+      "independent_critical": null,
+      "independent_grade": "UNGRADED",
+      "independent_noncritical": null,
+      "observation": 1
+    },
+    {
+      "available_sections": [],
+      "case": "tentative_confirmed",
+      "chief_critical": null,
+      "chief_grade": "UNGRADED",
+      "chief_noncritical": null,
+      "complete_note_status": "incomplete",
+      "independent_critical": null,
+      "independent_grade": "UNGRADED",
+      "independent_noncritical": null,
+      "observation": 1
+    },
+    {
+      "available_sections": [],
+      "case": "partial_coordination_retracted",
+      "chief_critical": null,
+      "chief_grade": "UNGRADED",
+      "chief_noncritical": null,
+      "complete_note_status": "incomplete",
+      "independent_critical": null,
+      "independent_grade": "UNGRADED",
+      "independent_noncritical": null,
+      "observation": 1
+    },
+    {
+      "available_sections": [],
+      "case": "qualified_external_timing",
+      "chief_critical": null,
+      "chief_grade": "UNGRADED",
+      "chief_noncritical": null,
+      "complete_note_status": "incomplete",
+      "independent_critical": null,
+      "independent_grade": "UNGRADED",
+      "independent_noncritical": null,
+      "observation": 1
+    }
+  ],
+  "complete_notes_graded": 0,
+  "format": "full-note-diagnostic-assessment-1",
+  "incomplete_cases_ungraded": 6,
+  "independent_actual_saved_sha256": "61b2274f986ef64d1b3aa718073d97e196f4223e5c0e5ba4b2327df83fc089da",
+  "initial_critical_count_difference": 1,
+  "original_grades_reasons_counts_unchanged": true,
+  "outcome": "STOPPED_ON_CRITICAL_ERRORS_AND_INCOMPLETE",
+  "primary_integrity_report_sha256": "24ef94f72bf0231f8723e33db11f8c2eb0c2b712ef12219a03ca62a6a66bf8f9",
+  "primary_integrity_terminal_sha256": "2706417935451493d2bc13ca5b1539a53a3b80dc0f043b6481717b71c68a4740",
+  "separate_adjudication": "adjudication.json",
+  "unresolved_disagreements": false
+}

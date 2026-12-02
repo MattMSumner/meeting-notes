@@ -1,0 +1,129 @@
+"""Audit the actual partial capture without printing or exporting thinking text."""
+
+import hashlib
+import importlib.util
+import json
+import math
+import subprocess
+import time
+from dataclasses import asdict
+from pathlib import Path
+
+RUN = Path(__file__).resolve().parent
+ROOT = RUN.parents[2]
+CAPTURE = RUN / "capture"
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+spec = importlib.util.spec_from_file_location("_chief_actual_capture_contract", RUN / "runner.py")
+p = importlib.util.module_from_spec(spec)
+exec(compile((RUN / "runner.py").read_bytes(), str(RUN / "runner.py"), "exec"), p.__dict__)
+context = p.guard()
+manifest = p.loads((CAPTURE / "capture-manifest.json").read_bytes())
+actual = p.inventory(CAPTURE, hidden=True)
+if set(actual) != {*manifest["files"], "capture-manifest.json", "post-seal.json"}:
+    raise ValueError("Capture inventory differs from sealed payload plus separate observation")
+for name, pin in manifest["files"].items():
+    if actual[name] != pin:
+        raise ValueError("Primary payload hash differs: " + name)
+execution = p.loads((RUN / "execution.json").read_bytes())
+post = p.loads((RUN / "post-execution.json").read_bytes())
+post_seal = p.loads((CAPTURE / "post-seal.json").read_bytes())
+accounting = manifest["accounting"]
+terminal = load(RUN / "runner-terminal-metadata.json")
+if terminal["exit_code"] != 1 or execution["primary_error_type"] != "ValueError":
+    raise ValueError("Expected saved critical-stop exit is absent")
+for field in ("generation_attempts", "metadata_attempts", "accepted_sections", "complete_notes", "saved_reviews", "slots", "issues"):
+    if accounting[field] != execution["result"][field] or accounting[field] != post_seal[field]:
+        raise ValueError("Accounting boundary divergence: " + field)
+if tuple(accounting[k] for k in ("generation_attempts", "metadata_attempts", "accepted_sections", "complete_notes", "saved_reviews")) != (2, 12, 2, 0, 2):
+    raise ValueError("Unexpected partial run schedule")
+if [r["status"] for r in accounting["slots"]] != ["accepted", "accepted_review_stopped"] + ["unsent"] * 16:
+    raise ValueError("Later generation was attempted")
+if accounting["capture_complete"] or execution["capture_complete"] or post["capture_complete"]:
+    raise ValueError("Partial schedule incorrectly marked complete")
+claim = p.loads((RUN / "execution-claim.json").read_bytes())
+deadline = claim["started_monotonic"] + 7200
+exchanges = []
+chunk_count = raw_bytes = 0
+for folder in sorted(path.parent for path in CAPTURE.glob("*/exchange.json")):
+    state = p.loads((folder / "exchange.json").read_bytes())
+    origin = p.loads((folder / "origin.json").read_bytes())["monotonic"]
+    start, end = state["started_monotonic"], state["started_monotonic"] + state["elapsed"]
+    if not (claim["started_monotonic"] <= start <= origin <= end < deadline):
+        raise ValueError("Exchange origin outside global interval")
+    if state["returncode"] != 0 or not state["reaped"] or state["killed"] or state["error_type"] is not None or state["cleanup_errors"] or state["overrun_seconds"]:
+        raise ValueError("Owned child failed or overran")
+    if p.loads((folder / "headers.json").read_bytes())["status"] != 200:
+        raise ValueError("Non-200 exchange")
+    raw = (folder / "body.raw").read_bytes()
+    offset, last = 0, -1
+    for line in (folder / "chunks.jsonl").read_bytes().splitlines():
+        item = p.loads(line)
+        if set(item) != {"offset", "length", "seconds"} or type(item["offset"]) is not int or type(item["length"]) is not int or item["offset"] != offset or item["length"] <= 0:
+            raise ValueError("Invalid chunk coverage")
+        if type(item["seconds"]) not in (int, float) or not math.isfinite(item["seconds"]) or not (last <= item["seconds"] and origin + item["seconds"] <= end and origin + item["seconds"] < state["deadline_monotonic"]):
+            raise ValueError("Invalid chunk timing")
+        offset += item["length"]
+        last = item["seconds"]
+        chunk_count += 1
+    if offset != len(raw):
+        raise ValueError("Unlogged response bytes")
+    if (folder / "stdout.raw").read_bytes() or (folder / "stderr.raw").read_bytes():
+        raise ValueError("Unexpected owned-child console output")
+    raw_bytes += len(raw)
+    exchanges.append(dict(folder=folder.name, start=start, end=end, elapsed=state["elapsed"]))
+chronological = sorted(exchanges, key=lambda row: row["start"])
+if len(exchanges) != 14 or any(a["end"] > b["start"] for a, b in zip(chronological, chronological[1:])):
+    raise ValueError("Unexpected count or overlapping exchanges")
+observations = []
+for i, packet in enumerate(context.bundles[0].packets[:2], 1):
+    identifier = f"{i:02d}-{packet.kind}"
+    folder = next(CAPTURE.glob(f"{i:02d}-chat-generation-*"))
+    raw = (folder / "body.raw").read_bytes()
+    observed = p.observe(raw)
+    if observed != p.loads((CAPTURE / (identifier + "-observation.json")).read_bytes()) or observed["done_reason"] != "stop":
+        raise ValueError("Stream observation mismatch")
+    accepted = context.api.g.decode(packet, raw)
+    record = p.loads((CAPTURE / (identifier + "-accepted.json")).read_bytes())
+    expected = dict(packet_binding=packet.binding, raw_sha256=accepted.raw_sha256, binding=accepted.binding, outcome=asdict(accepted.outcome))
+    if record != p.loads(p.encode(expected)):
+        raise ValueError("Actual accepted outcome differs")
+    display = p.section_display(context.api, packet, accepted).encode()
+    if display != (CAPTURE / (identifier + "-display.md")).read_bytes():
+        raise ValueError("Saved display differs from actual result")
+    review_raw = (CAPTURE / (identifier + "-review.raw")).read_bytes()
+    review = p.verdict(review_raw)
+    submitted = load(RUN / "chief-callbacks" / (identifier + ".json"))
+    canonical = (json.dumps(submitted, ensure_ascii=False, allow_nan=False, sort_keys=True, separators=(",", ":")) + "\n").encode()
+    saved = p.loads((CAPTURE / (identifier + "-review.json")).read_bytes())
+    if review_raw != canonical or saved["review"] != review or saved["raw_sha256"] != sha(review_raw) or review["critical"] != (i == 2):
+        raise ValueError("Actual Chief verdict differs")
+    observations.append(dict(slot=i, kind=packet.kind, eval_count=observed["counters"].get("eval_count"), thinking_bytes=observed["thinking_bytes"], content_bytes=observed["content_bytes"], events=observed["events"], generation_seconds=next(e["elapsed"] for e in exchanges if e["folder"] == folder.name), operational_review_wait_seconds=saved["wait_seconds"]))
+if list(CAPTURE.glob("case-*-full-note.*")) or any(path.is_file() for path in (CAPTURE / "note-archive").rglob("*")):
+    raise ValueError("A complete note was unexpectedly published")
+protected = load(RUN / "protected-files.json")
+if any(sha((ROOT / name).read_bytes()) != pin for name, pin in protected.items()):
+    raise ValueError("Protected source/history changed")
+proof = dict(format="full-note-partial-primary-audit-1", head=context.launch["published_freeze_commit"],
+             freeze_manifest_sha256=context.launch["manifest_sha256"], capture_manifest_sha256=sha((CAPTURE / "capture-manifest.json").read_bytes()),
+             manifest_payload_files=len(manifest["files"]), capture_files_including_manifest_and_separate_post_seal=len(actual),
+             exact_payload_hashes=True, exchanges=14, generation_attempts=2, metadata_attempts=12,
+             raw_bytes=raw_bytes, chunks=chunk_count, observations=observations, saved_reviews=2, complete_notes=0,
+             unsent_slots=16, run_incomplete=True, expected_critical_stop=True, exit_code=1,
+             authoritative_pre_manifest_write_seconds=accounting["elapsed"], post_seal_seconds=post_seal["elapsed"],
+             launcher_full_call_seconds=execution["launcher_full_call_seconds"], actual_post_execution_save_seconds=post["actual_post_execution_save_seconds"],
+             operational_review_seconds=accounting["review_seconds"], no_pure_reading_time_or_saved_effort_claim=True,
+             overrun_seconds=post["overrun_seconds"], protected_files=len(protected), protected_unchanged=True,
+             allowance_closed=True, remaining=0, retries=0, resumption=False, transfer=False,
+             thinking_machine_only=True, scope="Pinned runner/capture instrumentation; no service-wide out-of-band audit")
+with (RUN / "postrun-audit-proof.json").open("xb") as stream:
+    stream.write((json.dumps(proof, indent=2, sort_keys=True) + "\n").encode())
+print(json.dumps(proof))

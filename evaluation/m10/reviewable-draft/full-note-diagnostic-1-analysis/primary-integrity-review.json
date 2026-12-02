@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "scope": "INTEGRITY_OF_ACTUAL_PARTIAL_STOPPED_CAPTURE",
+  "critical": 0,
+  "noncritical": 0,
+  "actual_report_original_path": "/private/tmp/full-note-independent-integrity-20261202-1srwc1p_/finalintegrityreport.txt",
+  "actual_report_bytes": 7658,
+  "actual_report_sha256": "24ef94f72bf0231f8723e33db11f8c2eb0c2b712ef12219a03ca62a6a66bf8f9",
+  "review_terminal_sha256": "2706417935451493d2bc13ca5b1539a53a3b80dc0f043b6481717b71c68a4740",
+  "review_terminal_text_sha256": "657340532ac0ba7104fb29706c72f9bb0d95476a8e68625197fb1b1d75bc8c58",
+  "accepted_at_utc": "2026-12-02T15:46:59.881380+00:00",
+  "no_semantic_regrade": true,
+  "complete_notes": 0,
+  "run_complete": false,
+  "allowance_closed": true,
+  "remaining": 0
+}

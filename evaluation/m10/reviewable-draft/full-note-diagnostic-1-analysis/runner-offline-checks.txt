@@ -1,0 +1,1381 @@
+"""Stdlib-only authored-byte, fake-process and scratch-archive diagnostic checks."""
+
+# All loop-scoped doubles run synchronously before the next iteration.
+# ruff: noqa: B023
+
+import importlib.util
+import io
+import json
+import subprocess
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from types import SimpleNamespace
+from unittest.mock import patch
+
+HERE = Path(__file__).absolute().parent
+WORKTREE = HERE.parents[2]
+DECLARATIONS = Path(
+    "/Users/matthewsumner/development/meeting-notes/.chief/runs/full-note-diagnostic-20261202"
+)
+
+
+def load(name):
+    path = HERE / (name + ".py")
+    spec = importlib.util.spec_from_file_location("_offline_" + name, path)
+    module = importlib.util.module_from_spec(spec)
+    sys.modules[spec.name] = module
+    exec(compile(path.read_bytes(), str(path), "exec", dont_inherit=True), module.__dict__)
+    return module
+
+
+r = load("runner")
+h = load("http_capture")
+sender = load("send_verdict")
+API = None
+BUNDLES = None
+REQUEST_DATA = None
+
+
+def initialize():
+    global API, BUNDLES, REQUEST_DATA
+    files = {rel: (WORKTREE / rel).read_bytes() for rel in r.SOURCE_FILES}
+    API = r.load_pure(WORKTREE, files)
+    REQUEST_DATA = r.loads((DECLARATIONS / "requests.json").read_bytes())
+    BUNDLES = r.rebuild(
+        API,
+        REQUEST_DATA,
+        r.loads((DECLARATIONS / "snapshots.json").read_bytes()),
+        r.loads((WORKTREE / "evaluation/m10/v11/pairs.json").read_bytes()),
+    )
+
+
+def raw(kind, *, reason="stop", thinking="private authored thought", content=None, **extra):
+    payload = (
+        content if content is not None else ('{"groups":[]}' if kind == "work" else '{"items":[]}')
+    )
+    event = dict(
+        model=r.MODEL,
+        message=dict(role="assistant", content=payload, thinking=thinking),
+        done=True,
+        done_reason=reason,
+        **extra,
+    )
+    return r.encode(event)
+
+
+def scratch_save(path, data):
+    with path.open("xb") as stream:
+        stream.write(data)
+
+
+class Clock:
+    def __init__(self):
+        self.now = 0.0
+
+    def __call__(self):
+        return self.now
+
+
+class Scenario:
+    def __init__(self, root, *, stop=None, review_stop=None, review_raw=None, fault=None):
+        self.clock = Clock()
+        self.stop = stop
+        self.review_stop = review_stop
+        self.review_raw = review_raw
+        self.fault = fault
+        self.chats = 0
+        self.calls = []
+        self.reviews = []
+        self.root = root
+        freeze = root / "freeze"
+        freeze.mkdir()
+        (freeze / "requests").mkdir()
+        (freeze / "show-request.json").write_bytes(h.SHOW)
+        for i, bundle in enumerate(BUNDLES):
+            for j, packet in enumerate(bundle.packets):
+                (freeze / f"requests/{i * 3 + j + 1:02d}-{packet.kind}.json").write_bytes(
+                    packet.body
+                )
+        self.context = SimpleNamespace(
+            audit=root, freeze=freeze, api=API, bundles=BUNDLES, scripts=HERE, requests=REQUEST_DATA
+        )
+
+    def exchange(self, method, endpoint, request, output, deadline, pin, **kwargs):
+        body = request.read_bytes() if request else None
+        h.validate(method, endpoint, body, pin)
+        self.calls.append((method, endpoint))
+        output.mkdir()
+        if endpoint == "/api/chat":
+            self.chats += 1
+            if self.stop == self.chats:
+                payload = raw("summary", reason="length")
+            else:
+                payload = raw(r.KINDS[(self.chats - 1) % 3])
+        elif endpoint.endswith("version"):
+            payload = r.encode({"version": r.IDENTITY["version"]})
+        elif endpoint.endswith("tags"):
+            payload = r.encode({"models": [{"name": r.MODEL, "digest": r.IDENTITY["digest"]}]})
+        else:
+            payload = r.encode(
+                {key: r.IDENTITY[key] for key in ("thinking", "capabilities", "parameters")}
+            )
+        if self.fault is not None:
+            payload = self.fault(endpoint, payload)
+        for name, data in [
+            ("headers.json", r.encode({"status": 200, "headers": []})),
+            ("body.raw", payload),
+            ("chunks.jsonl", r.encode(dict(offset=0, length=len(payload), seconds=0.01))),
+            ("stdout.raw", b""),
+            ("stderr.raw", b""),
+            ("origin.json", r.encode({"monotonic": self.clock(), "utc": "authored"})),
+        ]:
+            (output / name).write_bytes(data)
+        state = dict(
+            error_type=None,
+            reaped=True,
+            returncode=0,
+            overrun_seconds=0,
+            cleanup_errors=[],
+            started_monotonic=self.clock(),
+        )
+        (output / "exchange.json").write_bytes(r.encode(state))
+        self.clock.now += 0.1
+        return state
+
+    def review(self, identifier, display, deadline, **kwargs):
+        self.reviews.append((identifier, display))
+        if len(self.reviews) == self.review_stop:
+            if isinstance(self.review_raw, BaseException):
+                raise self.review_raw
+            return self.review_raw
+        return b'{"critical":false,"assessment":"Authored offline observation; ungraded."}\n'
+
+    def controller(self, **kwargs):
+        return r.Controller(
+            self.context,
+            0,
+            clock=self.clock,
+            exchange=self.exchange,
+            review=self.review,
+            save=scratch_save,
+            source_check=lambda: None,
+            **kwargs,
+        )
+
+
+def guard_fixture(base):
+    root = base / "root"
+    root.mkdir()
+    audit = root / ".chief/runs/full-note-diagnostic-20261202"
+    audit.mkdir(parents=True)
+    freeze = root / "evaluation/m10/reviewable-draft/full-note-diagnostic-1"
+    freeze.mkdir(parents=True)
+    analysis = root / "evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis"
+    analysis.mkdir()
+    scripts = root / ".chief/private-scripts"
+    scripts.mkdir()
+
+    def put(path, data):
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(data)
+
+    source_files = {}
+    for rel in r.SOURCE_FILES:
+        data = (WORKTREE / rel).read_bytes()
+        put(root / rel, data)
+        put(freeze / "source" / rel, data)
+        source_files[rel] = r.digest(data)
+    for name in r.MIRRORS:
+        data = (DECLARATIONS / name).read_bytes()
+        for directory in (audit, freeze, analysis):
+            put(directory / name, data)
+    for name, mirror in r.SCRIPT_MIRRORS.items():
+        data = (HERE / name).read_bytes()
+        put(scripts / name, data)
+        put(analysis / mirror, data)
+    put(analysis / "README.md", b"Authored synthetic publication fixture.\n")
+    original = (WORKTREE / "evaluation/m10/v11/pairs.json").read_bytes()
+    put(root / "evaluation/m10/v11/pairs.json", original)
+    put(freeze / "original-inputs/pairs.json", original)
+    put(freeze / "show-request.json", h.SHOW)
+    for i, bundle in enumerate(BUNDLES):
+        for j, packet in enumerate(bundle.packets):
+            put(freeze / f"requests/{i * 3 + j + 1:02d}-{packet.kind}.json", packet.body)
+    auth = r.digest((audit / "authorization.json").read_bytes())
+    manifest = dict(
+        format="full-note-diagnostic-freeze-1",
+        files=r.inventory(freeze),
+        source_files=source_files,
+        base_commit=r.BASE,
+        source_commit=r.SOURCE,
+        authorization_sha256=auth,
+        proposal_sha256=r.PROPOSAL,
+        requests_sha256=r.REQUESTS,
+        snapshots_sha256=r.SNAPSHOTS,
+        schedule=r.SCHEDULE,
+        allowance=r.ALLOWANCE,
+        settings=r.SETTINGS,
+    )
+    put(freeze / "manifest.json", r.encode(manifest))
+    launch = dict(
+        format="full-note-diagnostic-launch-1",
+        root=str(root),
+        audit=str(audit),
+        freeze_dir=str(freeze),
+        analysis_dir=str(analysis),
+        manifest_sha256=r.digest((freeze / "manifest.json").read_bytes()),
+        authorization_sha256=auth,
+        proposal_sha256=r.PROPOSAL,
+        requests_sha256=r.REQUESTS,
+        snapshots_sha256=r.SNAPSHOTS,
+        source_files=source_files,
+        script_pins={name: r.digest((scripts / name).read_bytes()) for name in r.SCRIPT_MIRRORS},
+        analysis_pins=r.inventory(analysis),
+    )
+    put(analysis / "launch-declaration.json", r.encode(launch))
+    head = "f" * 40
+    launch["published_freeze_commit"] = head
+    put(audit / "launch.json", r.encode(launch))
+    committed = {
+        path.relative_to(root).as_posix(): path.read_bytes()
+        for path in root.rglob("*")
+        if path.is_file()
+    }
+
+    def git_call(root, *args):
+        return (head + "\n").encode()
+
+    def blobs(root, commit, rel):
+        return committed[rel]
+
+    return SimpleNamespace(
+        root=root,
+        audit=audit,
+        freeze=freeze,
+        analysis=analysis,
+        script_dir=scripts,
+        launch_path=audit / "launch.json",
+        git_call=git_call,
+        committed_call=blobs,
+    )
+
+
+class Checks(unittest.TestCase):
+    def test_fixed_chief_freeze_candidate_compatibility(self):
+        candidate = DECLARATIONS / "freeze-candidate"
+        manifest_raw = (candidate / "manifest.json").read_bytes()
+        self.assertEqual(
+            r.digest(manifest_raw),
+            "c18398063d2d3232a1c609319439c54c390d9a2fb4d2cf71eac95db7c5ef68e5",
+        )
+        manifest = r.loads(manifest_raw)
+        files = r.inventory(candidate)
+        files.pop("manifest.json")
+        self.assertEqual(files, manifest["files"])
+        self.assertEqual(len(files), 39)
+        self.assertEqual(set(manifest["source_files"]), r.SOURCE_FILES)
+        self.assertEqual(manifest["authorization_sha256"], r.AUTHORIZATION)
+        for key, expected in [
+            ("schedule", r.SCHEDULE),
+            ("allowance", r.ALLOWANCE),
+            ("settings", r.SETTINGS),
+        ]:
+            self.assertEqual(r.encode(manifest[key]), r.encode(expected))
+        result = r.rebuild(
+            API,
+            REQUEST_DATA,
+            r.loads((candidate / "snapshots.json").read_bytes()),
+            r.loads((candidate / "original-inputs/pairs.json").read_bytes()),
+            candidate,
+        )
+        self.assertEqual(len(result), 6)
+        self.assertEqual((candidate / "show-request.json").read_bytes(), h.SHOW)
+
+    def test_capture_exists_fault_preserves_primary_and_finalization_attempts(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            scenario = Scenario(Path(folder))
+            controller = scenario.controller()
+            controller.capture.mkdir()
+            primary = KeyboardInterrupt("authored original capture failure")
+
+            def loop():
+                raise primary
+
+            controller.loop = loop
+            original_exists = Path.exists
+
+            def exists(path):
+                if path == controller.capture:
+                    raise PermissionError("authored capture observation fault")
+                return original_exists(path)
+
+            with patch.object(Path, "exists", exists):
+                with self.assertRaises(KeyboardInterrupt) as seen:
+                    controller.run()
+            self.assertIs(seen.exception, primary)
+            self.assertIs(controller.primary, primary)
+            self.assertEqual(scenario.calls, [])
+            self.assertEqual(
+                set(r.inventory(controller.capture)),
+                {"final-state.json", "capture-manifest.json", "post-seal.json"},
+            )
+            self.assertTrue(
+                any(
+                    item["stage"] == "capture-observation" and item["type"] == "PermissionError"
+                    for item in controller.issues
+                )
+            )
+            self.assertFalse(controller.capture_complete)
+
+    def test_partial_claim_exists_fault_preserves_primary_and_independent_audits(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            audit = Path(folder)
+            primary = KeyboardInterrupt("authored original claim failure")
+            partial = False
+            original_exists = Path.exists
+
+            def save(path, data):
+                nonlocal partial
+                scratch_save(path, data)
+                if path.name == "execution-claim.json":
+                    partial = True
+                    raise primary
+
+            def exists(path):
+                if partial and path == audit / "execution-claim.json":
+                    raise PermissionError("authored partial-claim observation fault")
+                return original_exists(path)
+
+            with patch.object(Path, "exists", exists):
+                with self.assertRaises(KeyboardInterrupt) as seen:
+                    r.execute(0, clock=lambda: 0, audit=audit, save=save)
+            self.assertIs(seen.exception, primary)
+            self.assertEqual(
+                set(r.inventory(audit)),
+                {"execution-claim.json", "execution.json", "post-execution.json"},
+            )
+            post = r.loads((audit / "post-execution.json").read_bytes())
+            self.assertEqual(post["primary_error_type"], "KeyboardInterrupt")
+            self.assertFalse(post["capture_complete"])
+            self.assertTrue(
+                any(
+                    item["stage"] == "claim-observation" and item["type"] == "PermissionError"
+                    for item in post["issues"]
+                )
+            )
+
+    def test_sender_rejects_command_operands_and_malformed_metadata_before_send(self):
+        runner = str(HERE / "runner.py")
+        python = "/Users/matthewsumner/development/meeting-notes/.venv/bin/python"
+        good_argv = [python, "-B", runner, "--execute"]
+        malformed_argv = [
+            [python, "-c", "authored code", runner, "--execute"],
+            [python, "-m", "authored.module", runner, "--execute"],
+            [python, "-B", "/wrong/other.py", runner, "--execute"],
+            [python, "-B", runner, "data", "--execute"],
+            [python, "-B", runner, "--execute", "data"],
+            [python, "-X", "dev", "-B", runner, "--execute"],
+            [python, "-B", runner, "--execute", 0],
+            ["/wrong/python", "-B", runner, "--execute"],
+            [python, "-B", runner, "--guard"],
+            " ".join(good_argv),
+            None,
+            42,
+            {},
+            [],
+            [python, "-B", runner, False],
+        ]
+        cases = []
+        base = dict(
+            address="towned", parent="t9", state="live", foreground={"argv": good_argv}, status={}
+        )
+        for argv in malformed_argv:
+            cases.append({**base, "foreground": {"argv": argv}})
+        cases.extend(
+            [
+                None,
+                [],
+                42,
+                "metadata",
+                {**base, "foreground": None},
+                {**base, "foreground": []},
+                {**base, "status": "malformed"},
+                {**base, "status": []},
+                {**base, "status": {"app": False}},
+                {**base, "status": {"app": "codex"}},
+                {**base, "address": False},
+                {**base, "parent": False},
+                {**base, "state": False},
+            ]
+        )
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            path = Path(folder) / "review.json"
+            path.write_bytes(b'{"critical":false,"assessment":"Authored."}')
+            contract = SimpleNamespace(
+                verdict=r.verdict, absolute_dirs=r.absolute_dirs, loads=r.loads, guard=lambda: None
+            )
+            for obj in cases:
+                with self.subTest(metadata=obj):
+                    calls = []
+
+                    def run(argv, **kwargs):
+                        calls.append(argv)
+                        return SimpleNamespace(stdout=r.encode(obj))
+
+                    with patch.object(sender, "load_runner", return_value=contract):
+                        with self.assertRaises(ValueError):
+                            sender.send(path, "towned", run=run, caller="t9")
+                    self.assertFalse(any("send" in call for call in calls))
+            calls = []
+
+            def run(argv, **kwargs):
+                calls.append(argv)
+                return SimpleNamespace(stdout=r.encode(base))
+
+            with patch.object(sender, "load_runner", return_value=contract):
+                sender.send(path, "towned", run=run, caller="t9")
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(calls[-1][1:4], ["send", "--json", "towned"])
+
+    def test_rebuild_all_exact_bodies_and_runtime_closure(self):
+        self.assertEqual(len(BUNDLES), 6)
+        self.assertEqual(tuple(p.body_sha256 for b in BUNDLES for p in b.packets), h.CHAT_PINS)
+        self.assertEqual(len(r.SOURCE_FILES), 13)
+        self.assertEqual(len(r.RUNTIME), 9)
+        self.assertNotIn("prototypes.reviewable_draft.full_note_workflow", sys.modules)
+        self.assertIs(
+            API.g,
+            r.load_pure(WORKTREE, {rel: (WORKTREE / rel).read_bytes() for rel in r.SOURCE_FILES}).g,
+        )
+
+    def test_complete_authored_schedule_archives_and_reviews(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            scenario = Scenario(Path(folder))
+            controller = scenario.controller()
+            result = controller.run()
+            self.assertEqual(
+                (
+                    scenario.chats,
+                    result["metadata_attempts"],
+                    result["saved_reviews"],
+                    result["complete_notes"],
+                ),
+                (18, 108, 24, 6),
+            )
+            self.assertTrue(result["capture_complete"])
+            self.assertEqual(
+                len(API.store.Store(controller.capture / "note-archive").list_generations()), 6
+            )
+            for _, display in scenario.reviews:
+                self.assertNotIn("private authored thought", display)
+            order = [identifier for identifier, _ in scenario.reviews]
+            self.assertEqual(order[3], "case-01-full-note")
+            self.assertEqual(order[-1], "case-06-full-note")
+            seal = r.loads((controller.capture / "capture-manifest.json").read_bytes())
+            self.assertNotIn("capture-manifest.json", seal["files"])
+            self.assertNotIn("post-seal.json", seal["files"])
+            for rel, pin in seal["files"].items():
+                self.assertEqual(r.digest((controller.capture / rel).read_bytes()), pin)
+
+    def test_stop_at_each_generation_never_sends_next(self):
+        for stop in range(1, 19):
+            with self.subTest(stop=stop), tempfile.TemporaryDirectory(dir=HERE) as folder:
+                scenario = Scenario(Path(folder), stop=stop)
+                controller = scenario.controller()
+                with self.assertRaises(ValueError):
+                    controller.run()
+                self.assertEqual(scenario.chats, stop)
+                self.assertEqual(controller.slots[stop - 1]["status"], "censored")
+                self.assertTrue(all(row["status"] == "unsent" for row in controller.slots[stop:]))
+                self.assertEqual(controller.notes, (stop - 1) // 3)
+                self.assertFalse(controller.capture_complete)
+
+    def test_every_section_and_note_review_is_required_including_final(self):
+        for stop in range(1, 25):
+            with self.subTest(review=stop), tempfile.TemporaryDirectory(dir=HERE) as folder:
+                scenario = Scenario(
+                    Path(folder),
+                    review_stop=stop,
+                    review_raw=b'{"critical":true,"assessment":"Authored critical stop."}\n',
+                )
+                controller = scenario.controller()
+                with self.assertRaisesRegex(ValueError, "Critical"):
+                    controller.run()
+                expected = stop - (stop // 4)
+                self.assertEqual(scenario.chats, expected)
+                self.assertEqual(controller.reviews, stop)
+                self.assertFalse(controller.capture_complete)
+
+    def test_review_parse_missing_or_control_failure_stops(self):
+        invalid = [
+            b"",
+            b"{}",
+            b'{"critical":0,"assessment":"x"}',
+            b'{"critical":false,"assessment":" "}',
+            b'{"critical":false,"critical":true,"assessment":"x"}',
+            b'{"critical":false,"assessment":"x","extra":1}',
+            b"x" * 769,
+            b'{"critical":false,"assessment":"\\ud800"}',
+            b'{"critical":false,"assessment":"x\\n"}',
+            EOFError(),
+            TimeoutError(),
+            KeyboardInterrupt(),
+            SystemExit(2),
+            RuntimeError(),
+        ]
+        for payload in invalid:
+            with (
+                self.subTest(payload=type(payload).__name__),
+                tempfile.TemporaryDirectory(dir=HERE) as folder,
+            ):
+                scenario = Scenario(Path(folder), review_stop=1, review_raw=payload)
+                controller = scenario.controller()
+                with self.assertRaises(
+                    (
+                        ValueError,
+                        UnicodeError,
+                        EOFError,
+                        TimeoutError,
+                        RuntimeError,
+                        KeyboardInterrupt,
+                        SystemExit,
+                        OSError,
+                    )
+                ):
+                    controller.run()
+                self.assertEqual(scenario.chats, 1)
+                self.assertEqual(controller.reviews, 0)
+
+    def test_metadata_drift_stops_immediately_and_counts_attempt(self):
+        endpoints = ("/api/version", "/api/tags", "/api/show")
+        for endpoint in endpoints:
+
+            def fault(path, payload):
+                if path != endpoint:
+                    return payload
+                value = r.loads(payload)
+                if path.endswith("version"):
+                    value["version"] = "drift"
+                elif path.endswith("tags"):
+                    value["models"][0]["digest"] = "drift"
+                else:
+                    value["thinking"] = {"default": False, "values": [False, True]}
+                return r.encode(value)
+
+            with self.subTest(endpoint=endpoint), tempfile.TemporaryDirectory(dir=HERE) as folder:
+                scenario = Scenario(Path(folder), fault=fault)
+                controller = scenario.controller()
+                with self.assertRaises(ValueError):
+                    controller.run()
+                self.assertEqual(scenario.chats, 0)
+                self.assertEqual(controller.metadata_attempts, endpoints.index(endpoint) + 1)
+
+    def test_after_metadata_drift_stops_with_raw_available(self):
+        version_calls = 0
+
+        def fault(endpoint, payload):
+            nonlocal version_calls
+            if endpoint == "/api/version":
+                version_calls += 1
+                if version_calls == 2:
+                    return b'{"version":"drift"}'
+            return payload
+
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            scenario = Scenario(Path(folder), fault=fault)
+            controller = scenario.controller()
+            with self.assertRaises(ValueError):
+                controller.run()
+            self.assertEqual(scenario.chats, 1)
+            self.assertEqual(len(scenario.reviews), 0)
+            self.assertTrue(list(controller.capture.glob("*chat*/*raw")))
+
+    def test_counter_exhaustion_has_no_exchange(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            scenario = Scenario(Path(folder))
+            controller = scenario.controller()
+            controller.capture.mkdir()
+            for attr, endpoint, maximum in (
+                ("metadata_attempts", "/api/version", 108),
+                ("generation_attempts", "/api/chat", 18),
+            ):
+                setattr(controller, attr, maximum)
+                with self.assertRaises(ValueError):
+                    controller.call(controller.slots[0], "before", "GET", endpoint, None, None)
+                self.assertEqual(len(scenario.calls), 0)
+
+    def test_strict_raw_and_sole_source_decoder(self):
+        packet = BUNDLES[0].packets[0]
+        valid = raw("summary")
+        self.assertFalse(r.observe(valid)["censored"])
+        API.g.decode(packet, valid)
+        self.assertTrue(r.observe(raw("summary", reason="length"))["censored"])
+        invalid = [
+            valid[:-1],
+            b"",
+            b"\xff\n",
+            valid + valid,
+            valid.replace(b'"done": true', b'"done": 1'),
+            valid.replace(b'"model":', b'"model":"wrong","model":'),
+            valid.replace(b'"assistant"', b'"user"'),
+            raw("summary", eval_count=8193),
+            raw("summary", eval_count=True),
+            raw("summary", eval_duration=-1),
+            raw("summary", reason="error"),
+            valid.replace(b'"stop"', b"NaN"),
+            valid.replace(b'"stop"', b"1e999"),
+            raw("summary", content='{"items":[{"text":"\\ud800","sources":["T1"]}]}'),
+        ]
+        for payload in invalid:
+            with self.subTest(raw_hash=r.digest(payload)):
+                with self.assertRaises((ValueError, UnicodeError, TypeError)):
+                    r.observe(payload)
+                    API.g.decode(packet, payload)
+        self.assertEqual(r.observe(raw("summary", eval_count=0))["counters"], {"eval_count": 0})
+        self.assertEqual(r.observe(valid)["counters"], {})
+
+    def test_callback_reader_deadlines_eof_oversize_and_trailing(self):
+        good = b'{"critical":false,"assessment":"Authored."}\n'
+
+        class Pipe:
+            def __init__(self, data):
+                self.data = data
+
+            def select(self, a, b, c, timeout):
+                return ([0] if self.data else [], [], [])
+
+            def read(self, fd, count):
+                value = self.data[:count]
+                self.data = self.data[count:]
+                return value
+
+        pipe = Pipe(good)
+        self.assertEqual(
+            r.stdin_review(
+                "18-work",
+                "display",
+                1,
+                clock=lambda: 0,
+                select_call=pipe.select,
+                read=pipe.read,
+                output=io.StringIO(),
+            ),
+            good,
+        )
+        for payload in (good + b"x", b"x" * 769, b"bad\n", b"\n"):
+            pipe = Pipe(payload)
+            with self.assertRaises(ValueError):
+                r.stdin_review(
+                    "final",
+                    "display",
+                    1,
+                    clock=lambda: 0,
+                    select_call=pipe.select,
+                    read=pipe.read,
+                    output=io.StringIO(),
+                )
+        pipe = Pipe(b"")
+        with self.assertRaises(EOFError):
+            r.stdin_review(
+                "x",
+                "d",
+                1,
+                clock=lambda: 0,
+                select_call=lambda *a: ([0], [], []),
+                read=pipe.read,
+                output=io.StringIO(),
+            )
+        with self.assertRaises(TimeoutError):
+            r.stdin_review("x", "d", 1, clock=lambda: 1, output=io.StringIO())
+        with self.assertRaises(TimeoutError):
+            r.stdin_review(
+                "x",
+                "d",
+                1,
+                clock=lambda: 0,
+                select_call=lambda *a: ([], [], []),
+                output=io.StringIO(),
+            )
+        clock = Clock()
+        pipe = Pipe(good)
+
+        def late(fd, count):
+            clock.now = 1
+            return pipe.read(fd, count)
+
+        with self.assertRaises(TimeoutError):
+            r.stdin_review(
+                "x", "d", 1, clock=clock, select_call=pipe.select, read=late, output=io.StringIO()
+            )
+
+        class BadOut:
+            def write(self, text):
+                raise RuntimeError("stdout")
+
+        with self.assertRaises(RuntimeError):
+            r.stdin_review("x", "d", 1, output=BadOut())
+
+    def test_section_save_before_after_faults_never_continue(self):
+        for suffix in (
+            "-attempt.json",
+            "-accepted.json",
+            "-display.md",
+            "-review.raw",
+            "-review.json",
+        ):
+            for after in (False, True):
+                with (
+                    self.subTest(suffix=suffix, after=after),
+                    tempfile.TemporaryDirectory(dir=HERE) as folder,
+                ):
+                    scenario = Scenario(Path(folder))
+                    controller = scenario.controller()
+
+                    def fault(path, data):
+                        if path.name.endswith(suffix):
+                            if after:
+                                scratch_save(path, data)
+                            raise OSError("authored save failure")
+                        scratch_save(path, data)
+
+                    controller.save = fault
+                    with self.assertRaises(OSError):
+                        controller.run()
+                    self.assertLessEqual(scenario.chats, 1)
+                    self.assertFalse(controller.capture_complete)
+
+    def test_deadline_at_review_seal_and_post_seal(self):
+        for target in ("review", "final-state.json", "capture-manifest.json", "post-seal.json"):
+            with self.subTest(stage=target), tempfile.TemporaryDirectory(dir=HERE) as folder:
+                scenario = Scenario(Path(folder))
+                controller = scenario.controller()
+                if target == "review":
+
+                    def late(*args, **kwargs):
+                        scenario.clock.now = 7200
+                        return b'{"critical":false,"assessment":"Authored."}'
+
+                    controller.review = late
+                else:
+
+                    def late_save(path, data):
+                        scratch_save(path, data)
+                        if path.name == target:
+                            scenario.clock.now = 7200
+
+                    controller.save = late_save
+                with self.assertRaises(TimeoutError):
+                    controller.run()
+                self.assertFalse(controller.capture_complete)
+
+    def test_primary_preserved_through_all_seal_failures(self):
+        for error in (RuntimeError("first"), KeyboardInterrupt("first"), SystemExit(7)):
+            with (
+                self.subTest(error=type(error).__name__),
+                tempfile.TemporaryDirectory(dir=HERE) as folder,
+            ):
+                scenario = Scenario(Path(folder), review_stop=1, review_raw=error)
+                controller = scenario.controller()
+
+                def save(path, data):
+                    if path.name in ("final-state.json", "capture-manifest.json", "post-seal.json"):
+                        raise OSError("second")
+                    scratch_save(path, data)
+
+                controller.save = save
+                with self.assertRaises(type(error)) as seen:
+                    controller.run()
+                self.assertIs(seen.exception, error)
+
+    def test_once_claim_preflight_errors_and_audit_fault_preserve_primary(self):
+        for error in (RuntimeError("primary"), KeyboardInterrupt("primary"), SystemExit(9)):
+            for bad_audit in (False, True):
+                with (
+                    self.subTest(error=type(error).__name__, audit=bad_audit),
+                    tempfile.TemporaryDirectory(dir=HERE) as folder,
+                ):
+                    audit = Path(folder)
+
+                    def guard():
+                        raise error
+
+                    def save(path, data):
+                        if bad_audit and path.name == "execution.json":
+                            raise OSError("audit")
+                        scratch_save(path, data)
+
+                    with self.assertRaises(type(error)) as seen:
+                        r.execute(0, clock=lambda: 0, audit=audit, guard_fn=guard, save=save)
+                    self.assertIs(seen.exception, error)
+                    self.assertTrue((audit / "execution-claim.json").exists())
+                    before = r.inventory(audit, hidden=True)
+                    with self.assertRaises(ValueError):
+                        r.execute(0, clock=lambda: 0, audit=audit, guard_fn=guard, save=save)
+                    self.assertEqual(r.inventory(audit, hidden=True), before)
+
+    def test_losing_exclusive_claim_does_not_audit_another_entry(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            audit = Path(folder)
+
+            def raced(path, data):
+                path.write_bytes(b"Authored other entry claim")
+                raise FileExistsError("Another entry claimed first")
+
+            with self.assertRaises(FileExistsError):
+                r.execute(0, clock=lambda: 0, audit=audit, save=raced)
+            self.assertEqual(set(r.inventory(audit, hidden=True)), {"execution-claim.json"})
+
+    def test_partial_claim_is_consumed_and_audited(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            audit = Path(folder)
+
+            def save(path, data):
+                if path.name == "execution-claim.json":
+                    path.write_bytes(b"partial")
+                    raise OSError("partial claim")
+                scratch_save(path, data)
+
+            with self.assertRaises(OSError):
+                r.execute(0, clock=lambda: 0, audit=audit, save=save)
+            self.assertTrue((audit / "execution.json").exists())
+            with self.assertRaises(ValueError):
+                r.execute(0, clock=lambda: 0, audit=audit, save=save)
+
+    def test_execute_entry_fullcall_and_actual_postsaves_deadlines(self):
+        for target in ("entry", "fullcall", "execution.json", "post-execution.json"):
+            with self.subTest(target=target), tempfile.TemporaryDirectory(dir=HERE) as folder:
+                audit = Path(folder)
+                clock = Clock()
+                if target == "entry":
+                    clock.now = 7200
+                context = SimpleNamespace(scripts=HERE, requests=REQUEST_DATA)
+
+                class FakeController:
+                    capture_complete = True
+
+                    def __init__(self, *args, **kwargs):
+                        pass
+
+                    def run(self):
+                        if target == "fullcall":
+                            clock.now = 7200
+                        return {}
+
+                    def accounting(self):
+                        return {}
+
+                def save(path, data):
+                    scratch_save(path, data)
+                    if path.name == target:
+                        clock.now = 7200
+
+                with self.assertRaises(TimeoutError):
+                    r.execute(
+                        0,
+                        clock=clock,
+                        audit=audit,
+                        guard_fn=lambda: context,
+                        controller_factory=FakeController,
+                        save=save,
+                    )
+                self.assertTrue((audit / "execution-claim.json").exists())
+                self.assertTrue((audit / "execution.json").exists())
+
+    def test_owned_child_cleanup_preserves_all_primary_exceptions(self):
+        for error in (
+            RuntimeError("first"),
+            KeyboardInterrupt("first"),
+            SystemExit(4),
+            subprocess.TimeoutExpired("fake", 1),
+        ):
+            for failing in ("none", "kill", "reap", "close", "journal"):
+                with (
+                    self.subTest(primary=type(error).__name__, cleanup=failing),
+                    tempfile.TemporaryDirectory(dir=HERE) as folder,
+                ):
+
+                    class Child:
+                        waits = 0
+                        kills = 0
+
+                        def wait(self, timeout=None):
+                            self.waits += 1
+                            if self.waits == 1:
+                                raise error
+                            if failing == "reap":
+                                raise OSError("reap")
+                            return -9
+
+                        def kill(self):
+                            self.kills += 1
+                            if failing == "kill":
+                                raise OSError("kill")
+
+                    child = Child()
+
+                    class Stream(io.BytesIO):
+                        def close(self):
+                            super().close()
+                            if failing == "close":
+                                raise OSError("close")
+
+                    def journal(path, value):
+                        if failing == "journal":
+                            raise OSError("journal")
+                        h.save(path, value)
+
+                    with self.assertRaises(type(error)) as seen:
+                        h.exchange(
+                            "GET",
+                            "/api/version",
+                            None,
+                            Path(folder) / "exchange",
+                            10,
+                            None,
+                            spawn=lambda *a, **kw: child,
+                            clock=lambda: 0,
+                            opener=lambda path: Stream(),
+                            journal=journal,
+                        )
+                    self.assertIs(seen.exception, error)
+                    self.assertEqual(child.kills, 1)
+                    self.assertEqual(child.waits, 2)
+
+    def test_spawn_open_success_close_and_deadline_errors_are_fatal(self):
+        for stage in ("open", "spawn", "close", "journal", "deadline"):
+            with self.subTest(stage=stage), tempfile.TemporaryDirectory(dir=HERE) as folder:
+
+                class Child:
+                    def wait(self, timeout=None):
+                        return 0
+
+                    def kill(self):
+                        pass
+
+                class Stream(io.BytesIO):
+                    def close(self):
+                        super().close()
+                        if stage == "close":
+                            raise OSError("close")
+
+                def opener(path):
+                    if stage == "open":
+                        raise OSError("open")
+                    return Stream()
+
+                def spawn(*args, **kwargs):
+                    if stage == "spawn":
+                        raise RuntimeError("spawn")
+                    return Child()
+
+                def journal(*args):
+                    if stage == "journal":
+                        raise OSError("journal")
+
+                with self.assertRaises(
+                    (
+                        ValueError,
+                        UnicodeError,
+                        EOFError,
+                        TimeoutError,
+                        RuntimeError,
+                        KeyboardInterrupt,
+                        SystemExit,
+                        OSError,
+                    )
+                ):
+                    h.exchange(
+                        "GET",
+                        "/api/version",
+                        None,
+                        Path(folder) / "x",
+                        0 if stage == "deadline" else 10,
+                        None,
+                        spawn=spawn,
+                        clock=lambda: 0,
+                        opener=opener,
+                        journal=journal,
+                    )
+
+    def test_capture_authored_partial_and_connection_close_preserve_interrupt(self):
+        for primary in (
+            RuntimeError("first"),
+            KeyboardInterrupt("first"),
+            SystemExit(8),
+            __import__("http.client", fromlist=["IncompleteRead"]).IncompleteRead(b"partial"),
+        ):
+            with (
+                self.subTest(primary=type(primary).__name__),
+                tempfile.TemporaryDirectory(dir=HERE) as folder,
+            ):
+
+                class Response:
+                    status = 200
+                    length = None
+
+                    def getheaders(self):
+                        return []
+
+                    def read1(self, size):
+                        raise primary
+
+                class Connection:
+                    def request(self, *a):
+                        pass
+
+                    def getresponse(self):
+                        return Response()
+
+                    def close(self):
+                        raise OSError("secondary close")
+
+                with self.assertRaises(type(primary)) as seen:
+                    h.capture(
+                        "GET",
+                        "/api/version",
+                        None,
+                        Path(folder),
+                        10,
+                        None,
+                        connect=lambda *a, **kw: Connection(),
+                        clock=lambda: 0,
+                    )
+                self.assertIs(seen.exception, primary)
+                if hasattr(primary, "partial"):
+                    self.assertEqual((Path(folder) / "body.raw").read_bytes(), b"partial")
+
+    def test_helper_wire_restrictions(self):
+        for method, endpoint, body, pin in [
+            ("GET", "/api/ps", None, None),
+            ("POST", "/api/chat", b"{}", r.digest(b"{}")),
+            ("GET", "/api/version", b"{}", None),
+            ("POST", "/api/show", b"{}", r.digest(b"{}")),
+        ]:
+            with self.assertRaises(ValueError):
+                h.validate(method, endpoint, body, pin)
+        for bundle in BUNDLES:
+            for packet in bundle.packets:
+                h.validate("POST", "/api/chat", packet.body, packet.body_sha256)
+
+    def test_sender_json_line_bound_and_no_unverified_send(self):
+        good = b'{"critical":false,"assessment":"Authored \\u00e9."}'
+        self.assertLess(len(sender.canonical(good).encode()), 768)
+        for value in (
+            b"{}",
+            b"NaN",
+            b'{"critical":false,"assessment":"x","assessment":"y"}',
+            b"x" * 769,
+        ):
+            with self.assertRaises(ValueError):
+                sender.canonical(value)
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            path = Path(folder) / "review.json"
+            path.write_bytes(good)
+            calls = []
+
+            def run(argv, **kwargs):
+                calls.append(argv)
+                return SimpleNamespace(
+                    stdout=r.encode(dict(address="tbad", state="live", parent="t9"))
+                )
+
+            with self.assertRaises(ValueError):
+                sender.send(path, "t5x", run=run, caller="t9")
+            self.assertEqual(len(calls), 1)
+            self.assertNotIn("send", calls[0])
+            with self.assertRaises(ValueError):
+                sender.send(path, "t9", run=run, caller="t9")
+            with self.assertRaises(ValueError):
+                sender.send(path, "arbitrary", run=run, caller="t9")
+            path.write_bytes(b'{"critical":false,"assessment":"\\ud800"}')
+            calls.clear()
+            with self.assertRaises(UnicodeError):
+                sender.send(path, "t5x", run=run, caller="t9")
+            self.assertEqual(calls, [])
+
+    def test_archive_previous_complete_edited_and_new_incomplete_preserved(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            store = API.store.Store(Path(folder))
+            bundle = BUNDLES[0]
+
+            def note(generation):
+                b = API.g.prepare(bundle.snapshot, generation)
+                outcomes = [API.g.decode(p, raw(p.kind)).outcome for p in b.packets]
+                return API.full.assemble(b.snapshot, b.generation_id, *outcomes)
+
+            first = note("authored/first")
+            saved = store.save(first)
+            edited = saved.path / "note.md"
+            self.assertTrue(edited.exists())
+            edited.write_bytes(b"Authored manual edit\n")
+            record_before = r.inventory(saved.path, hidden=True)
+            second = note("authored/second")
+            store.save(second)
+            self.assertTrue(store.load(first.generation_id).markdown_changed)
+            self.assertEqual(r.inventory(saved.path, hidden=True), record_before)
+            with self.assertRaises(FileExistsError):
+                store.save(first)
+
+    def test_path_symlink_hidden_traversal_and_source_origin_guards(self):
+        for name in ("../x", ".hidden", "x/../y", "/absolute", "x//y", "x/./y", "x\\y"):
+            with self.assertRaises(ValueError):
+                r.relative(name)
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            root = Path(folder)
+            (root / "good").write_bytes(b"authored")
+            (root / "bad").symlink_to(root / "good")
+            with self.assertRaises(ValueError):
+                r.safe_file(root, "bad")
+            with self.assertRaises(ValueError):
+                r.inventory(root)
+        with patch.object(API.g, "MODEL", "changed"):
+            with self.assertRaises(ValueError):
+                r.load_pure(
+                    WORKTREE, {rel: (WORKTREE / rel).read_bytes() for rel in r.SOURCE_FILES}
+                )
+        changed = {rel: (WORKTREE / rel).read_bytes() for rel in r.SOURCE_FILES}
+        changed[r.RUNTIME[0]] += b"\n"
+        with self.assertRaises(ValueError):
+            r.load_pure(WORKTREE, changed)
+
+    def test_actual_incomplete_archive_preserves_prior_edited_note(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            store = API.store.Store(Path(folder))
+            bundle = BUNDLES[0]
+            accepted = [API.g.decode(p, raw(p.kind)).outcome for p in bundle.packets]
+            first = API.full.assemble(bundle.snapshot, bundle.generation_id, *accepted)
+            saved = store.save(first)
+            edited = saved.path / "note.md"
+            edited.write_bytes(b"Authored edit\n")
+            before = r.inventory(saved.path, hidden=True)
+            next_bundle = API.g.prepare(bundle.snapshot, "authored/incomplete")
+            unavailable = API.full.unavailable(
+                next_bundle.snapshot, next_bundle.generation_id, "summary", ("T1",)
+            )
+            decision = API.g.decode(next_bundle.packets[1], raw("decisions")).outcome
+            work = API.g.decode(next_bundle.packets[2], raw("work")).outcome
+            second = API.full.assemble(
+                next_bundle.snapshot, next_bundle.generation_id, unavailable, decision, work
+            )
+            self.assertTrue(second.incomplete)
+            store.save(second)
+            self.assertEqual(r.inventory(saved.path, hidden=True), before)
+            self.assertEqual(len(store.list_generations()), 2)
+
+    def test_sender_accepts_only_owned_actual_runner_and_pinned_guard(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            path = Path(folder) / "review.json"
+            path.write_bytes(b'{"critical":false,"assessment":"Authored."}')
+            calls = []
+
+            def run(argv, **kwargs):
+                calls.append(argv)
+                if "get" in argv:
+                    return SimpleNamespace(
+                        stdout=r.encode(
+                            dict(
+                                address="towned",
+                                state="live",
+                                parent="t9",
+                                foreground={
+                                    "argv": [
+                                        sender.PYTHON,
+                                        "-B",
+                                        str(HERE / "runner.py"),
+                                        "--execute",
+                                    ]
+                                },
+                                status={},
+                            )
+                        )
+                    )
+                return SimpleNamespace(stdout=b"authored send acknowledgement")
+
+            contract = SimpleNamespace(
+                verdict=r.verdict, absolute_dirs=r.absolute_dirs, loads=r.loads, guard=lambda: None
+            )
+            with patch.object(sender, "load_runner", return_value=contract):
+                sender.send(path, "towned", run=run, caller="t9")
+            self.assertEqual(len(calls), 2)
+            self.assertEqual(calls[-1][1:3], ["send", "--json"])
+            self.assertEqual(calls[-1][3], "towned")
+            contract.guard = lambda: (_ for _ in ()).throw(ValueError("publication drift"))
+            calls.clear()
+            with patch.object(sender, "load_runner", return_value=contract):
+                with self.assertRaises(ValueError):
+                    sender.send(path, "towned", run=run, caller="t9")
+            self.assertEqual(len(calls), 1)
+
+    def test_seal_is_attempted_after_final_state_save_failure(self):
+        with tempfile.TemporaryDirectory(dir=HERE) as folder:
+            scenario = Scenario(Path(folder))
+            controller = scenario.controller()
+
+            def save(path, data):
+                if path.name == "final-state.json":
+                    raise OSError("authored state failure")
+                scratch_save(path, data)
+
+            controller.save = save
+            with self.assertRaises(OSError):
+                controller.run()
+            manifest = r.loads((controller.capture / "capture-manifest.json").read_bytes())
+            self.assertFalse(manifest["accounting"]["capture_complete"])
+            self.assertTrue((controller.capture / "post-seal.json").exists())
+
+    def test_full_publication_guard_read_only_and_all_drift_boundaries(self):
+        modes = (
+            "good",
+            "head",
+            "tracking",
+            "source",
+            "source-symlink",
+            "frozen",
+            "hidden",
+            "extra",
+            "manifest",
+            "identity",
+            "authorization",
+            "declaration",
+            "script",
+            "request",
+            "show",
+            "analysis",
+            "blob",
+        )
+        for mode in modes:
+            with self.subTest(mode=mode), tempfile.TemporaryDirectory(dir=HERE) as folder:
+                fixture = guard_fixture(Path(folder))
+                args = vars(fixture).copy()
+                if mode in ("head", "tracking"):
+                    args["git_call"] = lambda root, *cmd: (
+                        ("e" * 40 + "\n")
+                        if mode == "head" or cmd[-1].startswith("refs/")
+                        else "f" * 40 + "\n"
+                    ).encode()
+                elif mode == "source":
+                    (fixture.root / r.RUNTIME[0]).write_bytes(b"drift")
+                elif mode == "source-symlink":
+                    path = fixture.root / r.RUNTIME[0]
+                    path.unlink()
+                    path.symlink_to(fixture.freeze / "source" / r.RUNTIME[0])
+                elif mode == "frozen":
+                    (fixture.freeze / "authorization.json").write_bytes(b"drift")
+                elif mode in ("hidden", "extra"):
+                    (fixture.freeze / (".hidden" if mode == "hidden" else "extra")).write_bytes(
+                        b"extra"
+                    )
+                elif mode == "manifest":
+                    (fixture.freeze / "manifest.json").write_bytes(b"{}")
+                elif mode in ("identity", "authorization"):
+                    (
+                        fixture.audit
+                        / (
+                            "identity-reference.json"
+                            if mode == "identity"
+                            else "authorization.json"
+                        )
+                    ).write_bytes(b"{}")
+                elif mode == "declaration":
+                    (fixture.analysis / "launch-declaration.json").write_bytes(b"{}")
+                elif mode == "script":
+                    (fixture.script_dir / "http_capture.py").write_bytes(b"drift")
+                elif mode == "request":
+                    (fixture.freeze / "requests/01-summary.json").write_bytes(b"drift")
+                elif mode == "show":
+                    (fixture.freeze / "show-request.json").write_bytes(b"{}")
+                elif mode == "analysis":
+                    (fixture.analysis / "README.md").write_bytes(b"drift")
+                elif mode == "blob":
+                    args["committed_call"] = lambda *args: b"drift"
+                before = r.inventory(fixture.audit, hidden=True)
+                with patch.object(r, "load_pure", return_value=API):
+                    if mode == "good":
+                        context = r.guard(**args)
+                        self.assertEqual(len(context.bundles), 6)
+                    else:
+                        with self.assertRaises((ValueError, FileNotFoundError)):
+                            r.guard(**args)
+                self.assertEqual(before, r.inventory(fixture.audit, hidden=True))
+                self.assertFalse((fixture.audit / "execution-claim.json").exists())
+
+    def test_unpinned_project_import_and_origin_are_refused(self):
+        files = {rel: (WORKTREE / rel).read_bytes() for rel in r.SOURCE_FILES}
+        with patch.dict(
+            sys.modules, {"prototypes.reviewable_draft.historical_runner": SimpleNamespace()}
+        ):
+            with self.assertRaises(ValueError):
+                r.load_pure(WORKTREE, files)
+        with patch.object(API.g, "__file__", "/wrong/source.py"):
+            with self.assertRaises(ValueError):
+                r.load_pure(WORKTREE, files)
+        with patch.object(API.g.__spec__, "origin", "/wrong/source.py"):
+            with self.assertRaises(ValueError):
+                r.load_pure(WORKTREE, files)
+
+    def test_import_is_inert_and_optimizer_precedes_project_import(self):
+        # Authored child code imports the private module with a scratch audit destination.
+        for optimized in (False, True):
+            with tempfile.TemporaryDirectory(dir=HERE) as folder:
+                code = """import importlib.util
+import sys
+from pathlib import Path
+p = Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location("private_runner", p)
+m = importlib.util.module_from_spec(spec)
+exec(compile(p.read_bytes(), str(p), "exec"), m.__dict__)
+def no_project():
+    m.need(not any(n == "prototypes" or n.startswith("prototypes.") for n in sys.modules),
+           "Project import occurred")
+no_project()
+if sys.flags.optimize:
+    try:
+        def forbidden_guard():
+            raise RuntimeError("Project guard called")
+        m.execute(0, clock=lambda: 0, audit=Path(sys.argv[2]), guard_fn=forbidden_guard)
+    except ValueError as error:
+        m.need("Optimized" in str(error), "Wrong preflight failure")
+    else:
+        raise RuntimeError("Optimizer not rejected")
+    m.need((Path(sys.argv[2]) / "execution.json").exists(), "Missing audit")
+no_project()
+"""
+                result = subprocess.run(
+                    [
+                        sys.executable,
+                        "-I",
+                        "-B",
+                        *(["-O"] if optimized else []),
+                        "-c",
+                        code,
+                        str(HERE / "runner.py"),
+                        folder,
+                    ],
+                    capture_output=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr.decode())
+
+
+def main():
+    initialize()
+    suite = unittest.defaultTestLoader.loadTestsFromTestCase(Checks)
+    result = unittest.TextTestRunner(verbosity=2).run(suite)
+    print(
+        json.dumps(
+            dict(
+                tests=result.testsRun,
+                failures=len(result.failures),
+                errors=len(result.errors),
+                subchecks="all stop positions and fault matrices",
+                live_http_calls=0,
+                model_calls=0,
+            )
+        )
+    )
+    return 0 if result.wasSuccessful() else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

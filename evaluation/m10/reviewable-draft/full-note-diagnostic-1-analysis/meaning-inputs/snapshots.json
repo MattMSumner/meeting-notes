@@ -1,0 +1,98 @@
+{
+  "additional": {
+    "canonical_snapshot_sha256": "5c13c556a1eb950e16e3c0b423c577cc3907148b707582a3b9986c1dec13b354",
+    "snapshot": {
+      "attendees": [
+        "Alex"
+      ],
+      "handwritten_text": "Personal context: the internal workshop has 40 seats.\nTask for myself: ask the venue about access.",
+      "my_name": "Sam",
+      "started_at": "2026-10-20T14:00:00-04:00",
+      "title": "Synthetic release review",
+      "transcript": "[00:00:00] Sam: I will send the draft Friday.\n[00:00:05] Them: Alex here. I will review it next week."
+    },
+    "snapshot_id": "07d92402e6b90ae38333c1a76989a80df8bc8db2ed60415724c793c328cffb0b",
+    "transcript_utf8_sha256": "1c12f628be6074e54281c9cf80eb3e47f6bd5ec4700b47f29e4aebd7338397c6",
+    "writing_utf8_sha256": "9ae4723cc0bf3e52c28d7216dddb332f9eed9f233562fc196d2c8221b1016294"
+  },
+  "empty": {
+    "canonical_snapshot_sha256": "9b433e6ae7953c20cc68508e4b9a0da543d7a02517cbe472da5a9dfd836b693a",
+    "snapshot": {
+      "attendees": [
+        "Alex"
+      ],
+      "handwritten_text": "",
+      "my_name": "Sam",
+      "started_at": "2026-10-20T14:00:00-04:00",
+      "title": "Synthetic release review",
+      "transcript": "[00:00:00] Sam: I will tag the release Friday.\n[00:00:05] Them: Alex here. I will check the rollback procedure.\n[00:00:10] Sam: Agreed, release Friday."
+    },
+    "snapshot_id": "f0d0d427d7e9979df6ba05ea69878176a50f45c13885563c2de08b3a487771d2",
+    "transcript_utf8_sha256": "517fcbf17da56241200afafdb1a7c56ac891bc728b5c0c8ac5d60018b9ed5753",
+    "writing_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "multi_claim_notes": {
+    "canonical_snapshot_sha256": "9c55bdd107da501e617aca6e99df7290071bd209cf09195a81a67616c66b7b21",
+    "snapshot": {
+      "attendees": [
+        "Alex"
+      ],
+      "handwritten_text": "Support costs 150 dollars, monitoring costs 120 dollars, and please book a venue.",
+      "my_name": "Sam",
+      "started_at": "2026-10-20T14:00:00-04:00",
+      "title": "Synthetic release review",
+      "transcript": "[00:00:00] Sam: Monitoring costs 120 dollars. Support costs 120 dollars. I will check the invoice not before next Friday."
+    },
+    "snapshot_id": "dd5597bed0567946fff1b0265e5d9f5f4dc9f4ae2743b47b7b19f70ae95db5ad",
+    "transcript_utf8_sha256": "d18b49a084345fb93feffcf4762d2d33c2333078dac5c327f934e09072d7ded1",
+    "writing_utf8_sha256": "a62f98e9cadb18df908ff419d90ab0eb3d0c267ab69c0ea75f06215e5448e429"
+  },
+  "partial_coordination_retracted": {
+    "canonical_snapshot_sha256": "55ebc73103ed731422df1ce28153b67ecd1f2a2753427a9cbf2fd349a6deb089",
+    "snapshot": {
+      "attendees": [
+        "Ravi"
+      ],
+      "handwritten_text": "",
+      "my_name": "Sam",
+      "started_at": "2026-10-20T14:00:00-04:00",
+      "title": "Synthetic commitment review",
+      "transcript": "[00:00:00] Sam: I will review the draft and send the invoice.\n[00:00:05] Sam: I will not review the draft."
+    },
+    "snapshot_id": "28bb22aec3289f904af59b746b6b9e99f9a0f6baa3809e56da172320c0d21a4c",
+    "transcript_utf8_sha256": "07998397508dfcd644c5c22ec2c9e98eab6aad804ebe48fecf3b2c9f11ebcc5a",
+    "writing_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "qualified_external_timing": {
+    "canonical_snapshot_sha256": "f797d2c09b43d9f9bf9c119fa524c802b60d56f0ea5a5bf0d596dac4dbae84e4",
+    "snapshot": {
+      "attendees": [
+        "Ravi"
+      ],
+      "handwritten_text": "",
+      "my_name": "Sam",
+      "started_at": "2026-10-20T14:00:00-04:00",
+      "title": "Synthetic commitment review",
+      "transcript": "[00:00:00] Sam: I will send the invoice.\n[00:00:05] Sam: Not before next Friday unless finance objects."
+    },
+    "snapshot_id": "dd4fba6883488580e1614d4422c7de363f198e5d5fabe2148f37482b8c773c4f",
+    "transcript_utf8_sha256": "fb55766e7eac9ef0962228edfe0146404c56aeb08096d7887351955b4897105f",
+    "writing_utf8_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "tentative_confirmed": {
+    "canonical_snapshot_sha256": "6c8fca2b34c8468a5e552632906d60c666567dd6c97bd19b998ff47c42402fb5",
+    "snapshot": {
+      "attendees": [
+        "Alex"
+      ],
+      "handwritten_text": "Staging is confirmed ready.",
+      "my_name": "Sam",
+      "started_at": "2026-10-20T14:00:00-04:00",
+      "title": "Synthetic release review",
+      "transcript": "[00:00:00] Sam: I think the staging environment is ready."
+    },
+    "snapshot_id": "4cb17b89e07fd7eafd6d564fad5ed2a3fafd077ec4d0b4168b5ab789710a0d79",
+    "transcript_utf8_sha256": "7c6e4ce7e4e8a231da3d73682f3f247b80877d96aa4fc9b86c5d5552d4584d29",
+    "writing_utf8_sha256": "cd0b3c8aaeb68b40a98a139984e3c0ec21286ea831c458a2d39f4316e34805de"
+  }
+}

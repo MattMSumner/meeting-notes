@@ -1,0 +1,83 @@
+{
+  "additional_live_calls": 0,
+  "complete_identity_sets": 4,
+  "exact_before_after_order": true,
+  "fixed_historical_identity_matches": true,
+  "format": "full-note-raw-metadata-binding-proof-1",
+  "generation_journals": 2,
+  "metadata_exchanges": 12,
+  "rows": [
+    {
+      "endpoint": "/api/version",
+      "phase": "before",
+      "raw_sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6",
+      "slot": 1
+    },
+    {
+      "endpoint": "/api/tags",
+      "phase": "before",
+      "raw_sha256": "d031ca2c0a43e7cc66b034ddc9a14783a8696af3766970396833283b6abf9ce8",
+      "slot": 1
+    },
+    {
+      "endpoint": "/api/show",
+      "phase": "before",
+      "raw_sha256": "e95cc8a8dec4102a1c5b2e3c2190657796e5003fdf4df15157e19b85332e7fd8",
+      "slot": 1
+    },
+    {
+      "endpoint": "/api/version",
+      "phase": "after",
+      "raw_sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6",
+      "slot": 1
+    },
+    {
+      "endpoint": "/api/tags",
+      "phase": "after",
+      "raw_sha256": "d031ca2c0a43e7cc66b034ddc9a14783a8696af3766970396833283b6abf9ce8",
+      "slot": 1
+    },
+    {
+      "endpoint": "/api/show",
+      "phase": "after",
+      "raw_sha256": "e95cc8a8dec4102a1c5b2e3c2190657796e5003fdf4df15157e19b85332e7fd8",
+      "slot": 1
+    },
+    {
+      "endpoint": "/api/version",
+      "phase": "before",
+      "raw_sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6",
+      "slot": 2
+    },
+    {
+      "endpoint": "/api/tags",
+      "phase": "before",
+      "raw_sha256": "d031ca2c0a43e7cc66b034ddc9a14783a8696af3766970396833283b6abf9ce8",
+      "slot": 2
+    },
+    {
+      "endpoint": "/api/show",
+      "phase": "before",
+      "raw_sha256": "e95cc8a8dec4102a1c5b2e3c2190657796e5003fdf4df15157e19b85332e7fd8",
+      "slot": 2
+    },
+    {
+      "endpoint": "/api/version",
+      "phase": "after",
+      "raw_sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6",
+      "slot": 2
+    },
+    {
+      "endpoint": "/api/tags",
+      "phase": "after",
+      "raw_sha256": "d031ca2c0a43e7cc66b034ddc9a14783a8696af3766970396833283b6abf9ce8",
+      "slot": 2
+    },
+    {
+      "endpoint": "/api/show",
+      "phase": "after",
+      "raw_sha256": "e95cc8a8dec4102a1c5b2e3c2190657796e5003fdf4df15157e19b85332e7fd8",
+      "slot": 2
+    }
+  ]
+}

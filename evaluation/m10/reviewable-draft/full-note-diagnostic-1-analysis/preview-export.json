@@ -1,0 +1,28 @@
+{
+  "actual_section_displays": 2,
+  "app_or_vault_modified": false,
+  "authored_replacements": 0,
+  "byte_exact_bundle_copies": 14,
+  "complete_notes": 0,
+  "file_count": 16,
+  "files": {
+    "index.md": "b8b9623c37837639b687f868be4b6ddf1b88380a1cc000870ad71948eba1865c",
+    "inputs/actual-sections/01-summary-display.md": "7225a55dce7ce1d6112aee42fa491153956af860ee6de42b03bf8a9b0c813cde",
+    "inputs/actual-sections/01-summary-outcome.json": "41fa7e349dafc50a156ad1f792d7254d093b3e580dcf803a0f478034da836063",
+    "inputs/actual-sections/02-decisions-display.md": "58c1fe94776348ff0d112070e81387932432a412964189adf501d578d53b84af",
+    "inputs/actual-sections/02-decisions-outcome.json": "6975c167e691568c767b791ce5f351199f56a7126ca877628de04a8b2e9bed56",
+    "inputs/complete-original-sources/additional.md": "7cfd82cc04482b75f475ffd05b5269fee6212f589cc7cea311c17f2e2dc2aeba",
+    "inputs/complete-original-sources/empty.md": "c7d91703e56f69301afb3d3f571a1fd8a88a827a1089e50d9f740e323d0246ca",
+    "inputs/complete-original-sources/multi_claim_notes.md": "6c58296ba97998ee4802946fad0b132f73fc8b7da8827973a62e034725dfec4d",
+    "inputs/complete-original-sources/partial_coordination_retracted.md": "f10901f8615d534a609648c8273a0b5692d91a8712f3af6539152cd25949151c",
+    "inputs/complete-original-sources/qualified_external_timing.md": "6da1c65c21295dd81ea7b32a9deb8268f13103ffc7f502b266e3c9c06f6f0c9d",
+    "inputs/complete-original-sources/tentative_confirmed.md": "2b3b8f9171af78e886ba21e0b852d5ea5d02337592e5b3466534a2b66ec12675",
+    "inputs/criteria.json": "2a9b74449ba7b5bad0549d02e7830bfec0abba83320bab3caedb38b26af79d12",
+    "inputs/index.json": "135fd30327bb089a0de9d5791548f4bf6ffcf4ac4ac0d30babdc6baf8a4ab737",
+    "inputs/manifest.json": "0bc0bb52a61f50e5068dec305d70f0b891ecf355e28ebc9992c6c793063842af",
+    "inputs/snapshots.json": "8f03c2506f93bd1c1d76ed86050815ac5f987f1ba58d64f34de4bc568a8a9848",
+    "preview-manifest.json": "adff8ed4079f3a229ee3ecbbae3103c5996094eb122a9fb9017d369d7f0ed13a"
+  },
+  "format": "actual-partial-preview-export-proof-1",
+  "owner_usefulness": "PENDING"
+}

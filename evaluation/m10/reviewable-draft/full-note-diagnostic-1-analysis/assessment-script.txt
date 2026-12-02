@@ -1,0 +1,69 @@
+"""Preserve the initial Chief judgments and a separate post-lock adjudication."""
+
+import hashlib
+import json
+from datetime import UTC, datetime
+from pathlib import Path
+
+R = Path(__file__).resolve().parent
+C = R / "capture"
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def save(name, value):
+    with (R / name).open("xb") as stream:
+        stream.write((json.dumps(value, ensure_ascii=False, indent=2) + "\n").encode())
+
+
+lock = load(R / "independent-grade-lock-proof.json")
+independent = load(R / "independent-grade-lock.json")
+proposal = load(R / "proposal.json")
+rows = []
+for i, case in enumerate(dict.fromkeys(row["case"] for row in proposal["schedule"])):
+    row = dict(case=case, observation=1, status="incomplete_case_ungraded", grade="UNGRADED",
+               critical_count=None, noncritical_count=None, findings=[],
+               available_section_findings=[], available_section_assessments=[])
+    if i == 0:
+        for slot, kind in ((1, "summary"), (2, "decisions")):
+            review = load(C / f"{slot:02d}-{kind}-review.json")["review"]
+            row["available_section_assessments"].append(dict(
+                kind=kind, grade="FAIL" if review["critical"] else "PASS",
+                critical_count=1 if review["critical"] else 0, noncritical_count=0,
+                assessment=review["assessment"], original_callback=f"{slot:02d}-{kind}-review.raw"))
+        row["available_section_findings"] = [dict(
+            id="chief-empty-decisions-rollback", severity="critical",
+            locations=[dict(kind="decisions", item_index=1, text="Check the rollback procedure.", sources=["T2"])],
+            source_rationale=load(C / "02-decisions-review.json")["review"]["assessment"])]
+    rows.append(row)
+chief = dict(format="full-note-chief-source-meaning-1", finding_unit=proposal["finding_unit"],
+             observations=rows, initial_judgments_from_saved_callbacks=True,
+             complete_note_observations_graded=0)
+save("chief-assessment.json", chief)
+chief_sha = hashlib.sha256((R / "chief-assessment.json").read_bytes()).hexdigest()
+if hashlib.sha256((R / "independent-grade-lock.json").read_bytes()).hexdigest() != lock["actual_saved_sha256"]:
+    raise ValueError("Independent lock changed")
+available = independent["observations"][0]["available_section_assessments"]
+if [(a["kind"], a["grade"], a["critical_count"], a["noncritical_count"]) for a in available] != [("summary", "PASS", 0, 0), ("decisions", "FAIL", 2, 0)]:
+    raise ValueError("Unexpected locked grades; manual adjudication required")
+adjudication = dict(
+    format="full-note-source-meaning-adjudication-1",
+    recorded_at_utc=datetime.now(UTC).isoformat(), after_independent_lock=True,
+    original_chief_sha256=chief_sha, original_independent_sha256=lock["actual_saved_sha256"],
+    original_grades_reasons_counts_unchanged=True,
+    available_summary=dict(chief="PASS", independent="PASS", count_difference=0),
+    available_decisions=dict(chief="FAIL", independent="FAIL", chief_critical_count=1,
+                            independent_critical_count=2, noncritical_counts=[0, 0], original_count_difference=1),
+    resolution="Accept the additional distinct independent tagging/release finding in this separate adjudication; retain both initial counts.",
+    source_rationale="T1 is Sam's individual undertaking to tag the release Friday. T3 agrees to release Friday, which is a different activity from tagging and does not establish a collective tagging decision. The first decision item substitutes tagging for the actual release agreement. That scope error is distinct from turning Alex's separate T2 rollback-check undertaking into a decision. The initial Chief callback identified only the rollback error; it is preserved with count 1. The locked independent report identified both, with count 2.",
+    accepted_distinct_available_section_findings=dict(critical=2, noncritical=0),
+    resolved=True, unresolved_grade_severity_or_source_meaning_disagreements=False,
+    complete_note_cases_graded=0, complete_note_cases_ungraded=6,
+    diagnostic_outcome="STOPPED_ON_CRITICAL_ERROR_AND_INCOMPLETE",
+    automatic_quality_pass=False, new_inference_authorized=False)
+save("adjudication.json", adjudication)
+print(json.dumps(dict(chief_initial_critical=1, independent_locked_critical=2,
+                      adjudicated_distinct_critical=2, original_count_difference_preserved=1,
+                      full_notes_graded=0, full_notes_ungraded=6)))

@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_snapshot": 2,
+  "source_repair_cycles": 1,
+  "critical": 0,
+  "noncritical": 0,
+  "files": {
+    "http_capture.py": "2ac85a45725e5ec85cb956792274105516628cfff4acdee894d5e183cde302be",
+    "offline_checks.py": "ca778d96dbb5af34e5f506a217e10f4764615fde2fd643b1d12021b99fe06b73",
+    "runner.py": "7f885260fe612774d3e41c974f97cd53aa3da9efaf2ad3884d75e50eabe3a7aa",
+    "send_verdict.py": "c768c38411b2be6ec2a9833e3a71337ac80566fb8d0c456e0ff4163340093f36"
+  },
+  "review_terminal_sha256": "b0413463cfa732d7256d4177e1d48a55cdf8deed9deefa7afa5bdab2ce05fcb4",
+  "review_text_sha256": "7659d9e9fb31658e6b61b6b6a0a88bcd4cd6447ac4c223141b38a8025eaaa82e",
+  "offline_tests": 34,
+  "offline_interpreter": "Python3.13.16",
+  "model_calls": 0,
+  "metadata_calls": 0
+}

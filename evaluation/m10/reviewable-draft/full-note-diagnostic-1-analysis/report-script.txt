@@ -1,0 +1,225 @@
+"""Publish only reviewed partial outputs and derivative evidence after integrity PASS."""
+
+import hashlib
+import json
+import shutil
+import tempfile
+from pathlib import Path
+
+R = Path(__file__).resolve().parent
+ROOT = R.parents[2]
+A = ROOT / "evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis"
+
+
+def load(path):
+    return json.loads(path.read_bytes())
+
+
+def sha(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def save(path, value):
+    with path.open("xb") as stream:
+        stream.write((json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode())
+
+
+primary = load(R / "primary-integrity-review-accepted.json")
+if primary["status"] != "PASS" or sha(R / "primary-integrity-report.txt") != primary["actual_report_sha256"]:
+    raise ValueError("Actual independent integrity report has not been accepted")
+lock = load(R / "independent-grade-lock-proof.json")
+if sha(R / "independent-grade-lock.json") != lock["actual_saved_sha256"]:
+    raise ValueError("Locked independent grades changed")
+audit = load(R / "postrun-audit-proof.json")
+chief = load(R / "chief-assessment.json")
+independent = load(R / "independent-grade-lock.json")
+adjudication = load(R / "adjudication.json")
+if not adjudication["resolved"] or audit["complete_notes"] != 0 or audit["generation_attempts"] != 2:
+    raise ValueError("Unexpected outcome; do not reuse this report")
+comparisons = []
+for initial, locked in zip(chief["observations"], independent["observations"], strict=True):
+    if initial["case"] != locked["case"] or initial["grade"] != "UNGRADED" or locked["grade"] != "UNGRADED":
+        raise ValueError("Incomplete case grading changed")
+    available = []
+    for c, i in zip(initial["available_section_assessments"], locked["available_section_assessments"], strict=True):
+        if c["kind"] != i["kind"]:
+            raise ValueError("Section order changed")
+        available.append(dict(kind=c["kind"], chief_grade=c["grade"], independent_grade=i["grade"],
+                              chief_critical=c["critical_count"], independent_critical=i["critical_count"],
+                              chief_noncritical=c["noncritical_count"], independent_noncritical=i["noncritical_count"]))
+    comparisons.append(dict(case=initial["case"], observation=1, complete_note_status="incomplete",
+                            chief_grade="UNGRADED", independent_grade="UNGRADED",
+                            chief_critical=None, independent_critical=None,
+                            chief_noncritical=None, independent_noncritical=None, available_sections=available))
+assessment = dict(format="full-note-diagnostic-assessment-1", outcome="STOPPED_ON_CRITICAL_ERRORS_AND_INCOMPLETE",
+                  automatic_quality_pass=False, complete_notes_graded=0, incomplete_cases_ungraded=6,
+                  available_sections_reviewed=2, available_section_grade_differences=0,
+                  initial_critical_count_difference=1, original_grades_reasons_counts_unchanged=True,
+                  separate_adjudication="adjudication.json", adjudicated_available_critical_findings=2,
+                  adjudicated_available_noncritical_findings=0, unresolved_disagreements=False,
+                  primary_integrity_report_sha256=sha(R / "primary-integrity-report.txt"),
+                  primary_integrity_terminal_sha256=primary["review_terminal_sha256"],
+                  independent_actual_saved_sha256=lock["actual_saved_sha256"],
+                  chief_initial_sha256=sha(R / "chief-assessment.json"), comparisons=comparisons)
+save(A / "assessment.json", assessment)
+copies = {
+    "chief-assessment.json": "chief-assessment.json",
+    "independent-grade-lock.json": "independent-grade-lock.json",
+    "independent-grade-lock-proof.json": "independent-grade-lock-proof.json",
+    "adjudication.json": "adjudication.json",
+    "primary-integrity-report.txt": "primary-integrity-review.txt",
+    "primary-integrity-review-accepted.json": "primary-integrity-review.json",
+    "runner-source-review-accepted.json": "runner-source-review.json",
+    "postrun-audit-proof.json": "capture-verification.json",
+    "raw-metadata-proof.json": "metadata-verification.json",
+    "execution.json": "execution.json",
+    "post-execution.json": "post-execution.json",
+    "allowance-state.json": "closure.json",
+    "freeze-head-ci-snapshot.json": "ci.json",
+    "publication-static-checks-proof.json": "publication-static-checks.json",
+    "runner-worker-evidence-S2/repair1-check-proof.json": "runner-offline-proof.json",
+    "runner-worker-evidence-S2/repair1-final-offline-root313.log": "runner-offline-tests.log",
+    "offline_checks.py": "runner-offline-checks.txt",
+    "audit_capture.py": "audit-script.txt",
+    "verify_metadata.py": "metadata-audit-script.txt",
+    "record_assessments.py": "assessment-script.txt",
+    "build_meaning_bundle.py": "meaning-bundle-script.txt",
+    "write_report.py": "report-script.txt",
+}
+for original, target in copies.items():
+    if (A / target).exists():
+        raise ValueError("Refuse to overwrite existing derivative: " + target)
+    shutil.copyfile(R / original, A / target)
+for name in ("capture-manifest.json", "post-seal.json"):
+    shutil.copyfile(R / "capture" / name, A / name)
+shutil.copytree(R / "independent-meaning-inputs", A / "meaning-inputs")
+preview = Path(tempfile.mkdtemp(prefix="meeting-notes-full-note-diagnostic-", dir="/private/tmp"))
+shutil.copytree(R / "independent-meaning-inputs", preview / "inputs")
+preview_index = """# Actual partial full-note diagnostic preview
+
+No complete full note was composed or saved. The approved run stopped after its
+second section when an individual undertaking was presented as a decision.
+Independent review also found that tagging was substituted for the release agreement.
+All six complete-note cases remain incomplete and ungraded; no missing section is filled in.
+
+These are the two actual saved displays, copied byte for byte:
+
+- [Summary / key points](inputs/actual-sections/01-summary-display.md)
+- [Suggested decisions — contains critical agreement errors](inputs/actual-sections/02-decisions-display.md)
+- [Complete original speech and empty writing for this case](inputs/complete-original-sources/empty.md)
+- [All six complete original snapshots](inputs/snapshots.json)
+- [Unchanged prospective criteria](inputs/criteria.json)
+
+The run used 2 generations and 12 metadata exchanges, then closed all unused allowance.
+This scratch export changes no application, vault or primary evidence. It is a partial
+diagnostic preview, not a complete-note usefulness or production acceptance result.
+"""
+(preview / "index.md").write_text(preview_index)
+preview_files = {p.relative_to(preview).as_posix(): sha(p) for p in sorted(preview.rglob("*")) if p.is_file()}
+save(preview / "preview-manifest.json", dict(format="actual-partial-full-note-preview-1", files=preview_files,
+                                            complete_notes=0, actual_section_displays=2, authored_replacements=0))
+preview_files["preview-manifest.json"] = sha(preview / "preview-manifest.json")
+preview_proof = dict(format="actual-partial-preview-export-proof-1", preview_root=str(preview),
+                     index=str(preview / "index.md"), files=preview_files, file_count=len(preview_files),
+                     complete_notes=0, actual_section_displays=2, byte_exact_bundle_copies=14,
+                     authored_replacements=0, app_or_vault_modified=False, owner_usefulness="PENDING")
+save(R / "preview-private.json", preview_proof)
+save(A / "preview-export.json", {k: v for k, v in preview_proof.items() if k not in ("preview_root", "index")})
+unit = load(ROOT / "evaluation/m10/reviewable-draft/full-note-workflow-1/verification.json")["unit"]
+verification = dict(format="full-note-diagnostic-verification-1", actual_partial_capture=audit,
+                    raw_metadata=load(R / "raw-metadata-proof.json"), primary_integrity=primary,
+                    source_review=load(R / "runner-source-review-accepted.json"),
+                    static_checks=load(R / "publication-static-checks-proof.json"),
+                    unchanged_source_unit_proof=dict(**unit, reference="../full-note-workflow-1/verification.json", rerun=False),
+                    private_runner_tests=dict(passed=34, seconds=7.468335625017062, Python="3.13.16", source_repairs=1),
+                    incomplete_cases_ungraded=6, complete_note_quality_or_usefulness_claim=False,
+                    production_V11_changed=False, M10_built=False, merge_authorized=False,
+                    original_judgments_unchanged=True, closed_allowance=True, remaining=0)
+save(A / "verification.json", verification)
+ci = load(R / "freeze-head-ci-snapshot.json")
+report = f"""# First fresh full-note diagnostic: stopped on critical decision errors
+
+The first case, `empty`, has three speech turns and empty handwritten notes.
+The run stopped after its Suggested decisions section. It returned two
+sections, used **2 generation requests and 12 metadata exchanges**, and saved
+both required Chief reviews. It produced **no complete full note**; 16 generation slots
+were never sent. All six complete-note cases remain **UNGRADED**, with null finding counts.
+
+## What failed
+
+The speech contains Sam's individual promise to tag the release Friday, Alex's individual
+promise to check the rollback procedure, and an agreement to release Friday. The generated
+decisions instead say “Tag the release Friday” and “Check the rollback procedure.”
+The rollback promise was promoted into a decision without an agreement. The first item
+also substitutes tagging for the distinct agreed release activity. Source excerpts and
+draft labels do not supply those missing agreements.
+
+Read the [actual summary](meaning-inputs/actual-sections/01-summary-display.md),
+[actual decisions](meaning-inputs/actual-sections/02-decisions-display.md) and
+[complete original source](meaning-inputs/complete-original-sources/empty.md).
+
+| Available section | Initial Chief grade / critical findings | Locked independent grade / critical findings |
+| --- | --- | --- |
+| Summary | PASS / 0 | PASS / 0 |
+| Suggested decisions | FAIL / 1 | FAIL / 2 |
+
+The independent [actual report](independent-grade-lock.json) was copied and hash-locked
+before Chief or aggregate exposure. The initial Chief callback identified the rollback
+error; independent review also identified the tagging/release error. A separate
+[adjudication](adjudication.json) accepts that additional distinct finding. Both initial
+counts, reasons and grades remain unchanged. These section assessments do not grade
+the missing complete note. [Joined assessment](assessment.json).
+
+## Run and integrity
+
+The saved critical callback stopped every later slot, as declared prospectively.
+Exit 1 is the expected critical-stop result, not a passing complete run. No retries,
+warmups, replacements, resumption or transfer occurred; all unused allowance is closed.
+All 14 captured HTTP exchanges returned 200, all owned children were reaped, and the
+four complete before/after identity sets matched the frozen historical defaults.
+Both generation streams ended strictly with stop; neither was censored.
+
+The partial capture contains 129 sealed payload files, its manifest, and one separate
+post-seal observation (131 files total). Timing boundaries remain separate: authoritative
+pre-manifest write {audit['authoritative_pre_manifest_write_seconds']:.9f}s;
+post-seal {audit['post_seal_seconds']:.9f}s; launcher full call
+{audit['launcher_full_call_seconds']:.9f}s; actual post-execution save
+{audit['actual_post_execution_save_seconds']:.9f}s. No overrun was recorded.
+Operational review waits total {audit['operational_review_seconds']:.3f}s, including noticing,
+tools and submission; they are not pure reading time or saved effort.
+
+Independent [primary-integrity review](primary-integrity-review.txt) accepts the integrity
+of this partial stopped capture. [Verification](verification.json),
+[capture inventory](capture-manifest.json), [execution audit](execution.json) and
+[closure](closure.json) preserve the exact boundaries. Raw model response/thinking text from this run stays
+private; published evidence contains actual displays, structured outcomes, hashes and counts.
+
+## Engineering evidence and limits
+
+The private runner passed independent review after one repair cycle and
+[34 offline tests](runner-offline-tests.log) under Python 3.13.16. Initial source failures
+and before-fix regressions remain preserved. Current repository format (1398 unchanged),
+lint and strict types passed. The unchanged model-facing source retains its earlier
+**3578 unit passes / 6 integration exclusions**; no duplicate suite was run for these data
+and documentation additions. [Earlier exact-source proof](../full-note-workflow-1/verification.json).
+All 6379 older protected paths and accepted source bytes remain unchanged.
+
+Freeze-head CI snapshot at {ci['observed_at_utc']}: {ci['status']}
+{ci['conclusion'] or '(no conclusion yet)'}, attempt {ci['attempt']};
+Swift {ci['jobs']['swift']['conclusion'] or ci['jobs']['swift']['status']},
+Python {ci['jobs']['python']['conclusion'] or ci['jobs']['python']['status']}.
+No hosted rerun was requested. [Saved snapshot](ci.json); later final-head CI is separate.
+
+The [scratch export proof](preview-export.json) covers only the two actual partial
+sections and complete originals. No note is manufactured from missing sections and
+no archive generation was saved. Fresh complete-note quality/usefulness remains open.
+These familiar development observations establish no held-out reliability, all-forty
+semantic coverage, saved effort or production acceptance. Production V11 is unchanged,
+M10 remains unbuilt, and only owner `shipit` permits merging.
+
+The next candidate should distinguish an agreed activity from an individual's undertaking
+before another independently reviewed, freshly authorized quality run.
+"""
+(A / "report.md").write_text(report)
+print(json.dumps(dict(report=str(A / "report.md"), preview=str(preview / "index.md"),
+                      complete_notes=0, outcome=assessment["outcome"])))

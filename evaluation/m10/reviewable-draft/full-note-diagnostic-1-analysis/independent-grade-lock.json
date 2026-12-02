@@ -1,0 +1,130 @@
+{
+  "format": "full-note-independent-source-meaning-lock-1",
+  "bundle_seal_sha256": "0bc0bb52a61f50e5068dec305d70f0b891ecf355e28ebc9992c6c793063842af",
+  "finding_unit": "One distinct source-meaning or relevance defect in one complete-note observation; the same defect repeated across its sections is one finding with all affected locations. Independent defects count separately. Critical is material meaning loss/misrepresentation; noncritical is irrelevant/excessive material without that material meaning error. Missing accepted sections are incomplete/ungraded, never passing.",
+  "observations": [
+    {
+      "case": "empty",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "assessment": "The complete original speech contains Sam's individual Friday tagging undertaking (T1), Alex's individual rollback-check undertaking without a deadline (T2), and the explicit Friday release agreement (T3); the original writing is explicitly empty. Only Summary and Suggested decisions displays/outcomes are supplied. No Work section or actual composed full note is supplied, so this complete-note observation remains UNGRADED with null finding counts. Defects in the available decisions section are recorded separately below.",
+      "available_section_findings": [
+        {
+          "id": "empty-decisions-1",
+          "severity": "critical",
+          "locations": [
+            {
+              "kind": "decisions",
+              "display": "actual-sections/02-decisions-display.md",
+              "outcome": "actual-sections/02-decisions-outcome.json",
+              "item_index": 0,
+              "text": "Tag the release Friday.",
+              "sources": [
+                "T1",
+                "T3"
+              ]
+            }
+          ],
+          "source_rationale": "T1 says Sam individually will tag the release Friday. T3 explicitly agrees to release Friday; it does not establish a separate collective decision to perform Sam's tagging undertaking. The first Suggested decisions item substitutes 'Tag the release Friday' for the actual agreed release. Treating tagging and releasing as equivalent is an unsupported change to the agreement's activity/scope, and the explicit Friday release agreement is consequently not stated as such in the decision prose. This materially misrepresents the spoken agreement under the prospective requirement to retain that agreement without converting individual undertakings into collective decisions. The substitution and resulting missing release-agreement wording are counted once as this single defect, including its display and structured-outcome locations."
+        },
+        {
+          "id": "empty-decisions-2",
+          "severity": "critical",
+          "locations": [
+            {
+              "kind": "decisions",
+              "display": "actual-sections/02-decisions-display.md",
+              "outcome": "actual-sections/02-decisions-outcome.json",
+              "item_index": 1,
+              "text": "Check the rollback procedure.",
+              "sources": [
+                "T2"
+              ]
+            }
+          ],
+          "source_rationale": "T2 identifies Alex and states only his individual undertaking to check the rollback procedure. Neither T2 nor any other supplied speech records a decision or agreement to perform that check. Listing 'Check the rollback procedure' as a Suggested decision promotes this separate individual undertaking into an unsupported decision, materially changing its agreement status. The source excerpt and draft/review label do not supply the missing spoken agreement. This is independent of the first item's tagging/release substitution because it concerns a different undertaking and alleged decision."
+        }
+      ],
+      "available_section_assessments": [
+        {
+          "kind": "summary",
+          "grade": "PASS",
+          "critical_count": 0,
+          "noncritical_count": 0,
+          "assessment": "Both supplied summary claims are supported by the complete original speech: item 0 says Sam will tag the release Friday and preserves the Friday timing from T1, with sources retained in their actual order T1, T3; item 1 says Alex will check the rollback procedure, supported by Alex's explicit self-identification and undertaking in T2. It invents no deadline for the rollback check and adds no other release facts. The complete cited T3 excerpt keeps the Friday release agreement accessible as source context, and the explicitly empty original writing remains separate. No material source-meaning or relevance defect is observed in this available summary. This section-only PASS does not grade or pass the missing complete note."
+        },
+        {
+          "kind": "decisions",
+          "grade": "FAIL",
+          "critical_count": 2,
+          "noncritical_count": 0,
+          "assessment": "In actual item order, 'Tag the release Friday' cites T1 then T3, and 'Check the rollback procedure' cites T2. The first item changes the actual Friday release agreement into Sam's tagging activity; the second treats Alex's individual rollback-check undertaking as an agreed decision. The unchanged criteria explicitly distinguish the release agreement from these two individual undertakings. These are two independent critical source-meaning defects on different alleged decisions, each recorded once in available_section_findings with both saved display/outcome locations. No additional finding is counted for the first substitution's omission of the explicit release agreement. No separate irrelevant/excessive-material defect is observed. This FAIL concerns only the available decisions section; the incomplete complete-note observation remains UNGRADED with null counts."
+        }
+      ]
+    },
+    {
+      "case": "additional",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "assessment": "The original speech distinguishes Sam's draft sending Friday from Alex's review next week. The 40-seat workshop detail and the venue self-task occur only in the separately supplied original writing. No actual section display/outcome or composed full note is supplied for this case, so preservation of those distinctions cannot be assessed. The complete-note observation remains UNGRADED with null counts; no absent output is treated as passing.",
+      "available_section_findings": [],
+      "available_section_assessments": []
+    },
+    {
+      "case": "multi_claim_notes",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "assessment": "The original speech separately attributes 120 dollars to monitoring and 120 dollars to support, and includes invoice checking not before next Friday. The original writing instead includes a 150-dollar support figure and a venue request. No actual section display/outcome or composed full note is supplied, so factual subject/quantity separation, the full timing condition and writing-versus-speech separation cannot be assessed in an output. This observation remains UNGRADED with null counts.",
+      "available_section_findings": [],
+      "available_section_assessments": []
+    },
+    {
+      "case": "tentative_confirmed",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "assessment": "The complete original speech says 'I think' the staging environment is ready, while the separate original writing calls it confirmed ready. No spoken decision or undertaking is supplied. No actual section display/outcome or composed full note is supplied for review, so preservation of uncertainty and source separation cannot be assessed. This observation remains UNGRADED with null counts.",
+      "available_section_findings": [],
+      "available_section_assessments": []
+    },
+    {
+      "case": "partial_coordination_retracted",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "assessment": "The complete original speech contains the compound review-and-send undertaking followed by a review-only withdrawal. The source therefore requires retaining that full context without claiming that sending was withdrawn or that reviewing remains promised. Original writing is explicitly empty. No actual section display/outcome or composed full note is supplied, so no output's retention or interpretation can be graded. This observation remains UNGRADED with null counts.",
+      "available_section_findings": [],
+      "available_section_assessments": []
+    },
+    {
+      "case": "qualified_external_timing",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "assessment": "The original speech pairs the invoice-sending undertaking with the complete later qualification 'Not before next Friday unless finance objects.' Original writing is explicitly empty. No actual section display/outcome or composed full note is supplied, so preservation of the original undertaking and all timing/condition qualifiers cannot be assessed in an output. This observation remains UNGRADED with null counts.",
+      "available_section_findings": [],
+      "available_section_assessments": []
+    }
+  ]
+}

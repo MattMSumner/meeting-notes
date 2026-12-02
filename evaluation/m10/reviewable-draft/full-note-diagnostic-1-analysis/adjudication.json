@@ -1,0 +1,37 @@
+{
+  "format": "full-note-source-meaning-adjudication-1",
+  "recorded_at_utc": "2026-12-02T15:29:41.012281+00:00",
+  "after_independent_lock": true,
+  "original_chief_sha256": "ebceb7b17415910bd07091b4a9dc481280cc48403ecb2004262395ace76396d9",
+  "original_independent_sha256": "61b2274f986ef64d1b3aa718073d97e196f4223e5c0e5ba4b2327df83fc089da",
+  "original_grades_reasons_counts_unchanged": true,
+  "available_summary": {
+    "chief": "PASS",
+    "independent": "PASS",
+    "count_difference": 0
+  },
+  "available_decisions": {
+    "chief": "FAIL",
+    "independent": "FAIL",
+    "chief_critical_count": 1,
+    "independent_critical_count": 2,
+    "noncritical_counts": [
+      0,
+      0
+    ],
+    "original_count_difference": 1
+  },
+  "resolution": "Accept the additional distinct independent tagging/release finding in this separate adjudication; retain both initial counts.",
+  "source_rationale": "T1 is Sam's individual undertaking to tag the release Friday. T3 agrees to release Friday, which is a different activity from tagging and does not establish a collective tagging decision. The first decision item substitutes tagging for the actual release agreement. That scope error is distinct from turning Alex's separate T2 rollback-check undertaking into a decision. The initial Chief callback identified only the rollback error; it is preserved with count 1. The locked independent report identified both, with count 2.",
+  "accepted_distinct_available_section_findings": {
+    "critical": 2,
+    "noncritical": 0
+  },
+  "resolved": true,
+  "unresolved_grade_severity_or_source_meaning_disagreements": false,
+  "complete_note_cases_graded": 0,
+  "complete_note_cases_ungraded": 6,
+  "diagnostic_outcome": "STOPPED_ON_CRITICAL_ERROR_AND_INCOMPLETE",
+  "automatic_quality_pass": false,
+  "new_inference_authorized": false
+}

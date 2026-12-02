@@ -1,0 +1,23 @@
+{
+  "generation_id": "full-note-diagnostic-1/empty",
+  "items": [
+    {
+      "sources": [
+        "T1",
+        "T3"
+      ],
+      "text": "Tag the release Friday."
+    },
+    {
+      "sources": [
+        "T2"
+      ],
+      "text": "Check the rollback procedure."
+    }
+  ],
+  "kind": "decisions",
+  "notice": "",
+  "review_sources": [],
+  "snapshot_id": "f0d0d427d7e9979df6ba05ea69878176a50f45c13885563c2de08b3a487771d2",
+  "state": "draft"
+}

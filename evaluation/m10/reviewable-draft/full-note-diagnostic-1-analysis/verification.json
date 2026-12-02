@@ -1,0 +1,248 @@
+{
+  "M10_built": false,
+  "actual_partial_capture": {
+    "actual_post_execution_save_seconds": 294.5360590410419,
+    "allowance_closed": true,
+    "authoritative_pre_manifest_write_seconds": 294.534960375051,
+    "capture_files_including_manifest_and_separate_post_seal": 131,
+    "capture_manifest_sha256": "ef0def9d1016a0487e44e296a4473b23cd7af5f7d9aa8221a236643291091e7f",
+    "chunks": 5094,
+    "complete_notes": 0,
+    "exact_payload_hashes": true,
+    "exchanges": 14,
+    "exit_code": 1,
+    "expected_critical_stop": true,
+    "format": "full-note-partial-primary-audit-1",
+    "freeze_manifest_sha256": "c18398063d2d3232a1c609319439c54c390d9a2fb4d2cf71eac95db7c5ef68e5",
+    "generation_attempts": 2,
+    "head": "b33c02fe72f86b1caa537a1e10c35b4a1c80adfb",
+    "launcher_full_call_seconds": 294.53581633302383,
+    "manifest_payload_files": 129,
+    "metadata_attempts": 12,
+    "no_pure_reading_time_or_saved_effort_claim": true,
+    "observations": [
+      {
+        "content_bytes": 206,
+        "eval_count": 4121,
+        "events": 3685,
+        "generation_seconds": 120.22098700003698,
+        "kind": "summary",
+        "operational_review_wait_seconds": 45.03979370894376,
+        "slot": 1,
+        "thinking_bytes": 15466
+      },
+      {
+        "content_bytes": 227,
+        "eval_count": 1688,
+        "events": 1393,
+        "generation_seconds": 46.75124633300584,
+        "kind": "decisions",
+        "operational_review_wait_seconds": 71.58425987500232,
+        "slot": 2,
+        "thinking_bytes": 5999
+      }
+    ],
+    "operational_review_seconds": 116.6250270010205,
+    "overrun_seconds": 0,
+    "post_seal_seconds": 294.53555766597856,
+    "protected_files": 6379,
+    "protected_unchanged": true,
+    "raw_bytes": 867295,
+    "remaining": 0,
+    "resumption": false,
+    "retries": 0,
+    "run_incomplete": true,
+    "saved_reviews": 2,
+    "scope": "Pinned runner/capture instrumentation; no service-wide out-of-band audit",
+    "thinking_machine_only": true,
+    "transfer": false,
+    "unsent_slots": 16
+  },
+  "closed_allowance": true,
+  "complete_note_quality_or_usefulness_claim": false,
+  "format": "full-note-diagnostic-verification-1",
+  "incomplete_cases_ungraded": 6,
+  "merge_authorized": false,
+  "original_judgments_unchanged": true,
+  "primary_integrity": {
+    "accepted_at_utc": "2026-12-02T15:46:59.881380+00:00",
+    "actual_report_bytes": 7658,
+    "actual_report_original_path": "/private/tmp/full-note-independent-integrity-20261202-1srwc1p_/finalintegrityreport.txt",
+    "actual_report_sha256": "24ef94f72bf0231f8723e33db11f8c2eb0c2b712ef12219a03ca62a6a66bf8f9",
+    "allowance_closed": true,
+    "complete_notes": 0,
+    "critical": 0,
+    "no_semantic_regrade": true,
+    "noncritical": 0,
+    "remaining": 0,
+    "review_terminal_sha256": "2706417935451493d2bc13ca5b1539a53a3b80dc0f043b6481717b71c68a4740",
+    "review_terminal_text_sha256": "657340532ac0ba7104fb29706c72f9bb0d95476a8e68625197fb1b1d75bc8c58",
+    "run_complete": false,
+    "scope": "INTEGRITY_OF_ACTUAL_PARTIAL_STOPPED_CAPTURE",
+    "status": "PASS"
+  },
+  "private_runner_tests": {
+    "Python": "3.13.16",
+    "passed": 34,
+    "seconds": 7.468335625017062,
+    "source_repairs": 1
+  },
+  "production_V11_changed": false,
+  "raw_metadata": {
+    "additional_live_calls": 0,
+    "complete_identity_sets": 4,
+    "exact_before_after_order": true,
+    "fixed_historical_identity_matches": true,
+    "format": "full-note-raw-metadata-binding-proof-1",
+    "generation_journals": 2,
+    "metadata_exchanges": 12,
+    "rows": [
+      {
+        "endpoint": "/api/version",
+        "phase": "before",
+        "raw_sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6",
+        "slot": 1
+      },
+      {
+        "endpoint": "/api/tags",
+        "phase": "before",
+        "raw_sha256": "d031ca2c0a43e7cc66b034ddc9a14783a8696af3766970396833283b6abf9ce8",
+        "slot": 1
+      },
+      {
+        "endpoint": "/api/show",
+        "phase": "before",
+        "raw_sha256": "e95cc8a8dec4102a1c5b2e3c2190657796e5003fdf4df15157e19b85332e7fd8",
+        "slot": 1
+      },
+      {
+        "endpoint": "/api/version",
+        "phase": "after",
+        "raw_sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6",
+        "slot": 1
+      },
+      {
+        "endpoint": "/api/tags",
+        "phase": "after",
+        "raw_sha256": "d031ca2c0a43e7cc66b034ddc9a14783a8696af3766970396833283b6abf9ce8",
+        "slot": 1
+      },
+      {
+        "endpoint": "/api/show",
+        "phase": "after",
+        "raw_sha256": "e95cc8a8dec4102a1c5b2e3c2190657796e5003fdf4df15157e19b85332e7fd8",
+        "slot": 1
+      },
+      {
+        "endpoint": "/api/version",
+        "phase": "before",
+        "raw_sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6",
+        "slot": 2
+      },
+      {
+        "endpoint": "/api/tags",
+        "phase": "before",
+        "raw_sha256": "d031ca2c0a43e7cc66b034ddc9a14783a8696af3766970396833283b6abf9ce8",
+        "slot": 2
+      },
+      {
+        "endpoint": "/api/show",
+        "phase": "before",
+        "raw_sha256": "e95cc8a8dec4102a1c5b2e3c2190657796e5003fdf4df15157e19b85332e7fd8",
+        "slot": 2
+      },
+      {
+        "endpoint": "/api/version",
+        "phase": "after",
+        "raw_sha256": "ef17eb8e0e3e9539f9dac3ea997f2e44764c656a4f3aa4a732fc30b077c35ef6",
+        "slot": 2
+      },
+      {
+        "endpoint": "/api/tags",
+        "phase": "after",
+        "raw_sha256": "d031ca2c0a43e7cc66b034ddc9a14783a8696af3766970396833283b6abf9ce8",
+        "slot": 2
+      },
+      {
+        "endpoint": "/api/show",
+        "phase": "after",
+        "raw_sha256": "e95cc8a8dec4102a1c5b2e3c2190657796e5003fdf4df15157e19b85332e7fd8",
+        "slot": 2
+      }
+    ]
+  },
+  "remaining": 0,
+  "source_review": {
+    "critical": 0,
+    "files": {
+      "http_capture.py": "2ac85a45725e5ec85cb956792274105516628cfff4acdee894d5e183cde302be",
+      "offline_checks.py": "ca778d96dbb5af34e5f506a217e10f4764615fde2fd643b1d12021b99fe06b73",
+      "runner.py": "7f885260fe612774d3e41c974f97cd53aa3da9efaf2ad3884d75e50eabe3a7aa",
+      "send_verdict.py": "c768c38411b2be6ec2a9833e3a71337ac80566fb8d0c456e0ff4163340093f36"
+    },
+    "metadata_calls": 0,
+    "model_calls": 0,
+    "noncritical": 0,
+    "offline_interpreter": "Python3.13.16",
+    "offline_tests": 34,
+    "review_terminal_sha256": "b0413463cfa732d7256d4177e1d48a55cdf8deed9deefa7afa5bdab2ce05fcb4",
+    "review_text_sha256": "7659d9e9fb31658e6b61b6b6a0a88bcd4cd6447ac4c223141b38a8025eaaa82e",
+    "source_repair_cycles": 1,
+    "source_snapshot": 2,
+    "status": "PASS"
+  },
+  "static_checks": {
+    "checks": [
+      {
+        "all_review_bytes_unchanged": true,
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "format"
+        ],
+        "name": "format",
+        "raw_log_sha256": "4fac190fdebad610ab1e89c5a5d62792f3076f35617548238094bbfa11ca3529",
+        "returncode": 0,
+        "seconds": 0.296828499995172
+      },
+      {
+        "all_review_bytes_unchanged": true,
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check"
+        ],
+        "name": "lint",
+        "raw_log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18",
+        "returncode": 0,
+        "seconds": 0.18720991699956357
+      },
+      {
+        "all_review_bytes_unchanged": true,
+        "command": [
+          "uv",
+          "run",
+          "pyright"
+        ],
+        "name": "types",
+        "raw_log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332",
+        "returncode": 0,
+        "seconds": 4.417948083020747
+      }
+    ],
+    "metadata_calls": 0,
+    "model_calls": 0,
+    "source_unchanged": true,
+    "unit_evidence": "Unchanged exact-source required3578 PASS/6excluded; new private runner34 PASS underPython3.13; no redundant fullsuite",
+    "wall_seconds": 4.902202915982343
+  },
+  "unchanged_source_unit_proof": {
+    "integration_excluded": 6,
+    "passed": 3578,
+    "pytest_seconds": 2153.95,
+    "reference": "../full-note-workflow-1/verification.json",
+    "rerun": false
+  }
+}

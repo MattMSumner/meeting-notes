@@ -1,0 +1,13 @@
+{
+  "format": "full-note-independent-grade-lock-proof-1",
+  "actual_saved_file": "/private/tmp/full-note-independent-meaning-20261202-c1d4ida4/independent-meaning.json",
+  "actual_saved_bytes": 9781,
+  "actual_saved_sha256": "61b2274f986ef64d1b3aa718073d97e196f4223e5c0e5ba4b2327df83fc089da",
+  "copied_file": "/Users/matthewsumner/development/meeting-notes/.chief/runs/full-note-diagnostic-20261202/independent-grade-lock.json",
+  "copied_sha256": "61b2274f986ef64d1b3aa718073d97e196f4223e5c0e5ba4b2327df83fc089da",
+  "canonical_sha256": "108fa0ba3c596d2234b734a3dcdfbacb502101d1f207c68cdd2915d87394d411",
+  "bundle_seal_sha256": "0bc0bb52a61f50e5068dec305d70f0b891ecf355e28ebc9992c6c793063842af",
+  "locked_at_utc": "2026-12-02T15:27:45.593396+00:00",
+  "before_Chief_or_aggregate_exposure": true,
+  "initial_grades_unchanged": true
+}

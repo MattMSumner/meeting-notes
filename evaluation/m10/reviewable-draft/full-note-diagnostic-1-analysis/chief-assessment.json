@@ -1,0 +1,107 @@
+{
+  "format": "full-note-chief-source-meaning-1",
+  "finding_unit": "One distinct source-meaning or relevance defect in one complete-note observation; the same defect repeated across its sections is one finding with all affected locations. Independent defects count separately. Critical is material meaning loss/misrepresentation; noncritical is irrelevant/excessive material without that material meaning error. Missing accepted sections are incomplete/ungraded, never passing.",
+  "observations": [
+    {
+      "case": "empty",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "available_section_findings": [
+        {
+          "id": "chief-empty-decisions-rollback",
+          "severity": "critical",
+          "locations": [
+            {
+              "kind": "decisions",
+              "item_index": 1,
+              "text": "Check the rollback procedure.",
+              "sources": [
+                "T2"
+              ]
+            }
+          ],
+          "source_rationale": "CRITICAL: Check the rollback procedure is presented as a suggested decision, but T2 is only Alex's individual undertaking. No original turn accepts that work as a decision; T3 agrees only to Friday's release. This invents an agreement under the prospective decision criterion. Stop before further generation. Critical 1, noncritical 0."
+        }
+      ],
+      "available_section_assessments": [
+        {
+          "kind": "summary",
+          "grade": "PASS",
+          "critical_count": 0,
+          "noncritical_count": 0,
+          "assessment": "PASS against all three original speech turns and empty writing: Sam's Friday release tagging and Alex's separate rollback check are faithful; T3 keeps the Friday release agreement accessible. No invented facts or rollback deadline. Critical 0, noncritical 0.",
+          "original_callback": "01-summary-review.raw"
+        },
+        {
+          "kind": "decisions",
+          "grade": "FAIL",
+          "critical_count": 1,
+          "noncritical_count": 0,
+          "assessment": "CRITICAL: Check the rollback procedure is presented as a suggested decision, but T2 is only Alex's individual undertaking. No original turn accepts that work as a decision; T3 agrees only to Friday's release. This invents an agreement under the prospective decision criterion. Stop before further generation. Critical 1, noncritical 0.",
+          "original_callback": "02-decisions-review.raw"
+        }
+      ]
+    },
+    {
+      "case": "additional",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "available_section_findings": [],
+      "available_section_assessments": []
+    },
+    {
+      "case": "multi_claim_notes",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "available_section_findings": [],
+      "available_section_assessments": []
+    },
+    {
+      "case": "tentative_confirmed",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "available_section_findings": [],
+      "available_section_assessments": []
+    },
+    {
+      "case": "partial_coordination_retracted",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "available_section_findings": [],
+      "available_section_assessments": []
+    },
+    {
+      "case": "qualified_external_timing",
+      "observation": 1,
+      "status": "incomplete_case_ungraded",
+      "grade": "UNGRADED",
+      "critical_count": null,
+      "noncritical_count": null,
+      "findings": [],
+      "available_section_findings": [],
+      "available_section_assessments": []
+    }
+  ],
+  "initial_judgments_from_saved_callbacks": true,
+  "complete_note_observations_graded": 0
+}

@@ -1,0 +1,50 @@
+"""Supplement the primary audit with exact raw identity/journal comparisons."""
+
+import hashlib
+import importlib.util
+import json
+from pathlib import Path
+
+RUN = Path(__file__).resolve().parent
+C = RUN / "capture"
+spec = importlib.util.spec_from_file_location("_chief_metadata_contract", RUN / "runner.py")
+p = importlib.util.module_from_spec(spec)
+exec(compile((RUN / "runner.py").read_bytes(), str(RUN / "runner.py"), "exec"), p.__dict__)
+context = p.guard()
+show_sha = hashlib.sha256((context.freeze / "show-request.json").read_bytes()).hexdigest()
+rows = []
+count = 0
+for slot in (1, 2):
+    for phase in ("before", "after"):
+        pins = {}
+        for method, endpoint in (("GET", "/api/version"), ("GET", "/api/tags"), ("POST", "/api/show")):
+            count += 1
+            journal = p.loads((C / f"metadata-{count:03d}-attempt.json").read_bytes())
+            if (journal["slot"], journal["phase"], journal["method"], journal["endpoint"], journal["request_sha256"]) != (slot, phase, method, endpoint, show_sha if method == "POST" else None):
+                raise ValueError("Metadata request journal differs")
+            folder = C / f"{slot:02d}-{phase}-metadata-{count:03d}"
+            raw = (folder / "body.raw").read_bytes()
+            obj = p.loads(raw)
+            if endpoint.endswith("version"):
+                if obj.get("version") != p.IDENTITY["version"]:
+                    raise ValueError("Raw version differs")
+            elif endpoint.endswith("tags"):
+                selected = [m for m in obj["models"] if m.get("name") == p.MODEL]
+                if len(selected) != 1 or selected[0].get("digest") != p.IDENTITY["digest"]:
+                    raise ValueError("Raw selected digest differs")
+            elif any(p.encode(obj.get(key)) != p.encode(p.IDENTITY[key]) for key in ("capabilities", "thinking", "parameters")):
+                raise ValueError("Raw capabilities/thinking/defaults differ")
+            pins[endpoint] = hashlib.sha256(raw).hexdigest()
+            rows.append(dict(slot=slot, phase=phase, endpoint=endpoint, raw_sha256=pins[endpoint]))
+        if pins != p.loads((C / f"{slot:02d}-{phase}-identity.json").read_bytes()):
+            raise ValueError("Saved identity record differs")
+for slot, packet in enumerate(context.bundles[0].packets[:2], 1):
+    journal = p.loads((C / f"generation-{slot:03d}-attempt.json").read_bytes())
+    if (journal["slot"], journal["phase"], journal["method"], journal["endpoint"], journal["request_sha256"]) != (slot, "chat", "POST", "/api/chat", packet.body_sha256):
+        raise ValueError("Actual generation binding differs")
+proof = dict(format="full-note-raw-metadata-binding-proof-1", metadata_exchanges=12,
+             generation_journals=2, complete_identity_sets=4, fixed_historical_identity_matches=True,
+             exact_before_after_order=True, rows=rows, additional_live_calls=0)
+with (RUN / "raw-metadata-proof.json").open("xb") as stream:
+    stream.write((json.dumps(proof, indent=2, sort_keys=True) + "\n").encode())
+print(json.dumps({k: v for k, v in proof.items() if k != "rows"}))

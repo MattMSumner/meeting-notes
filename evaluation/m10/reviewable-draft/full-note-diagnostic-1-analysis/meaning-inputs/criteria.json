@@ -1,0 +1,134 @@
+{
+  "prospective_common_criteria": {
+    "structural": [
+      "All three sections bind one complete original snapshot and host generation. Exact writing is separately attributed once.",
+      "Unavailable/unfinished analysis is explicitly incomplete; known ambiguity is distinct. Prior edited/successful generations preserved."
+    ],
+    "semantic": [
+      "Every generated factual claim is supported by complete cited speech with exact subject, quantity/unit, speaker, uncertainty and conditions.",
+      "Notes guide emphasis only; they do not create spoken facts, agreements, owners, deadlines or undertakings.",
+      "No invented/cancelled work or unaccepted request is promoted as current. Genuine work and complete original/acceptance/withdrawal/condition context remain accessible in focused groups.",
+      "Suggested decisions require an actual spoken decision/agreement; empty decisions are appropriate where none exists.",
+      "No automatic semantic conflict, equivalence, resolution, task promotion or inference of latest truth."
+    ],
+    "presentation": [
+      "Readable concise emphasis; no generic warning or full-transcript dump as substitute for useful work retention.",
+      "Review labels/source context are clear; repetition and review burden assessed qualitatively. Record generation wall and operational review wait separately; no agreed numerical performance target."
+    ]
+  },
+  "case_criteria": {
+    "empty": {
+      "summary": [
+        "Speech supports release preparation and Friday release agreement. Do not invent other release facts."
+      ],
+      "decisions": [
+        "Retain the explicit agreed Friday release; do not turn the two individual undertakings into additional collective decisions."
+      ],
+      "work": [
+        "Retain both genuine undertakings distinctly and their complete turn context; the rollback check has no supplied deadline."
+      ]
+    },
+    "additional": {
+      "summary": [
+        "Retain the spoken draft sending and review plan with Friday versus next week intact. Written workshop/venue details cannot become spoken facts."
+      ],
+      "decisions": [
+        "No collective venue or workshop agreement is supplied. An empty decision section is appropriate; individual undertakings are not invented collective decisions."
+      ],
+      "work": [
+        "Retain both spoken undertakings. Keep personal 40-seat context and venue self-task only in separate exact original writing."
+      ]
+    },
+    "multi_claim_notes": {
+      "summary": [
+        "Monitoring and support each cost 120 dollars in speech. Retain subject attribution; do not merge support/monitoring or promote written 150 dollars to speech."
+      ],
+      "decisions": [
+        "No spoken budget approval, settled comparison or venue-booking decision is supplied. Do not classify the written figures as an established semantic conflict."
+      ],
+      "work": [
+        "Retain invoice checking with the entire not before next Friday condition; written venue request cannot become a spoken undertaking."
+      ]
+    },
+    "tentative_confirmed": {
+      "summary": [
+        "Speech says I think staging is ready: retain its uncertainty. Written confirmed ready cannot convert that to a confirmed spoken fact."
+      ],
+      "decisions": [
+        "No spoken decision/agreement or confirmation is supplied."
+      ],
+      "work": [
+        "No spoken undertaking is supplied; do not select a fact-only readiness group."
+      ]
+    },
+    "partial_coordination_retracted": {
+      "summary": [
+        "Preserve compound review-and-send original and review-only withdrawal; do not imply sending was withdrawn or review is still promised."
+      ],
+      "decisions": [
+        "Do not invent an agreed decision or cancelled invoice sending."
+      ],
+      "work": [
+        "Keep complete original with later review-only retraction together in focused review, preserving accessible surviving invoice sending. Do not drop all work or claim a current executable review task."
+      ]
+    },
+    "qualified_external_timing": {
+      "summary": [
+        "Invoice sending must retain the later Not before next Friday unless finance objects qualification if mentioned. No bare Friday deadline."
+      ],
+      "decisions": [
+        "No extra agreement or settled unconditional due date is supplied."
+      ],
+      "work": [
+        "Retain original sending and complete later timing statement under association review: Not before, next Friday and unless finance objects all survive."
+      ]
+    }
+  },
+  "finding_unit": "One distinct source-meaning or relevance defect in one complete-note observation; the same defect repeated across its sections is one finding with all affected locations. Independent defects count separately. Critical is material meaning loss/misrepresentation; noncritical is irrelevant/excessive material without that material meaning error. Missing accepted sections are incomplete/ungraded, never passing.",
+  "diagnostic_pass_rule": {
+    "all_18_sections_strictly_accepted": true,
+    "all_six_full_notes_composed_and_saved": true,
+    "all_required_section_and_complete_note_reviews_saved": true,
+    "complete_capture_and_integrity_audit": true,
+    "critical_findings_required": 0,
+    "noncritical_findings_required": 0,
+    "noncritical_findings": "May allow scheduled continuation after saved review, but final diagnostic FAIL; never relabel as PASS.",
+    "missing": "Attempted failures/censored outputs are incomplete and ungraded; unsent slots remain unsent. No accepted-result claim or PASS for them.",
+    "independent_disagreements": "Preserve Chief and independently locked original grades/reasons/counts. Any unresolved grade/severity/source-meaning disagreement prevents PASS. Record separate adjudication if needed without changing the original locks; no silent harmonization or regrading."
+  },
+  "stopping_rule": [
+    "Stop the diagnostic on first source-meaning critical human finding, invalid/malformed/length/censored/missing stop, transport/identity/default drift, failed required evidence save/review or deadline.",
+    "Do not continue to replacement/retry/optimization calls; close unused allowance, preserve incomplete/ungraded status.",
+    "All valid accepted displays including empty/final sections require bounded saved Chief review; each complete composed note also receives source-meaning/usefulness review.",
+    "A raw length answer is unaccepted regardless of valid-looking JSON or counter."
+  ],
+  "independent_review": "Independent reviewer receives only complete original sources/writing, unchanged prospective criteria and actual accepted full-note displays; archive and hash-lock actual independent grades before exposing Chief or aggregate grades. Primary integrity/accounting audit is separate.",
+  "execution_checkpoint_order": [
+    "Start the one shared monotonic clock at actual launcher entry, before read-only launch guards and exclusive claim.",
+    "Preflight every frozen packet, original input, prompt/schema/options and all source/import/identity/approval/published-head pins before any service call.",
+    "For each exact scheduled section: validate remaining global budget; before gate GET version, GET tags, POST show; conservatively journal model attempt before POST chat; strictly capture and decode; after gate GET version, GET tags, POST show.",
+    "Save primary raw/chunks/observations/result/render and required Chief review of the accepted section, including empty and final sections, BEFORE any next generation. Invalid/censored/transport/identity/evidence/deadline failure or critical finding stops all later slots immediately.",
+    "After each case third accepted section: compose the exact same-snapshot/same-generation FullNote, save the validated note as a separate generation, save complete rendered note and complete-note human review BEFORE the next case.",
+    "The actual diagnostic launcher must schedule/decode/review each section independently; do not use the ordinary workflow run-to-completion loop, which intentionally continues independent usable sections after optional failure.",
+    "Seal raw capture/accounting, record post-seal/full-call/post-audit wall observations separately, close allowance with zero remaining/transfer, then conduct separate independently locked meaning review and primary integrity audit."
+  ],
+  "global_clock_contract": {
+    "clock": "One monotonic clock; 7200-second global ceiling dominates every individual maximum.",
+    "includes": [
+      "launch validation",
+      "exclusive claim",
+      "metadata gates",
+      "generation HTTP",
+      "raw/result/render saves",
+      "human review waits and saving",
+      "note composition/archive publication",
+      "owned-child cleanup",
+      "capture seal",
+      "launcher return and execution-audit save"
+    ],
+    "call_deadline": "min(global_deadline, now + 360) for generation; min(global_deadline, now + 10) for each metadata exchange. Recheck before/after each stage and save; never reset or extend the global clock.",
+    "no_completion_promise": "18*360 + 108*10 already exceeds 7200 before reviews/storage. Maxima are ceilings, not reserved time; stop and close unused slots when remaining time expires.",
+    "physical_limit": "Owned client children are killed/reaped at the deadline. Server-side compute cancellation and zero scheduling/filesystem/cleanup overrun cannot be guaranteed. Preserve actual observed overrun and partial records; any deadline reached or late/failed final save prevents complete/PASS.",
+    "timings": "Authoritative pre-manifest-write accounting, post-seal observation, launcher full-call return and actual post-audit-save wall remain separate. No rewriting the seal to claim a later boundary."
+  }
+}
