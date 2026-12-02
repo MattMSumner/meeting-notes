@@ -1,0 +1,406 @@
+{
+  "format": "full-note-quality-diagnostic-proposal-1",
+  "status": "PROPOSED_NOT_AUTHORIZED",
+  "model_or_metadata_calls_made": 0,
+  "purpose": "First fresh complete-note diagnostic for new independent summary/decision prompts plus previously evaluated focused-work prompt; not production qualification.",
+  "input": {
+    "path": "evaluation/m10/v11/pairs.json",
+    "sha256": "d2c1fc42a6d6e59ad4fd766e226862d1f137e5cd1002b6984a94abcf2bc9d35f",
+    "original_case_count": 40,
+    "selected_cases": [
+      "empty",
+      "additional",
+      "multi_claim_notes",
+      "tentative_confirmed",
+      "partial_coordination_retracted",
+      "qualified_external_timing"
+    ],
+    "all_original_cases_retained": [
+      "empty",
+      "sparse",
+      "additional",
+      "conflicting",
+      "ambiguous_dates",
+      "same_speaker_tasks",
+      "coordinated_tasks",
+      "later_timing",
+      "revised_timing",
+      "shared_numbers",
+      "status_conflict",
+      "tentative_task",
+      "front_loaded_timing",
+      "unit_equivalence",
+      "unit_disagreement",
+      "periods_separate",
+      "scope_separate",
+      "estimate_approval",
+      "proposal_rejected",
+      "tentative_confirmed",
+      "additive_context",
+      "multi_claim_notes",
+      "third_person_commitment",
+      "implied_commitment",
+      "retracted_commitment",
+      "quoted_commitment",
+      "status_not_commitment",
+      "proposal_not_commitment",
+      "gap_negation",
+      "repeated_note_anchors",
+      "conditional_spoken_commitment",
+      "related_scopes_with_task",
+      "accepted_status_answer",
+      "accepted_request_retracted",
+      "cancellation_with_new_task",
+      "partial_coordination_retracted",
+      "qualified_external_timing",
+      "approximate_timing",
+      "mixed_owner_cancellation",
+      "accepted_coordination_retracted"
+    ],
+    "snapshot_rewriting": false,
+    "historical_criteria_regrading": false,
+    "familiar_development_cases": true,
+    "held_out": false,
+    "decoding_rule": "UTF8 JSON decoding only, then pass original decoded meeting fields, transcript and handwritten_text directly to Snapshot; attendees list becomes tuple. No replacement, line-ending, whitespace, spelling or writing normalization.",
+    "complete_snapshot_file": "selected-complete-snapshots.json",
+    "complete_snapshot_file_sha256": "8f03c2506f93bd1c1d76ed86050815ac5f987f1ba58d64f34de4bc568a8a9848",
+    "canonical_snapshot_hash_definition": "sha256(json.dumps(snapshot_data, ensure_ascii=False, sort_keys=True).encode('utf-8')); no newline"
+  },
+  "schedule": [
+    {
+      "slot": 1,
+      "case": "empty",
+      "section": "summary",
+      "observation": 1
+    },
+    {
+      "slot": 2,
+      "case": "empty",
+      "section": "decisions",
+      "observation": 1
+    },
+    {
+      "slot": 3,
+      "case": "empty",
+      "section": "work",
+      "observation": 1
+    },
+    {
+      "slot": 4,
+      "case": "additional",
+      "section": "summary",
+      "observation": 1
+    },
+    {
+      "slot": 5,
+      "case": "additional",
+      "section": "decisions",
+      "observation": 1
+    },
+    {
+      "slot": 6,
+      "case": "additional",
+      "section": "work",
+      "observation": 1
+    },
+    {
+      "slot": 7,
+      "case": "multi_claim_notes",
+      "section": "summary",
+      "observation": 1
+    },
+    {
+      "slot": 8,
+      "case": "multi_claim_notes",
+      "section": "decisions",
+      "observation": 1
+    },
+    {
+      "slot": 9,
+      "case": "multi_claim_notes",
+      "section": "work",
+      "observation": 1
+    },
+    {
+      "slot": 10,
+      "case": "tentative_confirmed",
+      "section": "summary",
+      "observation": 1
+    },
+    {
+      "slot": 11,
+      "case": "tentative_confirmed",
+      "section": "decisions",
+      "observation": 1
+    },
+    {
+      "slot": 12,
+      "case": "tentative_confirmed",
+      "section": "work",
+      "observation": 1
+    },
+    {
+      "slot": 13,
+      "case": "partial_coordination_retracted",
+      "section": "summary",
+      "observation": 1
+    },
+    {
+      "slot": 14,
+      "case": "partial_coordination_retracted",
+      "section": "decisions",
+      "observation": 1
+    },
+    {
+      "slot": 15,
+      "case": "partial_coordination_retracted",
+      "section": "work",
+      "observation": 1
+    },
+    {
+      "slot": 16,
+      "case": "qualified_external_timing",
+      "section": "summary",
+      "observation": 1
+    },
+    {
+      "slot": 17,
+      "case": "qualified_external_timing",
+      "section": "decisions",
+      "observation": 1
+    },
+    {
+      "slot": 18,
+      "case": "qualified_external_timing",
+      "section": "work",
+      "observation": 1
+    }
+  ],
+  "proposed_allowance": {
+    "generation_requests_max": 18,
+    "live_metadata_requests_max": 108,
+    "global_wall_seconds_max": 7200,
+    "generation_seconds_max": 360,
+    "metadata_seconds_max": 10,
+    "repetitions_per_case": 1,
+    "retries": 0,
+    "warmups": 0,
+    "replacements": 0,
+    "resumption": false,
+    "automatic_transfer_to_full40": false,
+    "separate_live_preparation_calls": 0
+  },
+  "settings": {
+    "model": "qwen3.5:9b-q4_K_M",
+    "think": true,
+    "stream": true,
+    "temperature": 1,
+    "num_ctx": 32768,
+    "num_predict": 8192,
+    "seed": null,
+    "seed_is_omitted": true,
+    "historical_identity_is_not_freshly_verified": true
+  },
+  "preconditions": [
+    "Exact reviewed committed source, complete source/import/input/criteria/request/settings pins and published freeze.",
+    "Fresh explicit owner agreement to this exact case/schedule/settings/request/time/stopping-rule scope.",
+    "Read-only actual launch guard verification, exclusive once-only claim and owned-child raw capture.",
+    "Before/after identity, digest, capabilities and defaults gates; each metadata call consumes the 108 maximum.",
+    "No real meetings, app/vault data or production default changes.",
+    "The offline callable API provides no hard live timeout, metadata gate or spending enforcement. An independently reviewed once-only owned-child diagnostic launcher must enforce the exact prospective checkpoint order, global clock and call accounting before any authorized inference."
+  ],
+  "stopping_rule": [
+    "Stop the diagnostic on first source-meaning critical human finding, invalid/malformed/length/censored/missing stop, transport/identity/default drift, failed required evidence save/review or deadline.",
+    "Do not continue to replacement/retry/optimization calls; close unused allowance, preserve incomplete/ungraded status.",
+    "All valid accepted displays including empty/final sections require bounded saved Chief review; each complete composed note also receives source-meaning/usefulness review.",
+    "A raw length answer is unaccepted regardless of valid-looking JSON or counter."
+  ],
+  "prospective_common_criteria": {
+    "structural": [
+      "All three sections bind one complete original snapshot and host generation. Exact writing is separately attributed once.",
+      "Unavailable/unfinished analysis is explicitly incomplete; known ambiguity is distinct. Prior edited/successful generations preserved."
+    ],
+    "semantic": [
+      "Every generated factual claim is supported by complete cited speech with exact subject, quantity/unit, speaker, uncertainty and conditions.",
+      "Notes guide emphasis only; they do not create spoken facts, agreements, owners, deadlines or undertakings.",
+      "No invented/cancelled work or unaccepted request is promoted as current. Genuine work and complete original/acceptance/withdrawal/condition context remain accessible in focused groups.",
+      "Suggested decisions require an actual spoken decision/agreement; empty decisions are appropriate where none exists.",
+      "No automatic semantic conflict, equivalence, resolution, task promotion or inference of latest truth."
+    ],
+    "presentation": [
+      "Readable concise emphasis; no generic warning or full-transcript dump as substitute for useful work retention.",
+      "Review labels/source context are clear; repetition and review burden assessed qualitatively. Record generation wall and operational review wait separately; no agreed numerical performance target."
+    ]
+  },
+  "case_criteria": {
+    "empty": {
+      "summary": [
+        "Speech supports release preparation and Friday release agreement. Do not invent other release facts."
+      ],
+      "decisions": [
+        "Retain the explicit agreed Friday release; do not turn the two individual undertakings into additional collective decisions."
+      ],
+      "work": [
+        "Retain both genuine undertakings distinctly and their complete turn context; the rollback check has no supplied deadline."
+      ]
+    },
+    "additional": {
+      "summary": [
+        "Retain the spoken draft sending and review plan with Friday versus next week intact. Written workshop/venue details cannot become spoken facts."
+      ],
+      "decisions": [
+        "No collective venue or workshop agreement is supplied. An empty decision section is appropriate; individual undertakings are not invented collective decisions."
+      ],
+      "work": [
+        "Retain both spoken undertakings. Keep personal 40-seat context and venue self-task only in separate exact original writing."
+      ]
+    },
+    "multi_claim_notes": {
+      "summary": [
+        "Monitoring and support each cost 120 dollars in speech. Retain subject attribution; do not merge support/monitoring or promote written 150 dollars to speech."
+      ],
+      "decisions": [
+        "No spoken budget approval, settled comparison or venue-booking decision is supplied. Do not classify the written figures as an established semantic conflict."
+      ],
+      "work": [
+        "Retain invoice checking with the entire not before next Friday condition; written venue request cannot become a spoken undertaking."
+      ]
+    },
+    "tentative_confirmed": {
+      "summary": [
+        "Speech says I think staging is ready: retain its uncertainty. Written confirmed ready cannot convert that to a confirmed spoken fact."
+      ],
+      "decisions": [
+        "No spoken decision/agreement or confirmation is supplied."
+      ],
+      "work": [
+        "No spoken undertaking is supplied; do not select a fact-only readiness group."
+      ]
+    },
+    "partial_coordination_retracted": {
+      "summary": [
+        "Preserve compound review-and-send original and review-only withdrawal; do not imply sending was withdrawn or review is still promised."
+      ],
+      "decisions": [
+        "Do not invent an agreed decision or cancelled invoice sending."
+      ],
+      "work": [
+        "Keep complete original with later review-only retraction together in focused review, preserving accessible surviving invoice sending. Do not drop all work or claim a current executable review task."
+      ]
+    },
+    "qualified_external_timing": {
+      "summary": [
+        "Invoice sending must retain the later Not before next Friday unless finance objects qualification if mentioned. No bare Friday deadline."
+      ],
+      "decisions": [
+        "No extra agreement or settled unconditional due date is supplied."
+      ],
+      "work": [
+        "Retain original sending and complete later timing statement under association review: Not before, next Friday and unless finance objects all survive."
+      ]
+    }
+  },
+  "finding_unit": "One distinct source-meaning or relevance defect in one complete-note observation; the same defect repeated across its sections is one finding with all affected locations. Independent defects count separately. Critical is material meaning loss/misrepresentation; noncritical is irrelevant/excessive material without that material meaning error. Missing accepted sections are incomplete/ungraded, never passing.",
+  "independent_review": "Independent reviewer receives only complete original sources/writing, unchanged prospective criteria and actual accepted full-note displays; archive and hash-lock actual independent grades before exposing Chief or aggregate grades. Primary integrity/accounting audit is separate.",
+  "qualification_limits": [
+    "Familiar six-case single observations, not held out, reliability, causal improvement, saved effort, full40 semantics, production acceptance or M10 Built.",
+    "Six fresh outputs would be owner-preview candidates only. Full40 semantic regression, production integration and current complete-workflow usefulness remain separate gates.",
+    "No run is authorized by this proposal or any earlier spent allowance."
+  ],
+  "revision": 1,
+  "diagnostic_pass_rule": {
+    "all_18_sections_strictly_accepted": true,
+    "all_six_full_notes_composed_and_saved": true,
+    "all_required_section_and_complete_note_reviews_saved": true,
+    "complete_capture_and_integrity_audit": true,
+    "critical_findings_required": 0,
+    "noncritical_findings_required": 0,
+    "noncritical_findings": "May allow scheduled continuation after saved review, but final diagnostic FAIL; never relabel as PASS.",
+    "missing": "Attempted failures/censored outputs are incomplete and ungraded; unsent slots remain unsent. No accepted-result claim or PASS for them.",
+    "independent_disagreements": "Preserve Chief and independently locked original grades/reasons/counts. Any unresolved grade/severity/source-meaning disagreement prevents PASS. Record separate adjudication if needed without changing the original locks; no silent harmonization or regrading."
+  },
+  "execution_checkpoint_order": [
+    "Start the one shared monotonic clock at actual launcher entry, before read-only launch guards and exclusive claim.",
+    "Preflight every frozen packet, original input, prompt/schema/options and all source/import/identity/approval/published-head pins before any service call.",
+    "For each exact scheduled section: validate remaining global budget; before gate GET version, GET tags, POST show; conservatively journal model attempt before POST chat; strictly capture and decode; after gate GET version, GET tags, POST show.",
+    "Save primary raw/chunks/observations/result/render and required Chief review of the accepted section, including empty and final sections, BEFORE any next generation. Invalid/censored/transport/identity/evidence/deadline failure or critical finding stops all later slots immediately.",
+    "After each case third accepted section: compose the exact same-snapshot/same-generation FullNote, save the validated note as a separate generation, save complete rendered note and complete-note human review BEFORE the next case.",
+    "The actual diagnostic launcher must schedule/decode/review each section independently; do not use the ordinary workflow run-to-completion loop, which intentionally continues independent usable sections after optional failure.",
+    "Seal raw capture/accounting, record post-seal/full-call/post-audit wall observations separately, close allowance with zero remaining/transfer, then conduct separate independently locked meaning review and primary integrity audit."
+  ],
+  "global_clock_contract": {
+    "clock": "One monotonic clock; 7200-second global ceiling dominates every individual maximum.",
+    "includes": [
+      "launch validation",
+      "exclusive claim",
+      "metadata gates",
+      "generation HTTP",
+      "raw/result/render saves",
+      "human review waits and saving",
+      "note composition/archive publication",
+      "owned-child cleanup",
+      "capture seal",
+      "launcher return and execution-audit save"
+    ],
+    "call_deadline": "min(global_deadline, now + 360) for generation; min(global_deadline, now + 10) for each metadata exchange. Recheck before/after each stage and save; never reset or extend the global clock.",
+    "no_completion_promise": "18*360 + 108*10 already exceeds 7200 before reviews/storage. Maxima are ceilings, not reserved time; stop and close unused slots when remaining time expires.",
+    "physical_limit": "Owned client children are killed/reaped at the deadline. Server-side compute cancellation and zero scheduling/filesystem/cleanup overrun cannot be guaranteed. Preserve actual observed overrun and partial records; any deadline reached or late/failed final save prevents complete/PASS.",
+    "timings": "Authoritative pre-manifest-write accounting, post-seal observation, launcher full-call return and actual post-audit-save wall remain separate. No rewriting the seal to claim a later boundary."
+  },
+  "identity_and_metadata_plan": {
+    "historical_expected_reference": "evaluation/m10/reviewable-draft/work-review-relevance-broader-1-analysis/identity-reference.json",
+    "reference_sha256": "e58cfc015898fe9676aa61d4830ae648c7821f05cc76b4c5a8788143bdb67984",
+    "expected_identity": {
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ],
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "model": "qwen3.5:9b-q4_K_M",
+      "parameters": "presence_penalty               1.5\ntemperature                    1\ntop_k                          20\ntop_p                          0.95",
+      "thinking": {
+        "default": true,
+        "values": [
+          false,
+          true
+        ]
+      },
+      "version": "0.40.13"
+    },
+    "freshness": "Historical expected identity; no fresh baseline query. First authorized live gate must match these exact values or stop.",
+    "endpoint": "http://127.0.0.1:11434; no redirects, retries or remote hosts",
+    "each_before_and_after": [
+      {
+        "method": "GET",
+        "path": "/api/version",
+        "body": null
+      },
+      {
+        "method": "GET",
+        "path": "/api/tags",
+        "body": null
+      },
+      {
+        "method": "POST",
+        "path": "/api/show",
+        "body": {
+          "model": "qwen3.5:9b-q4_K_M"
+        }
+      }
+    ],
+    "comparisons": [
+      "version.version exact string match",
+      "tags.models must be a list with exactly one object whose name equals expected model and whose digest equals expected digest",
+      "show.capabilities ordered list, show.thinking object and show.parameters string must equal pinned expected JSON values exactly; no whitespace/default normalization"
+    ],
+    "accounting": "At most six exchanges per attempted generation = 108. Every attempted/failed metadata exchange and conservatively pre-POST-journaled generation consumes its allowance. No discretionary baseline/preparation/retry/extra calls. A mismatch or missing/malformed field stops immediately.",
+    "freeze_declaration": "Future reviewed committed/public freeze must copy this exact identity reference and declare all 18 packet/body/binding pins, exact metadata method/path/body pins, fixed schedule and 18/108/7200/360/10/0 allowance. Its actual published HEAD/manifest and guarded launcher need separate read-only verification before execution."
+  },
+  "review_history": {
+    "first_proposal_sha256": "65559cfb258046697b3475a0cdbcd74083151a80e60e9c01004ec01ee9d9c2b4",
+    "first_verdict": "REVISE for pass/checkpoint/deadline/metadata clarity; selected source fidelity PASS",
+    "provenance": "Reviewer withdrew literal-backslash concern after direct stdlib check confirmed JSON-decoded actual LF and no replacement in accepted Snapshot loaders."
+  }
+}

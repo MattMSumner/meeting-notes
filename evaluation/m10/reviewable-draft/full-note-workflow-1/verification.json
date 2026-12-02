@@ -1,0 +1,196 @@
+{
+  "format": "full-note-workflow-engineering-verification-1",
+  "source_commit": "11bb15b9321d7c3375921c058145420708308043",
+  "source_snapshot": 2,
+  "source_sha256": {
+    "prototypes/reviewable_draft/FULL_NOTE_WORKFLOW.md": "79d6a6dbebfe1a7308e4cc0845c54164e00c52a659c1cf88040471c23eb11b0f",
+    "prototypes/reviewable_draft/full_note_generation.py": "d6d73c132171065dc449d0890114b2b8daebec168f080403a3ac4ec89ac1520c",
+    "prototypes/reviewable_draft/full_note_workflow.py": "8446b99d39f1b7c2694c2989116f26c7865d697d52a7780eceb6f1d4277bd1bc",
+    "prototypes/reviewable_draft/test_full_note_generation.py": "9885691930e8de3eec3bdf749c1be8436b0a7e5538ab9d6e4e39df266fd00df0",
+    "prototypes/reviewable_draft/test_full_note_workflow.py": "959defc8ef301e72e4ed5272797736430de0e36eaf517e958ca4e99e4d0b6745"
+  },
+  "source_verdict_before_completed_checks": {
+    "status": "PASS",
+    "source_snapshot": 2,
+    "formal_source_repair_cycles": 1,
+    "critical_findings_remaining": 0,
+    "noncritical_findings_remaining": 0,
+    "source_sha256": {
+      "prototypes/reviewable_draft/FULL_NOTE_WORKFLOW.md": "79d6a6dbebfe1a7308e4cc0845c54164e00c52a659c1cf88040471c23eb11b0f",
+      "prototypes/reviewable_draft/full_note_generation.py": "d6d73c132171065dc449d0890114b2b8daebec168f080403a3ac4ec89ac1520c",
+      "prototypes/reviewable_draft/full_note_workflow.py": "8446b99d39f1b7c2694c2989116f26c7865d697d52a7780eceb6f1d4277bd1bc",
+      "prototypes/reviewable_draft/test_full_note_generation.py": "9885691930e8de3eec3bdf749c1be8436b0a7e5538ab9d6e4e39df266fd00df0",
+      "prototypes/reviewable_draft/test_full_note_workflow.py": "959defc8ef301e72e4ed5272797736430de0e36eaf517e958ca4e99e4d0b6745"
+    },
+    "terminal_archive_sha256": "9eb745e4a6bba429da9f9ee3c6a3728ac20a357b31a907f943f8fe1e1c1ca40d",
+    "terminal_text_sha256": "b601f5212c721dcf08d5541ab24fab2435cfba00b6a1dd7fa79da635a701a097",
+    "closed_findings": [
+      "P2 nested escaped model Unicode now isolates as DecodeError/unavailable",
+      "P2 whitespace and unencodable expected transport diagnostics now isolate safely"
+    ],
+    "required_full_checks": "PENDING_SEPARATE_GATE",
+    "model_quality_acceptance": false
+  },
+  "required_checks": {
+    "source_snapshot": 2,
+    "source_sha256": {
+      "prototypes/reviewable_draft/FULL_NOTE_WORKFLOW.md": "79d6a6dbebfe1a7308e4cc0845c54164e00c52a659c1cf88040471c23eb11b0f",
+      "prototypes/reviewable_draft/full_note_generation.py": "d6d73c132171065dc449d0890114b2b8daebec168f080403a3ac4ec89ac1520c",
+      "prototypes/reviewable_draft/full_note_workflow.py": "8446b99d39f1b7c2694c2989116f26c7865d697d52a7780eceb6f1d4277bd1bc",
+      "prototypes/reviewable_draft/test_full_note_generation.py": "9885691930e8de3eec3bdf749c1be8436b0a7e5538ab9d6e4e39df266fd00df0",
+      "prototypes/reviewable_draft/test_full_note_workflow.py": "959defc8ef301e72e4ed5272797736430de0e36eaf517e958ca4e99e4d0b6745"
+    },
+    "checks": [
+      {
+        "name": "format",
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "format"
+        ],
+        "returncode": 0,
+        "seconds": 0.051484999945387244,
+        "source_unchanged_after": true,
+        "protected_unchanged_after": true,
+        "raw_log_sha256": "ff9bdfbc825fa408810a83f2c0965c5fa940f8921693fc9f294ec6688b49f077"
+      },
+      {
+        "name": "lint",
+        "command": [
+          "uv",
+          "run",
+          "ruff",
+          "check"
+        ],
+        "returncode": 0,
+        "seconds": 0.040957167046144605,
+        "source_unchanged_after": true,
+        "protected_unchanged_after": true,
+        "raw_log_sha256": "82b3e6a6c090a57601d22943bd23fca9218d1031dbe5a7b754092f9a156b4f18"
+      },
+      {
+        "name": "types",
+        "command": [
+          "uv",
+          "run",
+          "pyright"
+        ],
+        "returncode": 0,
+        "seconds": 4.403212749981321,
+        "source_unchanged_after": true,
+        "protected_unchanged_after": true,
+        "raw_log_sha256": "6d88a1b220adb7a3d62092b6e38431f0b3fe8babe9864fab90e5849766260332"
+      },
+      {
+        "name": "tests",
+        "command": [
+          "uv",
+          "run",
+          "pytest"
+        ],
+        "returncode": 0,
+        "seconds": 2154.27925304207,
+        "source_unchanged_after": true,
+        "protected_unchanged_after": true,
+        "raw_log_sha256": "987978f9d1e89c2679541dbbdb19f19ee7f0edbd96c520f12e1596b0f29d3824"
+      }
+    ],
+    "protected_files": 6366,
+    "protected_unchanged": true,
+    "wall_seconds": 2160.582634084043,
+    "model_requests": 0,
+    "live_metadata_requests": 0
+  },
+  "required_checks_pass": true,
+  "completed_check_review": {
+    "status": "PASS",
+    "findings": 0,
+    "phase": "completed Root S2 required proof",
+    "required_proof_sha256": "1b9d6a4d26791aa7835c1b4f870a6852973141be9d64c977ba9492cb7407d121",
+    "unit_passed": 3578,
+    "integration_excluded": 6,
+    "pytest_seconds": 2153.95,
+    "unit_command_wall_seconds": 2154.27925304207,
+    "all_checks_wall_seconds": 2160.582634084043,
+    "source_snapshot": 2,
+    "suite_repeated_by_reviewer": false,
+    "model_requests": 0,
+    "live_metadata_requests": 0
+  },
+  "unit": {
+    "passed": 3578,
+    "integration_excluded": 6,
+    "pytest_seconds": 2153.95
+  },
+  "targeted": {
+    "passed": 272,
+    "seconds": 2.36
+  },
+  "formal_source_repairs": 1,
+  "history": {
+    "initial_worker_failures_preserved": true,
+    "first_snapshot_targeted": {
+      "passed": 238,
+      "seconds": 42.84
+    },
+    "initial_root_unit": "Intentionally interrupted after independent source findings; NOTPASS.",
+    "repair_regressions_failed_before_fix": true,
+    "source_and_evidence_snapshots_preserved": true
+  },
+  "protected_files": 6366,
+  "protected_unchanged": true,
+  "exact_historical_work_wire_cases": 13,
+  "mechanical_original_input_roundtrips": 40,
+  "offline_fake_smoke": {
+    "format": "offline-full-note-workflow-smoke-1",
+    "source_snapshot": 2,
+    "authored": true,
+    "model_generated": false,
+    "semantic_quality_evidence": false,
+    "model_requests": 0,
+    "live_metadata_requests": 0,
+    "fake_transport_calls": 6,
+    "generated_notes": 2,
+    "old_complete_and_edited_bytes_preserved": true,
+    "malformed_nested_prose_unavailable": true,
+    "unencodable_transport_diagnostic_isolated": true,
+    "independent_work_preserved": true,
+    "duplicate_refused": true,
+    "original_writing_exact": true,
+    "raw_attempt_evidence": "Remains in the returned in-memory workflow results; old five-file archive does not persist raw attempts."
+  },
+  "proposal_review": {
+    "status": "PASS",
+    "phase": "prospective proposal only",
+    "proposal_sha256": "ca5720891369f40e6ae91332ee784ba99898ce9128c309c36f7f092a1c6f4b35",
+    "snapshots_sha256": "8f03c2506f93bd1c1d76ed86050815ac5f987f1ba58d64f34de4bc568a8a9848",
+    "repairs": 1,
+    "inference_authorized": false
+  },
+  "prepared_request_review": {
+    "status": "PASS",
+    "phase": "prepared request data only",
+    "rebuilt_requests": 18,
+    "rebuilt_bundles": 6,
+    "findings": 0,
+    "source_snapshot": 2,
+    "prepared_requests_sha256": "637390de1bbcad4012082aa1d15d242c4832b2adb7e4c042532c27bd9ad32060",
+    "proposal_sha256": "ca5720891369f40e6ae91332ee784ba99898ce9128c309c36f7f092a1c6f4b35",
+    "snapshots_sha256": "8f03c2506f93bd1c1d76ed86050815ac5f987f1ba58d64f34de4bc568a8a9848",
+    "terminal_archive_sha256": "9fe2c83e6708c37e3f5b5648dc2bbed056df14692953790fc5ddebf782b80ee9",
+    "inference_authorized": false
+  },
+  "prepared_bundles": 6,
+  "prepared_requests": 18,
+  "model_requests": 0,
+  "live_metadata_requests": 0,
+  "fresh_model_quality_acceptance": false,
+  "full40_semantic_acceptance": false,
+  "owner_complete_workflow_usefulness": "PENDING",
+  "production_changed": false,
+  "all_old_allowances": "CLOSED0",
+  "fresh_proposed_allowance": "NOT_AUTHORIZED",
+  "M10_built": false,
+  "merge_authorized": false
+}

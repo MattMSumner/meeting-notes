@@ -1,3 +1,54 @@
+# M10 handoff — 2026-12-01, full-note model-facing workflow prepared; fresh budget pending
+
+The offline full-note workflow now prepares independent Summary/key points, Suggested
+decisions and Work requests on one complete saved snapshot and host generation. It
+strictly decodes complete responses, isolates expected optional failures and saves the
+validated composed note in the explicit immutable generation archive. The accepted
+revised work prompt/schema remain unchanged; two new prose prompts await fresh quality
+testing. There is no default sender, production CLI switch or vault modification.
+
+Read the [API](prototypes/reviewable_draft/FULL_NOTE_WORKFLOW.md),
+[engineering report](evaluation/m10/reviewable-draft/full-note-workflow-1/report.md),
+[verification](evaluation/m10/reviewable-draft/full-note-workflow-1/verification.json)
+and [reviewed diagnostic proposal](evaluation/m10/reviewable-draft/full-note-workflow-1/diagnostic-proposal.md).
+Exact-source independent review passed after one repair cycle: nested escaped Unicode
+in model prose and malformed expected transport diagnostics now leave independent
+sections available and preserve raw evidence. Input/integrity/control/save errors
+remain fatal. The new targeted suite passed 272 tests in 2.36 seconds; required checks passed
+**3578 unit tests**, with 6 integration tests excluded, in 2153.95s plus
+format/lint/strict types. The first Root unit run was intentionally interrupted for the
+repairs and remains NOTPASS. Original source snapshots, failures and logs are retained.
+
+Thirteen historical work bodies match exactly. All forty original inputs passed mechanical
+workflow/archive roundtrips. A scratch test using six fake calls saved a complete draft, simulated
+a manual edit, then saved an incomplete note with both repaired error types while
+preserving valid work and the earlier edited bytes. These are engineering checks,
+not fresh model quality or owner usefulness. All 6366 older protected paths and historical
+model captures/grades/seals remain exact. Source `11bb15b9321d7c3375921c058145420708308043`.
+
+**All prior model and live metadata allowances remain closed, with zero calls remaining.** The proposal is NOT
+AUTHORIZED or executed: six unchanged familiar cases once each, three sections each,
+at most 18 generation requests and 108 metadata checks within 7200 shared seconds;
+each generation has a 360-second cap and each metadata check a 10-second cap.
+There are zero retries, warmups, replacements, resumption or transfer. Eighteen actual
+request bodies/bindings and complete original snapshots are prepared offline. The global
+deadline dominates; save/review each accepted section before the next generation and
+each complete note before the next case. Stop on critical/invalid/censored/transport/
+identity/evidence/deadline failure. PASS requires all 18 sections, six saved notes, all
+reviews and integrity evidence, and zero critical AND noncritical findings. Initial independent grades
+must be locked before Chief/aggregate exposure. No guarantee of completing within the cap.
+
+Fresh owner agreement to that exact scope/budget is still required. Before any execution,
+the actual once-only owned-child launcher, committed/published freeze and read-only
+guards need separate exact review. This ordinary workflow's graceful continuation is
+not the diagnostic stopping loop. No live baseline or extra preparation query is allowed.
+Fresh full-note quality, semantic coverage of all forty inputs, production integration and current
+complete-workflow usefulness remain open. M10 is unbuilt; only owner `shipit` authorizes
+`git shipit`. Continue `m10/notes-guided-enhancement` / PR16. Private evidence:
+`.chief/runs/full-note-workflow-20261201`.
+
+---
+
 # M10 handoff — 2026-12-01, offline full-note and persistence prototype complete
 
 The isolated full-note prototype now combines Summary/key points, Suggested decisions,
