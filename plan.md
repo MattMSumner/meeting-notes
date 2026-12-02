@@ -2404,3 +2404,35 @@ The private runner passed exact-source independent review after one repair cycle
 34 offline tests passed under project Python 3.13. The [frozen run declaration](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/README.md)
 and [input manifest](evaluation/m10/reviewable-draft/full-note-diagnostic-1/manifest.json)
 record this preparation. These are engineering checks, with no new model quality claim.
+
+
+**First fresh full-note diagnostic stopped (2026-12-02; M10 remains unbuilt).**
+The owner-approved once-only run stopped on the first case's decisions after two
+sections were decoded. It used 2 generation requests and 12 metadata exchanges, saved two
+Chief reviews and no complete note, leaving 16 generation slots unsent. Actual final
+post-execution saving was observed at 294.536059 seconds, with no overrun. All unused
+allowance is closed with zero remaining; no retry, resumption or transfer follows.
+
+The generated decisions treated Alex's individual rollback-check undertaking as a
+decision and substituted tagging for the actual agreement to release Friday. Initial
+Chief review recorded one critical decision error; independent grades, saved and locked
+before exposure, recorded two. [Separate adjudication](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/adjudication.json) accepts the
+additional distinct activity/scope error without rewriting either original assessment.
+The available summary passed both reviewers. All six complete-note cases remain
+UNGRADED with null counts because no complete note was composed or saved.
+
+The [report](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/report.md), [verification](evaluation/m10/reviewable-draft/full-note-diagnostic-1-analysis/verification.json), actual partial displays
+and original sources retain the failed observation. Independent primary-integrity
+review accepts the partial stopped capture: 14 HTTP200 exchanges, all children reaped,
+129 sealed payload files plus manifest and separate post-seal observation, expected
+critical-stop exit1. Raw response/thinking text stays private. The partial export is
+actual sections only, never a manufactured full note or owner-usefulness result.
+
+The private runner passed 34 offline tests under Python 3.13 and exact independent
+review after one source repair cycle. Current format/lint/types passed, and unchanged
+model-facing source retains its 3578-pass/6-excluded unit proof; no duplicate suite.
+All 6379 protected paths and older source/evaluation history remain exact. The next
+candidate must preserve the difference between an agreement and an undertaking before
+another reviewed, freshly authorized test. No full-forty semantic, reliability, saved
+effort, complete-workflow usefulness or production acceptance is established. Production
+V11 stays unchanged; owner `shipit` remains the merge gate.
