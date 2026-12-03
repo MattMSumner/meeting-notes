@@ -9,6 +9,8 @@ import threading
 import time
 import traceback
 from collections.abc import Callable, Sequence
+from contextlib import ExitStack
+from dataclasses import replace
 from datetime import datetime
 from types import FrameType
 
@@ -255,15 +257,23 @@ class _Commands:
     def _recover(self, orphan: Active) -> None:
         """Deals with a meeting whose process died. A recording cut off: stops any capture
         still recording into it and writes its note in the background."""
+        with ExitStack() as operation:
+            if not operation.enter_context(session.operation_lock(orphan.meeting_dir)):
+                return
+            self._recover_claimed(orphan, operation)
+
+    def _recover_claimed(self, orphan: Active, operation: ExitStack) -> None:
         meeting_dir = orphan.meeting_dir
         # Claim before stopping orphaned capture, which can take seconds. Other commands
         # see a live recovery session while the global lock stays free.
-        capture_pending = orphan.session.phase in (Phase.RECORDING, Phase.STOPPING)
         with session.lock(self.store):
             if session.read(meeting_dir) != orphan.session:
                 return
             claim = self._session(
-                meeting_dir, Phase.STOPPING if capture_pending else orphan.session.phase
+                meeting_dir,
+                Phase.STOPPING
+                if orphan.session.phase in (Phase.RECORDING, Phase.STOPPING)
+                else orphan.session.phase,
             )
             session.write(meeting_dir, claim)
         try:
@@ -276,35 +286,62 @@ class _Commands:
                     error=True,
                 )
                 return
-            self.processes.stop_capture(meeting_dir.path)
-            capture_pending = False
+            if claim.phase == Phase.STOPPING:
+                self.processes.stop_capture(meeting_dir.path)
+                # Persist the safe boundary before inspecting files or spawning. A
+                # failed handoff must not be mistaken for another capture shutdown.
+                session.write(meeting_dir, replace(claim, phase=Phase.PENDING))
             session.stop_request_file(meeting_dir).unlink(missing_ok=True)
             if not meeting_dir.captures():
+                with session.lock(self.store):
+                    session.clear(meeting_dir, os.getpid())
                 self._say(f"“{title}” stopped before any audio was saved.", notify=True)
                 return
-            with session.lock(self.store):
-                self._spawn_job(
-                    meeting_dir,
-                    ["transcribe", meeting_dir.id, "--background"],
-                    Phase.PROCESSING,
-                    orphan.session.started_at,
+            try:
+                with session.lock(self.store):
+                    self._spawn_job(
+                        meeting_dir,
+                        ["transcribe", meeting_dir.id, "--background"],
+                        Phase.PROCESSING,
+                        orphan.session.started_at,
+                    )
+                    # The child takes the global lock before its nonblocking operation
+                    # claim. Release ours before opening that gate.
+                    operation.close()
+            except OSError as error:
+                self._say(
+                    f"Capture stopped for “{title}”, but couldn't start transcription "
+                    f"({error}). Run `notes stop` or `notes transcribe {meeting_dir.id}` "
+                    "to retry.",
+                    notify=True,
+                    error=True,
                 )
+                return
             self._say(
                 f"“{title}” stopped unexpectedly. Writing its note from what was recorded.",
                 notify=True,
             )
         finally:
             with session.lock(self.store):
-                if session.read(meeting_dir) == claim:
-                    if capture_pending:
+                current = session.read(meeting_dir)
+                # The durable phase is authoritative even when publication was
+                # interrupted before write() returned to this stable claim.
+                if current is not None and current in (claim, replace(claim, phase=Phase.PENDING)):
+                    if current.phase == Phase.STOPPING:
                         # Leave a retryable orphan if shutdown was interrupted, including
                         # Ctrl-C. A hard crash leaves STOPPING, which is also recoverable.
                         session.write(meeting_dir, orphan.session)
+                    elif current.phase == Phase.PENDING:
+                        session.write(meeting_dir, replace(current, pid=0, process_started=""))
                     else:
                         session.clear(meeting_dir, os.getpid())
 
     def _recover_orphans(self) -> list[Active]:
-        orphans = [a for a in session.find(self.store, self.processes) if not a.running]
+        orphans = [
+            a
+            for a in session.find(self.store, self.processes)
+            if not a.running or a.session.phase == Phase.PENDING
+        ]
         for orphan in orphans:
             self._recover(orphan)
         return orphans
@@ -378,9 +415,15 @@ class _Commands:
             # competing claimant may have failed and restored it in the meantime.
             # Process death can happen while the lock is held. Keep owners from
             # this snapshot as wait targets rather than dropping them in a rescan.
-            unfinished = self._unfinished_recordings()
+            unfinished = [
+                a
+                for a in session.find(self.store, self.processes)
+                if a.session.phase in (Phase.RECORDING, Phase.STOPPING, Phase.PENDING)
+            ]
             unresolved = [a for a in unfinished if not a.running]
             if unresolved:
+                if unresolved[0].session.phase == Phase.PENDING:
+                    return self._pending_retry(unresolved[0].meeting_dir)
                 self._say(
                     f"Unfinished recording “{_title(unresolved[0].meeting_dir)}”. "
                     "Run `notes stop` to recover it.",
@@ -391,7 +434,8 @@ class _Commands:
             recording = [
                 a
                 for a in unfinished
-                if a.session.pid != os.getpid() or a.session.phase == Phase.STOPPING
+                if a.session.pid != os.getpid()
+                or a.session.phase in (Phase.STOPPING, Phase.PENDING)
             ]
             if not recording:
                 if recovered:
@@ -401,7 +445,7 @@ class _Commands:
             for active in recording:
                 # A recovery owner is already stopping capture. Interrupting it can
                 # discard the pending handoff to transcription.
-                if active.session.phase == Phase.STOPPING:
+                if active.session.phase in (Phase.STOPPING, Phase.PENDING):
                     continue
                 session.stop_request_file(active.meeting_dir).touch()
                 self.processes.interrupt(active.session.pid)
@@ -414,12 +458,12 @@ class _Commands:
         deadline = time.monotonic() + STOP_WAIT_SECONDS
         while (
             (current := session.read(meeting_dir)) is not None
-            and current.phase in (Phase.RECORDING, Phase.STOPPING)
+            and current.phase in (Phase.RECORDING, Phase.STOPPING, Phase.PENDING)
             and session.is_running(current, self.processes)
             and time.monotonic() < deadline
         ):
             time.sleep(0.2)
-        if current is None or current.phase not in (Phase.RECORDING, Phase.STOPPING):
+        if current is None or current.phase not in (Phase.RECORDING, Phase.STOPPING, Phase.PENDING):
             # If it failed instead, the job itself says so by notification.
             print(f"Stopped {meeting_dir.id}.")
             return 0
@@ -428,9 +472,15 @@ class _Commands:
             # state, not an attempted recovery, establishes that stopping finished.
             self._recover(Active(meeting_dir, current, running=False))
             remaining = session.read(meeting_dir)
-            if remaining is None or remaining.phase not in (Phase.RECORDING, Phase.STOPPING):
+            if remaining is None or remaining.phase not in (
+                Phase.RECORDING,
+                Phase.STOPPING,
+                Phase.PENDING,
+            ):
                 print(f"Stopped {meeting_dir.id}.")
                 return 0
+            if remaining.phase == Phase.PENDING:
+                return self._pending_retry(meeting_dir)
             self._say(
                 f"Unfinished recording “{_title(meeting_dir)}”. Run `notes stop` to recover it.",
                 notify=True,
@@ -440,6 +490,15 @@ class _Commands:
         self._say(f"“{_title(meeting_dir)}” didn't stop.", notify=True, error=True)
         return 1
 
+    def _pending_retry(self, meeting_dir: MeetingDir) -> int:
+        self._say(
+            f"Capture stopped for “{_title(meeting_dir)}”; transcription is pending. "
+            f"Run `notes stop` or `notes transcribe {meeting_dir.id}` to retry.",
+            notify=True,
+            error=True,
+        )
+        return 1
+
     def status(self, args: argparse.Namespace) -> int:
         found = session.find(self.store, self.processes)
         if not found:
@@ -447,7 +506,12 @@ class _Commands:
         now = datetime.now().astimezone()
         for active in found:
             title = _title(active.meeting_dir)
-            if not active.running:
+            if active.session.phase == Phase.PENDING:
+                print(
+                    f"Capture stopped for “{title}”; transcription is pending. "
+                    f"Run `notes stop` or `notes transcribe {active.meeting_dir.id}` to retry."
+                )
+            elif not active.running:
                 print(f"“{title}” stopped unexpectedly. Run `notes stop` to recover it.")
             elif active.session.phase == Phase.STOPPING:
                 print(f"Stopping “{title}” ({active.meeting_dir.id})")
@@ -460,7 +524,7 @@ class _Commands:
 
     def record(self, args: argparse.Namespace) -> int:
         # First, so a stop that arrives while we're getting ready isn't lost.
-        with _StopSignals() as signals:
+        with _StopSignals() as signals, ExitStack() as operation:
             if args.meeting_id is None:
                 # Outside the lock: reading the calendar can wait on a permission prompt.
                 event = self._calendar_event()
@@ -473,6 +537,8 @@ class _Commands:
                         )
                         return 1
                     meeting_dir = self.store.create(self._new_meeting(args.title, event))
+                    if not operation.enter_context(session.operation_lock(meeting_dir)):
+                        return self._operation_busy(meeting_dir, args.background)
                     session.write(meeting_dir, self._session(meeting_dir, Phase.RECORDING))
             else:
                 try:
@@ -484,7 +550,17 @@ class _Commands:
                         error=True,
                     )
                     return 1
-                session.write(meeting_dir, self._session(meeting_dir, Phase.RECORDING))
+                with session.lock(self.store):
+                    if not operation.enter_context(session.operation_lock(meeting_dir)):
+                        return self._operation_busy(meeting_dir, args.background)
+                    current = session.read(meeting_dir)
+                    if current is not None and not (
+                        current.phase == Phase.RECORDING
+                        and current.pid == os.getpid()
+                        and session.is_running(current, self.processes)
+                    ):
+                        return self._operation_busy(meeting_dir, args.background)
+                    session.write(meeting_dir, self._session(meeting_dir, Phase.RECORDING))
             try:
                 return self._record_then_write_note(meeting_dir, args, signals)
             except CaptureStillRunning as error:
@@ -636,24 +712,53 @@ class _Commands:
         except MeetingNotFound as error:
             print(f"No meeting with id {error}", file=sys.stderr)
             return 1
-        if args.command == "render":
-            self._render(meeting_dir, pipeline.conversation(meeting_dir))
-            return 0
         background: bool = getattr(args, "background", False)
-        if background:
-            session.write(meeting_dir, self._session(meeting_dir, Phase.PROCESSING))
-        try:
-            return self._write_note(
-                meeting_dir, transcribe=args.command == "transcribe", background=background
-            )
-        except Exception as error:
-            if not background:
-                raise
-            self._background_failed(meeting_dir, error)
-            return 1
-        finally:
-            if background:
+        with ExitStack() as operation:
+            # A spawning parent publishes our session and releases its operation
+            # claim before releasing this lock. Models run after this block.
+            with session.lock(self.store):
+                if not operation.enter_context(session.operation_lock(meeting_dir)):
+                    return self._operation_busy(meeting_dir, background)
+                current = session.read(meeting_dir)
+                if current is not None:
+                    if current.phase in (Phase.RECORDING, Phase.STOPPING):
+                        self._say(
+                            f"Capture is unfinished for “{_title(meeting_dir)}”. "
+                            "Run `notes stop` before processing it.",
+                            notify=background,
+                            error=True,
+                        )
+                        return 1
+                    if current.phase == Phase.PENDING and args.command != "transcribe":
+                        return self._pending_retry(meeting_dir)
+                    if current.phase == Phase.PROCESSING and session.is_running(
+                        current, self.processes
+                    ):
+                        if not (background and current.pid == os.getpid()):
+                            return self._operation_busy(meeting_dir, background)
+                session.write(meeting_dir, self._session(meeting_dir, Phase.PROCESSING))
+            try:
+                if args.command == "render":
+                    self._render(meeting_dir, pipeline.conversation(meeting_dir))
+                    return 0
+                return self._write_note(
+                    meeting_dir, transcribe=args.command == "transcribe", background=background
+                )
+            except Exception as error:
+                if not background:
+                    raise
+                self._background_failed(meeting_dir, error)
+                return 1
+            finally:
                 session.clear(meeting_dir, os.getpid())
+
+    def _operation_busy(self, meeting_dir: MeetingDir, background: bool) -> int:
+        self._say(
+            f"“{_title(meeting_dir)}” is busy. Retry when its current operation finishes.",
+            notify=background,
+            error=True,
+        )
+        return 1
 
 
 def main(
