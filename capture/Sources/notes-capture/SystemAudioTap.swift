@@ -9,6 +9,15 @@ final class SystemAudioTap {
     private var tapID = AudioObjectID(kAudioObjectUnknown)
     private var aggregateID = AudioObjectID(kAudioObjectUnknown)
     private var ioProcID: AudioDeviceIOProcID?
+    private let callbackLock = NSLock()
+    private var callbackTime: UInt64?
+
+    /// Receipt time, independent of converted samples, gaps or digital silence.
+    var lastCallbackHostTime: UInt64? {
+        callbackLock.lock()
+        defer { callbackLock.unlock() }
+        return callbackTime
+    }
 
     init() throws {
         let description = CATapDescription(stereoGlobalTapButExcludeProcesses: ownProcessObject().map { [$0] } ?? [])
@@ -49,10 +58,16 @@ final class SystemAudioTap {
     /// The "System Audio Recording" permission prompt, if any, appears here.
     func start(onBuffer: @escaping (AVAudioPCMBuffer, UInt64) -> Void) throws {
         let format = self.format
+        // Capture the timing fields without retaining the tap from its own IO proc.
+        let lock = callbackLock
         try check(AudioDeviceCreateIOProcIDWithBlock(&ioProcID, aggregateID, DispatchQueue(label: "tap.io")) {
-            _, input, inputTime, _, _ in
+            [weak self] _, input, inputTime, _, _ in
             guard let buffer = AVAudioPCMBuffer(pcmFormat: format, bufferListNoCopy: input, deallocator: nil)
             else { return }
+            guard buffer.frameLength > 0 else { return }
+            lock.lock()
+            self?.callbackTime = mach_absolute_time()
+            lock.unlock()
             onBuffer(buffer, inputTime.pointee.mHostTime)
         }, "create IO proc")
         try check(AudioDeviceStart(aggregateID, ioProcID), "start system audio capture")
