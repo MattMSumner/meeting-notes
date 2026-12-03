@@ -1,7 +1,8 @@
-# Handoff — 2026-12-03, four audit follow-ups ready
+# Handoff — 2026-12-03, four audit follow-ups shipped
 
-The owner requested four fixes from the fresh code audit. All four have independent source
-review and remain open and unmerged. Only owner `shipit` authorizes merging.
+The owner approved shipping all four fixes from the fresh code audit. PRs 29–32 are merged
+into main through `git shipit`, and their feature branches were deleted locally and remotely.
+Independent source and composition reviews passed.
 
 | Fix | PR |
 | --- | --- |
@@ -14,10 +15,10 @@ The combined source tree passes formatting, lint, full strict typing, 821 Python
 (6 integration tests excluded), and 58 synthetic Swift tests. Checks use synthetic data;
 no inference, real meetings or audio hardware were used for source validation.
 
-Signed capture-app installation and local shortcut refresh are separate from source review.
+Signed capture-app installation and local shortcut refresh remain separate from source merges.
 The installer keeps its default recording check; `--skip-check` explicitly installs without
 activating audio capture. Local launchers should use the stable repository entry point,
-which picks up Python changes after they are shipped, rather than a disposable worktree.
+which picks up shipped Python changes, rather than a disposable worktree.
 No live model or capture-quality claim follows from the synthetic checks.
 
 M9 remains retired and M10 cancelled. M11/M12 remain discussion only; these maintenance
