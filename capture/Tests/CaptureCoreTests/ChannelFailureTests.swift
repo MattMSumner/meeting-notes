@@ -254,3 +254,101 @@ func unsupportedConverterRebuildFailsInsteadOfDroppingAudio(gap: Bool) throws {
     }
     #expect(sinks.allSatisfy { $0.closes == 1 })
 }
+
+@Test func transientMicRestartFailureRecoversWhileBothWritersContinue() throws {
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let me = try ChannelWriter(file: Sink(), inputFormat: mono, clock: ticks, makeConverter: { format, _ in
+        Converter(format: format)
+    })
+    let them = try ChannelWriter(file: Sink(), inputFormat: mono, clock: ticks, makeConverter: { format, _ in
+        Converter(format: format)
+    })
+    me.append(audio(), hostTime: 0)
+    them.append(audio(), hostTime: 0)
+    var policy = MicRestartPolicy()
+    policy.started(at: 0)
+    var attempts = 0
+    func restart(at time: Double) {
+        guard policy.beginAttempt(at: time) else { return }
+        do {
+            attempts += 1
+            if attempts == 1 { throw NSError(domain: "SyntheticMic", code: 1) }
+            policy.succeeded()
+        } catch {
+            policy.failed("synthetic restart failure: \(error)")
+        }
+    }
+
+    restart(at: 3)
+    #expect(attempts == 1)
+    #expect(policy.pendingError != nil)
+    // Record's loop continues because recoverable mic loss is not a writer failure.
+    #expect(me.error == nil)
+    #expect(them.error == nil)
+    them.append(audio(), hostTime: 3_000_000_000)
+    restart(at: 5.999)
+    #expect(attempts == 1)
+    restart(at: 6)
+    #expect(attempts == 2)
+    #expect(policy.pendingError == nil)
+    me.append(audio(), hostTime: 6_000_000_000)
+    them.append(audio(), hostTime: 6_000_000_000)
+    #expect(me.silenceSoFar.nonZeroCount == 320)
+    #expect(them.silenceSoFar.nonZeroCount == 480)
+    let errors = policy.pendingError.map { ["me": $0] } ?? [:]
+    let manifest = try CaptureManifest.finish(
+        writers: ["me": me, "them": them], errors: errors,
+        startedAt: Date(timeIntervalSince1970: 0), recordingStart: 0, to: directory, clock: ticks)
+
+    #expect(!manifest.hasErrors)
+    #expect(manifest.channels["me"]?.error == nil)
+    #expect(manifest.channels["them"]?.error == nil)
+    #expect(me.finish().silence.nonZeroCount == 320)
+    #expect(them.finish().silence.nonZeroCount == 480)
+}
+
+@Test(arguments: [false, true])
+func unresolvedMicLossIsReportedAtStopWithoutReplacingAWriterFailure(writeFails: Bool) throws {
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let meSink = try Sink(writesBeforeFailure: writeFails ? 0 : .max)
+    let themSink = try Sink()
+    func writer(_ sink: Sink) throws -> ChannelWriter {
+        try ChannelWriter(file: sink, inputFormat: mono, makeConverter: { format, _ in Converter(format: format) })
+    }
+    let me = try writer(meSink)
+    let them = try writer(themSink)
+    me.append(audio(), hostTime: 0)
+    them.append(audio(), hostTime: 0)
+    var policy = MicRestartPolicy()
+    policy.started(at: 0)
+    let attempt1 = policy.beginAttempt(at: 3)
+    #expect(attempt1)
+    policy.failed("first unresolved mic restart failure")
+    let attempt2 = policy.beginAttempt(at: 6)
+    #expect(attempt2)
+    policy.failed("later unresolved mic restart failure")
+    #expect(policy.pendingError == "first unresolved mic restart failure")
+    #expect((me.error != nil) == writeFails)
+    #expect(them.error == nil)
+    them.append(audio(), hostTime: 1)
+    let manifest = try CaptureManifest.finish(
+        writers: ["me": me, "them": them], errors: ["me": policy.pendingError!],
+        startedAt: Date(timeIntervalSince1970: 0), recordingStart: 0, to: directory)
+
+    #expect(manifest.hasErrors)
+    if writeFails {
+        #expect(manifest.channels["me"]?.error?.contains("write failed") == true)
+    } else {
+        #expect(manifest.channels["me"]?.error == "first unresolved mic restart failure")
+    }
+    #expect(manifest.channels["me"]?.durationSeconds == (writeFails ? 0 : 0.01))
+    #expect(manifest.channels["them"]?.error == nil)
+    #expect(them.finish().silence.nonZeroCount == 320)
+    #expect(meSink.closes == 1)
+    #expect(themSink.closes == 1)
+    #expect(try CaptureManifest.decode(Data(contentsOf: directory.appendingPathComponent("capture.json"))) == manifest)
+}

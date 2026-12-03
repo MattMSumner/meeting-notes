@@ -43,6 +43,7 @@ func record(to directory: URL) throws -> Int32 {
     var tap: SystemAudioTap?
     var writers: [String: ChannelWriter] = [:]
     var errors: [String: String] = [:]
+    var micRestarts = MicRestartPolicy()
     var activeChannel = "me"
     do {
         // Mic first, so a Bluetooth headset switches into call mode as early as possible.
@@ -50,25 +51,25 @@ func record(to directory: URL) throws -> Int32 {
         let meWriter = try ChannelWriter(url: directory.appendingPathComponent("me.wav"), inputFormat: mic.format)
         writers["me"] = meWriter
         // Restart the mic if its input changes or it stops delivering, at most every few seconds.
-        var lastMicRestart = Date()
         func restartMic(_ why: String) {
-            guard Date().timeIntervalSince(lastMicRestart) >= micRestartInterval else { return }
-            lastMicRestart = Date()
+            guard micRestarts.beginAttempt(at: Date().timeIntervalSince(startedAt)) else { return }
             do {
                 try mic.restart()
+                micRestarts.succeeded()
                 warn(String(format: "[%.2fs] %@; restarted the mic (now %@)",
                              Date().timeIntervalSince(startedAt), why, describe(mic.format)))
             } catch {
-                meWriter.fail("\(why) and the mic couldn't be restarted: \(error)")
+                let message = "\(why) and the mic couldn't be restarted: \(error)"
+                micRestarts.failed(message)
+                warn("ERROR: \(message)")
             }
         }
-        lastMicRestart = .distantPast
         micStarted = true
         try mic.start(
             onBuffer: { buffer, hostTime in meWriter.append(buffer, hostTime: hostTime) },
             onConfigurationChange: { restartMic("mic input changed") }
         )
-        lastMicRestart = Date()
+        micRestarts.started(at: Date().timeIntervalSince(startedAt))
 
         activeChannel = "them"
         var currentTap = try SystemAudioTap()
@@ -124,6 +125,7 @@ func record(to directory: URL) throws -> Int32 {
 
     tap?.stop()
     if micStarted { mic.stop() }
+    if let error = micRestarts.pendingError { errors["me"] = error }
     let manifest = try CaptureManifest.finish(
         writers: writers, errors: errors, startedAt: startedAt, recordingStart: start, to: directory)
     for (name, channel) in manifest.channels.sorted(by: { $0.key < $1.key }) {
@@ -139,6 +141,5 @@ private func describe(_ format: AVAudioFormat) -> String {
     "\(Int(format.sampleRate / 1000)) kHz \(format.channelCount == 1 ? "mono" : "\(format.channelCount) ch")"
 }
 
-/// How long without mic buffers counts as stalled, and the least time between restarts.
+/// How long without mic buffers counts as stalled.
 private let micStallSeconds: TimeInterval = 3
-private let micRestartInterval: TimeInterval = 3
