@@ -1,3 +1,5 @@
+import json
+from collections.abc import Iterable
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -45,6 +47,70 @@ def seed_transcription(meeting_dir: MeetingDir, previous: str) -> None:
     else:
         meeting_dir.save_transcription(channels)
     meeting_dir.save_summary(SUMMARY)
+
+
+@pytest.mark.parametrize("channel_state", ["silent", "no-offset", "excluded"])
+@pytest.mark.parametrize("migrated", [False, True])
+def test_unused_legacy_channel_corruption_does_not_block_conversation_or_render(
+    recording: MeetingDir, tmp_path: Path, channel_state: str, migrated: bool
+):
+    mic = [Segment(0, 1, "Healthy mic.")]
+    recording.save_segments("me", mic)
+    recording.save_summary(SUMMARY)
+    manifest_file = recording.path / "capture.json"
+    manifest = json.loads(manifest_file.read_text())
+    if channel_state == "silent":
+        manifest["channels"]["them"]["all_zero"] = True
+    elif channel_state == "no-offset":
+        manifest["channels"]["them"]["offset_seconds"] = None
+    else:
+        del manifest["channels"]["them"]
+    manifest_file.write_text(json.dumps(manifest))
+    broken = recording.segments_file("them")
+    broken.write_text("{broken unused legacy channel")
+    if migrated:
+        recording.save_transcription({"me": mic})
+        recording.save_summary(SUMMARY)
+
+    assert recording.load_segments("me") == mic
+    assert recording.load_summary() == SUMMARY
+    talk = conversation(recording)
+
+    assert talk.transcribed
+    assert talk.lines == [Line(0, "Me", "Healthy mic.")]
+    assert talk.transcription is not None
+    assert talk.transcription.channels == {"me": mic}
+    assert (talk.transcription.generation is not None) is migrated
+    if channel_state == "silent":
+        assert len(talk.warnings) == 1 and "silent (all zeros)" in talk.warnings[0]
+    elif channel_state == "no-offset":
+        assert len(talk.warnings) == 1 and 'No "Them" audio was recorded' in talk.warnings[0]
+    else:
+        assert talk.warnings == []
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+    rendered = render(recording, talk, config)
+    assert SUMMARY.overview in rendered.note.read_text()
+    assert "Healthy mic." in rendered.transcript.read_text()
+    assert broken.read_text() == "{broken unused legacy channel"
+
+
+@pytest.mark.parametrize("corrupt_channel", ["me", "them"])
+@pytest.mark.parametrize("migrated", [False, True])
+def test_required_channel_corruption_is_rejected(
+    recording: MeetingDir, corrupt_channel: str, migrated: bool
+):
+    seed_transcription(recording, "legacy")
+    if migrated:
+        recording.save_transcription(recording.load_transcription().channels)
+        payload = json.loads(recording.transcription_file.read_text())
+        payload["channels"][corrupt_channel] = [{"text": "Incomplete required segment."}]
+        recording.transcription_file.write_text(json.dumps(payload))
+    else:
+        recording.segments_file(corrupt_channel).write_text("{broken required channel")
+        assert recording.load_summary() == SUMMARY
+
+    with pytest.raises(ValueError):
+        conversation(recording)
 
 
 @pytest.mark.parametrize("previous", ["none", "legacy", "generation"])
@@ -163,8 +229,10 @@ def test_conversation_keeps_one_snapshot_when_another_generation_is_published(
     replacement = {"me": [Segment(0, 1, "New mic.")], "them": [Segment(2, 3, "New system.")]}
     reads: list[MeetingDir] = []
 
-    def publish_after_read(meeting_dir: MeetingDir):
-        snapshot = load_transcription(meeting_dir)
+    def publish_after_read(
+        meeting_dir: MeetingDir, *, legacy_channels: Iterable[str] = ("me", "them")
+    ):
+        snapshot = load_transcription(meeting_dir, legacy_channels=legacy_channels)
         reads.append(meeting_dir)
         meeting_dir.save_transcription(replacement)
         return snapshot

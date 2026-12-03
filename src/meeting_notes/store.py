@@ -5,6 +5,7 @@ re-run on its own (for example after changing the transcription model)."""
 
 import hashlib
 import json
+from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
@@ -158,7 +159,7 @@ class MeetingDir:
         atomic_write_text(self.segments_file(channel), json.dumps(payload, indent=2) + "\n")
 
     def load_segments(self, channel: str) -> list[Segment]:
-        transcription = self.load_transcription()
+        transcription = self.load_transcription(legacy_channels=(channel,))
         try:
             return transcription.channels[channel]
         except KeyError:
@@ -173,13 +174,15 @@ class MeetingDir:
         saved = _StoredTranscription(generation=uuid4().hex, channels=channels)
         atomic_write_text(self.transcription_file, saved.model_dump_json(indent=2) + "\n")
 
-    def load_transcription(self) -> Transcription:
-        """Read one authoritative generation, falling back only for unmigrated meetings."""
+    def load_transcription(
+        self, *, legacy_channels: Iterable[str] = ("me", "them")
+    ) -> Transcription:
+        """Read the full committed map, or only requested channels for legacy meetings."""
         try:
             text = self.transcription_file.read_text()
         except FileNotFoundError:
             channels: dict[str, list[Segment]] = {}
-            for channel in ("me", "them"):
+            for channel in legacy_channels:
                 try:
                     text = self.segments_file(channel).read_text()
                 except FileNotFoundError:
@@ -197,15 +200,23 @@ class MeetingDir:
     @property
     def summary_file(self) -> Path:
         """The current generation's summary path, which may not exist yet."""
-        return self._summary_file(self.load_transcription())
+        return self._summary_file(self.load_transcription(legacy_channels=()))
 
     def save_summary(self, summary: Summary, *, transcription: Transcription | None = None) -> None:
-        snapshot = transcription if transcription is not None else self.load_transcription()
+        snapshot = (
+            transcription
+            if transcription is not None
+            else self.load_transcription(legacy_channels=())
+        )
         atomic_write_text(self._summary_file(snapshot), summary.model_dump_json(indent=2) + "\n")
 
     def load_summary(self, *, transcription: Transcription | None = None) -> Summary | None:
         """The saved summary, or None if there isn't one. Raises SummaryError if it's unreadable."""
-        snapshot = transcription if transcription is not None else self.load_transcription()
+        snapshot = (
+            transcription
+            if transcription is not None
+            else self.load_transcription(legacy_channels=())
+        )
         try:
             text = self._summary_file(snapshot).read_text()
             return Summary.model_validate_json(text)
@@ -216,7 +227,11 @@ class MeetingDir:
 
     def clear_summary(self, *, transcription: Transcription | None = None) -> None:
         """Removes the summary, e.g. because the transcript it summarized has changed."""
-        snapshot = transcription if transcription is not None else self.load_transcription()
+        snapshot = (
+            transcription
+            if transcription is not None
+            else self.load_transcription(legacy_channels=())
+        )
         self._summary_file(snapshot).unlink(missing_ok=True)
 
     def write_unless_edited(self, files: dict[Path, str]) -> list[Path]:

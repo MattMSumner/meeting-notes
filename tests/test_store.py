@@ -33,6 +33,75 @@ def test_round_trips_segments_per_channel(tmp_path: Path):
     assert meeting_dir.segments_file("me").name == "segments.me.json"
 
 
+@pytest.mark.parametrize("corrupt_channel", ["me", "them"])
+def test_legacy_segment_reads_ignore_unrelated_corruption(tmp_path: Path, corrupt_channel: str):
+    meeting_dir = MeetingDir(tmp_path)
+    healthy_channel = "them" if corrupt_channel == "me" else "me"
+    segments = [Segment(0, 1, "Healthy channel.")]
+    meeting_dir.save_segments(healthy_channel, segments)
+    meeting_dir.segments_file(corrupt_channel).write_text("{broken legacy channel")
+
+    assert meeting_dir.load_segments(healthy_channel) == segments
+    with pytest.raises(ValueError):
+        meeting_dir.load_segments(corrupt_channel)
+
+
+@pytest.mark.parametrize("corrupt_channel", ["me", "them"])
+def test_legacy_summary_operations_do_not_decode_channel_files(
+    tmp_path: Path, corrupt_channel: str
+):
+    meeting_dir = MeetingDir(tmp_path)
+    healthy_channel = "them" if corrupt_channel == "me" else "me"
+    meeting_dir.save_segments(healthy_channel, [Segment(0, 1, "Healthy channel.")])
+    broken = meeting_dir.segments_file(corrupt_channel)
+    broken.write_text("{broken legacy channel")
+    summary = Summary(overview="Healthy summary.", key_points=[], decisions=[], action_items=[])
+
+    assert meeting_dir.summary_file == tmp_path / "summary.json"
+    meeting_dir.save_summary(summary)
+    assert meeting_dir.load_summary() == summary
+    meeting_dir.clear_summary()
+    assert meeting_dir.load_summary() is None
+    assert broken.read_text() == "{broken legacy channel"
+
+
+def test_migrated_transcription_ignores_legacy_channel_selection(tmp_path: Path):
+    meeting_dir = MeetingDir(tmp_path)
+    meeting_dir.segments_file("them").write_text("{broken legacy channel")
+    channels = {"me": [Segment(0, 1, "Mic.")], "them": [Segment(2, 3, "System.")]}
+    meeting_dir.save_transcription(channels)
+
+    assert meeting_dir.load_transcription(legacy_channels=("me",)).channels == channels
+    assert meeting_dir.load_transcription(legacy_channels=()).channels == channels
+    assert meeting_dir.load_segments("them") == channels["them"]
+
+
+@pytest.mark.parametrize("invalid_json", [False, True])
+def test_migrated_reads_reject_invalid_committed_state_instead_of_using_flat_files(
+    tmp_path: Path, invalid_json: bool
+):
+    meeting_dir = MeetingDir(tmp_path)
+    channels = {"me": [Segment(0, 1, "Healthy mic.")], "them": [Segment(2, 3, "Healthy system.")]}
+    for channel, segments in channels.items():
+        meeting_dir.save_segments(channel, segments)
+    meeting_dir.save_summary(
+        Summary(overview="Legacy summary.", key_points=[], decisions=[], action_items=[])
+    )
+    meeting_dir.save_transcription(channels)
+    payload = json.loads(meeting_dir.transcription_file.read_text())
+    payload["channels"]["them"] = [{"text": "Incomplete segment."}]
+    meeting_dir.transcription_file.write_text("{broken" if invalid_json else json.dumps(payload))
+
+    for read in (
+        lambda: meeting_dir.load_transcription(legacy_channels=("me",)),
+        lambda: meeting_dir.load_transcription(legacy_channels=()),
+        lambda: meeting_dir.load_segments("me"),
+        meeting_dir.load_summary,
+    ):
+        with pytest.raises(ValueError):
+            read()
+
+
 def test_transcription_migration_preserves_legacy_files_and_associates_summaries(tmp_path: Path):
     meeting_dir = MeetingDir(tmp_path)
     original = [Segment(0, 1, "Original.")]

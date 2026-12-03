@@ -48,7 +48,13 @@ def conversation(meeting_dir: MeetingDir) -> Conversation:
     """Both sides' transcribed segments, interleaved in time."""
     state = meeting_dir.capture_state()
     captures = state.captures
-    transcription = meeting_dir.load_transcription()
+    transcription = meeting_dir.load_transcription(
+        legacy_channels=(
+            channel
+            for channel, capture in captures.items()
+            if channel in SPEAKERS and capture.has_audio
+        )
+    )
     tracks: list[SpeakerTrack] = []
     warnings = [state.warning] if state.warning is not None else []
     transcribed = True
