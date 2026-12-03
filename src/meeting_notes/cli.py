@@ -17,7 +17,13 @@ from meeting_notes.calendar import Calendar, CaptureCalendar, Event, meeting_now
 from meeting_notes.config import Config
 from meeting_notes.macos import Desktop, DesktopError, MacDesktop
 from meeting_notes.meeting import Meeting
-from meeting_notes.recorder import CaptureError, CaptureNotInstalled, CaptureRecorder, Recorder
+from meeting_notes.recorder import (
+    CaptureError,
+    CaptureNotInstalled,
+    CaptureRecorder,
+    CaptureStillRunning,
+    Recorder,
+)
 from meeting_notes.render import timestamp
 from meeting_notes.session import Active, Phase, Processes, Session, SystemProcesses
 from meeting_notes.store import MeetingDir, MeetingNotFound, MeetingStore
@@ -481,67 +487,93 @@ class _Commands:
                 session.write(meeting_dir, self._session(meeting_dir, Phase.RECORDING))
             try:
                 return self._record_then_write_note(meeting_dir, args, signals)
+            except CaptureStillRunning as error:
+                details = "\n".join([str(error), *getattr(error, "__notes__", [])])
+                self._say(
+                    f"Couldn't confirm capture stopped for “{_title(meeting_dir)}” ({details}). "
+                    "Run `notes stop` to recover it.",
+                    notify=args.background,
+                    error=True,
+                )
+                return 1
             except Exception as error:
                 if not args.background:
                     raise
                 self._background_failed(meeting_dir, error)
                 return 1
-            finally:
-                session.clear(meeting_dir, os.getpid())
-                session.stop_request_file(meeting_dir).unlink(missing_ok=True)
 
     def _record_then_write_note(
         self, meeting_dir: MeetingDir, args: argparse.Namespace, signals: _StopSignals
     ) -> int:
-        title = _title(meeting_dir)
-        background: bool = args.background
-        duration = (
-            min(args.duration, self.config.max_recording_seconds)
-            if args.duration is not None
-            else self.config.max_recording_seconds
-        )
-        if background:
-            self.desktop.notify(f"Recording “{title}”. Automatic stop after {duration:g}s.")
+        keep_capture = False
         try:
+            title = _title(meeting_dir)
+            background: bool = args.background
+            duration = (
+                min(args.duration, self.config.max_recording_seconds)
+                if args.duration is not None
+                else self.config.max_recording_seconds
+            )
+            if background:
+                self.desktop.notify(f"Recording “{title}”. Automatic stop after {duration:g}s.")
+            capture_error: BaseException | None = None
             try:
-                limit_reached = _record(
-                    meeting_dir, duration, self.make_recorder(self.config), signals.stop
-                )
-            finally:
-                # Stop sends signals while holding this same lock. Publish the
-                # handoff before restoring SIGINT, so later Stops only wait.
-                with session.lock(self.store):
-                    session.write(meeting_dir, self._session(meeting_dir, Phase.STOPPING))
-                    signals.end()
-        except CaptureNotInstalled as error:
-            self._say(str(error), notify=background, error=True)
-            return 1
-        except CaptureError as error:
-            # Whatever was recorded is still worth transcribing.
-            if not meeting_dir.captures():
+                try:
+                    limit_reached = _record(
+                        meeting_dir, duration, self.make_recorder(self.config), signals.stop
+                    )
+                except (CaptureStillRunning, KeyboardInterrupt, SystemExit) as error:
+                    # Persistence is best effort; uncertainty must survive even when
+                    # publishing STOPPING fails and the old RECORDING session remains.
+                    keep_capture = True
+                    capture_error = error
+                    raise
+                finally:
+                    try:
+                        # Stop sends signals while holding this same lock. Publish the
+                        # handoff before restoring SIGINT, so later Stops only wait.
+                        with session.lock(self.store):
+                            session.write(meeting_dir, self._session(meeting_dir, Phase.STOPPING))
+                            signals.end()
+                    except BaseException as error:
+                        if capture_error is None:
+                            raise
+                        capture_error.add_note(f"Couldn't publish capture STOPPING: {error}")
+            except CaptureNotInstalled as error:
+                self._say(str(error), notify=background, error=True)
+                return 1
+            except CaptureStillRunning:
+                raise
+            except CaptureError as error:
+                # Whatever was recorded is still worth transcribing.
+                if not meeting_dir.captures():
+                    self._say(
+                        f"Recording “{title}” failed ({error}). No audio was saved.",
+                        notify=background,
+                        error=True,
+                    )
+                    return 1
                 self._say(
-                    f"Recording “{title}” failed ({error}). No audio was saved.",
+                    f"Recording “{title}” ended with an error ({error}). Writing the note from "
+                    f"what was saved. To retry later: notes transcribe {meeting_dir.id}",
                     notify=background,
                     error=True,
                 )
-                return 1
-            self._say(
-                f"Recording “{title}” ended with an error ({error}). Writing the note from "
-                f"what was saved. To retry later: notes transcribe {meeting_dir.id}",
-                notify=background,
-                error=True,
-            )
-        else:
-            if limit_reached:
-                self._say(
-                    f"Recording time limit reached ({duration:g}s). Stopped “{title}”; "
-                    "writing the note…",
-                    notify=background,
-                )
-            elif background:
-                self.desktop.notify(f"Stopped recording “{title}”. Writing the note…")
-        session.write(meeting_dir, self._session(meeting_dir, Phase.PROCESSING))
-        return self._write_note(meeting_dir, transcribe=True, background=background)
+            else:
+                if limit_reached:
+                    self._say(
+                        f"Recording time limit reached ({duration:g}s). Stopped “{title}”; "
+                        "writing the note…",
+                        notify=background,
+                    )
+                elif background:
+                    self.desktop.notify(f"Stopped recording “{title}”. Writing the note…")
+            session.write(meeting_dir, self._session(meeting_dir, Phase.PROCESSING))
+            return self._write_note(meeting_dir, transcribe=True, background=background)
+        finally:
+            if not keep_capture:
+                session.clear(meeting_dir, os.getpid())
+                session.stop_request_file(meeting_dir).unlink(missing_ok=True)
 
     def _background_failed(self, meeting_dir: MeetingDir, error: Exception) -> None:
         """A background job failed unexpectedly. Its log gets the details; the user, who has

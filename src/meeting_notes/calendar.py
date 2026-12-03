@@ -7,11 +7,15 @@ done here, so it can be tested without a calendar."""
 import json
 import subprocess
 import sys
+import tempfile
+import time
 from collections.abc import Sequence
 from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any, Protocol
+
+from meeting_notes.recorder import CaptureProcess, CaptureStillRunning
 
 # A meeting is suggested from this long before it starts (joining a call a bit early).
 EARLY_START = timedelta(minutes=5)
@@ -100,23 +104,38 @@ class CaptureCalendar:
         if not self.binary.is_file():
             return []
         try:
-            result = subprocess.run(
-                [str(self.binary), "calendar", "--from", _iso(start), "--to", _iso(end)],
-                capture_output=True,
-                text=True,
-                timeout=TIMEOUT_SECONDS,
-            )
+            # A relaunched child can inherit pipes after its wrapper exits. Files avoid
+            # waiting for EOF from that child while we are trying to shut it down.
+            with (
+                tempfile.TemporaryFile(mode="w+t") as out,
+                tempfile.TemporaryFile(mode="w+t") as err,
+            ):
+                with CaptureProcess(
+                    [str(self.binary), "calendar", "--from", _iso(start), "--to", _iso(end)],
+                    stdout=out,
+                    stderr=err,
+                    stop_timeout=1,
+                ) as capture:
+                    deadline = time.monotonic() + TIMEOUT_SECONDS
+                    while not capture.exited():
+                        remaining = deadline - time.monotonic()
+                        if remaining <= 0:
+                            raise subprocess.TimeoutExpired(str(self.binary), TIMEOUT_SECONDS)
+                        time.sleep(min(0.05, remaining))
+                out.seek(0)
+                err.seek(0)
+                stdout, stderr = out.read(), err.read()
         except subprocess.TimeoutExpired:
             print("Couldn't read the calendar: it took too long.", file=sys.stderr)
             return []
-        except OSError as error:
+        except (OSError, CaptureStillRunning) as error:
             print(f"Couldn't read the calendar: {error}", file=sys.stderr)
             return []
-        if result.returncode != 0:
-            print(f"Couldn't read the calendar: {result.stderr.strip()}", file=sys.stderr)
+        if capture.process.returncode != 0:
+            print(f"Couldn't read the calendar: {stderr.strip()}", file=sys.stderr)
             return []
         try:
-            return parse_events(result.stdout)
+            return parse_events(stdout)
         except (ValueError, KeyError, TypeError) as error:
             print(f"Couldn't read the calendar: {error}", file=sys.stderr)
             return []
