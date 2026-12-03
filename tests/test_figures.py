@@ -225,6 +225,27 @@ def test_spoken_decimals_do_not_join_unsupported_or_separate_phrases(said: str, 
     assert unsaid_numbers(summary(invented), said) == [invented]
 
 
+@pytest.mark.parametrize("integer", ["seventy", "70"])
+@pytest.mark.parametrize("fraction", ["five6", "five oh", "five oh six"])
+def test_spoken_decimal_rejects_a_malformed_fraction_prefix(integer: str, fraction: str):
+    said = f"{integer} point {fraction} hours"
+
+    assert 70.5 not in {value for _, value in numbers(said)}
+    assert unsaid_numbers(summary("70.5 hours"), said) == ["70.5"]
+
+
+@pytest.mark.parametrize("integer", ["seventy", "70"])
+@pytest.mark.parametrize(
+    "following",
+    [" hours", ", six hours", "\nsix hours", " [00:00:34] six hours", ", oh six hours"],
+)
+def test_spoken_decimal_can_end_before_a_separate_phrase(integer: str, following: str):
+    said = f"{integer} point five{following}"
+
+    assert list(numbers(said))[0] == (f"{integer} point five", 70.5)
+    assert unsaid_numbers(summary("70.5 hours; 70.56 hours"), said) == ["70.56"]
+
+
 def test_decimal_speaker_labels_are_not_spoken_evidence():
     assert unsaid_numbers(summary("70.5 hours"), "[00:00:00] Agent 70.5: Hello.") == ["70.5"]
 

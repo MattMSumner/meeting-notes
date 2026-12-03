@@ -403,3 +403,17 @@ def test_still_corrects_a_decimal_without_spoken_evidence(speech: str):
     assert result.overview == "Planned the release."
     assert len(ollama.requests) == 2
     assert "Nobody said these numbers: 70.5." in ollama.requests[1]["messages"][-1]["content"]
+
+
+@pytest.mark.parametrize("integer", ["seventy", "70"])
+@pytest.mark.parametrize("fraction", ["five6", "five oh", "five oh six"])
+def test_corrects_a_decimal_from_a_malformed_fraction_prefix(integer: str, fraction: str):
+    ollama = FakeOllama(with_key_point("70.5 hours."), GOOD)
+
+    result = summarizer(ollama).summarize(
+        MEETING, f"[00:00:33] Sam: {integer} point {fraction} hours."
+    )
+
+    assert result.overview == "Planned the release."
+    assert len(ollama.requests) == 2
+    assert "Nobody said these numbers: 70.5." in ollama.requests[1]["messages"][-1]["content"]

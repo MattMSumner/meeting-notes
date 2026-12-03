@@ -647,6 +647,15 @@ def test_capture_failure_warns_and_only_transcribes_usable_partial_audio(
         ("70.5 hours.", "Seventy point zero five hours.", True),
         ("70.5 hours.", "Seventy point, five hours.", True),
         ("$70.5k.", "Seventy point five dollars.", True),
+        ("70.5 hours.", "Seventy point five6 hours.", True),
+        ("70.5 hours.", "70 point five6 hours.", True),
+        ("70.5 hours.", "Seventy point five oh hours.", True),
+        ("70.5 hours.", "70 point five oh hours.", True),
+        ("70.5 hours.", "Seventy point five oh six hours.", True),
+        ("70.5 hours.", "70 point five oh six hours.", True),
+        ("70.5 hours.", "70 point five, six hours.", False),
+        ("70.5 hours.", "70 point five\nsix hours.", False),
+        ("70.5 hours.", "70 point five [00:00:34] six hours.", False),
     ],
 )
 def test_render_validates_numbers_against_speech_only(

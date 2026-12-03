@@ -74,8 +74,8 @@ def _numbers(text: str) -> Iterator[_Number]:
         # Do not accept a valid prefix of a malformed or mixed fractional phrase.
         if not fraction or (
             j < len(tokens)
-            and spaced(j)
-            and (words[j] in (*_UNITS, *_TENS, "hundred", "point") or words[j][0].isdigit())
+            and (spaced(j) or tokens[j - 1].end() == tokens[j].start())
+            and (words[j] in (*_UNITS, *_TENS, "hundred", "point", "oh") or words[j][0].isdigit())
         ):
             return None
         scale = 1.0
