@@ -8,8 +8,10 @@ import json
 from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
-from typing import Any
 
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
+
+from meeting_notes.files import atomic_write_text
 from meeting_notes.meeting import Meeting
 from meeting_notes.summary import Summary, SummaryError
 from meeting_notes.transcript import Segment
@@ -32,6 +34,33 @@ class ChannelCapture:
     @property
     def has_audio(self) -> bool:
         return self.offset is not None and not self.all_zero
+
+
+@dataclass(frozen=True)
+class CaptureState:
+    """Validated capture metadata, or WAV recovery with a warning for the caller."""
+
+    captures: dict[str, ChannelCapture]
+    valid_manifest: bool
+    warning: str | None
+
+
+class _ManifestChannel(BaseModel):
+    # Native capture can add health fields without breaking older readers.
+    model_config = ConfigDict(strict=True, extra="ignore")
+
+    offset_seconds: float | None = Field(default=None, ge=0, allow_inf_nan=False)
+    all_zero: bool = False
+    duration_seconds: float = Field(default=0, ge=0, allow_inf_nan=False)
+    file: str | None = None
+
+
+class _Manifest(BaseModel):
+    model_config = ConfigDict(strict=True, extra="ignore")
+
+    channels: dict[str, _ManifestChannel] = Field(min_length=1)
+    started_at: datetime | None = None
+    sample_rate: int = Field(default=16000, gt=0)
 
 
 class MeetingDir:
@@ -58,36 +87,55 @@ class MeetingDir:
 
     @property
     def has_manifest(self) -> bool:
-        """Whether notes-capture finished cleanly and wrote capture.json."""
-        return (self.path / "capture.json").is_file()
+        """Whether capture.json contains valid completion metadata."""
+        return self.capture_state().valid_manifest
 
-    def captures(self) -> dict[str, ChannelCapture]:
-        """What each channel captured, from capture.json.
+    def capture_state(self) -> CaptureState:
+        """Read completion metadata once; preserve invalid files and recover from WAVs.
 
-        Without capture.json (a meeting from M1, which recorded only me.wav, or a recording
-        that crashed before finishing), every channel file present is used, assumed to
-        start with the recording."""
-        if not self.has_manifest:
-            return {
+        Missing optional fields support older manifests. Invalid metadata never establishes
+        clean completion; callers should repair WAV headers and surface the warning."""
+        manifest = self.path / "capture.json"
+        try:
+            data = _Manifest.model_validate_json(manifest.read_text(encoding="utf-8"))
+            if not {"me", "them"}.intersection(data.channels):
+                raise ValueError("no recording channels")
+            for name, channel in data.channels.items():
+                if channel.file is not None and channel.file != f"{name}.wav":
+                    raise ValueError("channel file mismatch")
+        except FileNotFoundError:
+            reason = "no capture.json"
+        except (OSError, UnicodeError, ValidationError, ValueError):
+            reason = "capture.json is unreadable or invalid; the original file was left untouched"
+        else:
+            return CaptureState(
+                captures={
+                    name: ChannelCapture(offset=channel.offset_seconds, all_zero=channel.all_zero)
+                    for name, channel in data.channels.items()
+                },
+                valid_manifest=True,
+                warning=None,
+            )
+        return CaptureState(
+            captures={
                 channel: ChannelCapture(offset=0.0, all_zero=False)
                 for channel in ("me", "them")
                 if self.audio(channel).is_file()
-            }
-        manifest = self.path / "capture.json"
-        channels: dict[str, dict[str, Any]] = json.loads(manifest.read_text())["channels"]
-        return {
-            name: ChannelCapture(
-                offset=None
-                if data.get("offset_seconds") is None
-                else float(data["offset_seconds"]),
-                all_zero=bool(data.get("all_zero", False)),
-            )
-            for name, data in channels.items()
-        }
+            },
+            valid_manifest=False,
+            warning=(
+                f"The recording didn't finish cleanly ({reason}), so available WAV files are "
+                "assumed to start together. Lines may be slightly out of order."
+            ),
+        )
+
+    def captures(self) -> dict[str, ChannelCapture]:
+        """Channel metadata, falling back to available WAVs at zero offset."""
+        return self.capture_state().captures
 
     def save_segments(self, channel: str, segments: list[Segment]) -> None:
         payload = [s.to_dict() for s in segments]
-        self.segments_file(channel).write_text(json.dumps(payload, indent=2) + "\n")
+        atomic_write_text(self.segments_file(channel), json.dumps(payload, indent=2) + "\n")
 
     def load_segments(self, channel: str) -> list[Segment]:
         return [Segment.from_dict(d) for d in json.loads(self.segments_file(channel).read_text())]
@@ -97,7 +145,7 @@ class MeetingDir:
         return self.path / "summary.json"
 
     def save_summary(self, summary: Summary) -> None:
-        self.summary_file.write_text(summary.model_dump_json(indent=2) + "\n")
+        atomic_write_text(self.summary_file, summary.model_dump_json(indent=2) + "\n")
 
     def load_summary(self) -> Summary | None:
         """The saved summary, or None if there isn't one. Raises SummaryError if it's unreadable."""
@@ -129,9 +177,9 @@ class MeetingDir:
                     skipped.append(path)
                     continue
             path.parent.mkdir(parents=True, exist_ok=True)
-            path.write_text(content)
+            atomic_write_text(path, content)
             written[str(path)] = _sha256(content)
-        written_file.write_text(json.dumps(written, indent=2) + "\n")
+        atomic_write_text(written_file, json.dumps(written, indent=2) + "\n")
         return skipped
 
 
@@ -161,7 +209,7 @@ class MeetingStore:
             "started_at": meeting.started_at.isoformat(),
             "attendees": list(meeting.attendees),
         }
-        (path / "meeting.json").write_text(json.dumps(payload, indent=2) + "\n")
+        atomic_write_text(path / "meeting.json", json.dumps(payload, indent=2) + "\n")
         return MeetingDir(path)
 
     def all(self) -> list[MeetingDir]:

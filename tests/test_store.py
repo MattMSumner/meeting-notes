@@ -4,9 +4,10 @@ from pathlib import Path
 
 import pytest
 
+from meeting_notes import files
 from meeting_notes.meeting import Meeting
 from meeting_notes.store import ChannelCapture, MeetingDir, MeetingNotFound, MeetingStore
-from meeting_notes.summary import SummaryError
+from meeting_notes.summary import Summary, SummaryError
 from meeting_notes.transcript import Segment
 
 STARTED = datetime(2026, 10, 20, 14, 5, tzinfo=timezone(timedelta(hours=-4)))
@@ -118,6 +119,170 @@ def test_recording_that_crashed_before_capture_json_keeps_both_channels(tmp_path
         "me": ChannelCapture(offset=0.0, all_zero=False),
         "them": ChannelCapture(offset=0.0, all_zero=False),
     }
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        b"",
+        b'{"channels":',
+        b"\xff",
+        b"null",
+        b"[]",
+        b"{}",
+        b'{"channels": []}',
+        b'{"channels": {}}',
+        b'{"channels": {"me": null}}',
+        b'{"channels": {"me": []}}',
+        b'{"channels": {"other": {}}}',
+        b'{"channels": {"me": {"offset_seconds": "0.2"}}}',
+        b'{"channels": {"me": {"offset_seconds": true}}}',
+        b'{"channels": {"me": {"offset_seconds": -1}}}',
+        b'{"channels": {"me": {"offset_seconds": NaN}}}',
+        b'{"channels": {"me": {"offset_seconds": Infinity}}}',
+        b'{"channels": {"me": {"offset_seconds": 1e309}}}',
+        b'{"channels": {"me": {"all_zero": "false"}}}',
+        b'{"channels": {"me": {"duration_seconds": -1}}}',
+        b'{"channels": {"me": {"file": "them.wav"}}}',
+        b'{"channels": {"me": {}}, "sample_rate": 0}',
+        b'{"channels": {"me": {}}, "started_at": "invalid"}',
+    ],
+)
+def test_invalid_manifest_is_preserved_and_recovers_available_audio(tmp_path: Path, content: bytes):
+    meeting_dir = MeetingDir(tmp_path)
+    manifest = tmp_path / "capture.json"
+    manifest.write_bytes(content)
+    meeting_dir.audio("me").write_bytes(b"synthetic audio")
+    meeting_dir.audio("them").write_bytes(b"synthetic audio")
+
+    state = meeting_dir.capture_state()
+
+    assert not state.valid_manifest
+    assert not meeting_dir.has_manifest
+    assert state.warning is not None
+    assert "invalid" in state.warning
+    assert "no capture.json" not in state.warning
+    assert state.captures == {
+        "me": ChannelCapture(offset=0.0, all_zero=False),
+        "them": ChannelCapture(offset=0.0, all_zero=False),
+    }
+    assert meeting_dir.captures() == state.captures
+    assert manifest.read_bytes() == content
+    assert set(tmp_path.iterdir()) == {manifest, *(meeting_dir.audio(c) for c in ("me", "them"))}
+
+
+def test_missing_manifest_warning_and_recovery_only_use_existing_wavs(tmp_path: Path):
+    meeting_dir = MeetingDir(tmp_path)
+    meeting_dir.audio("me").write_bytes(b"synthetic audio")
+
+    state = meeting_dir.capture_state()
+
+    assert not state.valid_manifest
+    assert state.warning is not None and "no capture.json" in state.warning
+    assert "invalid" not in state.warning
+    assert state.captures == {"me": ChannelCapture(offset=0.0, all_zero=False)}
+    assert not (tmp_path / "capture.json").exists()
+
+
+def test_minimal_manifest_and_additive_health_fields_remain_compatible(tmp_path: Path):
+    meeting_dir = MeetingDir(tmp_path)
+    (tmp_path / "capture.json").write_text(
+        '{"channels": {"me": {"offset_seconds": 0}, "them": {"error": "synthetic failure"}},'
+        ' "future_health": {"status": "partial"}}'
+    )
+
+    state = meeting_dir.capture_state()
+
+    assert state.valid_manifest
+    assert meeting_dir.has_manifest
+    assert state.warning is None
+    assert state.captures == {
+        "me": ChannelCapture(offset=0.0, all_zero=False),
+        "them": ChannelCapture(offset=None, all_zero=False),
+    }
+
+
+def test_unreadable_manifest_uses_wav_recovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    meeting_dir = MeetingDir(tmp_path)
+    manifest = tmp_path / "capture.json"
+    manifest.write_text('{"channels": {"me": {"offset_seconds": 0}}}')
+    meeting_dir.audio("me").write_bytes(b"synthetic audio")
+    read_text = Path.read_text
+
+    def fail_read(path: Path, *args: object, **kwargs: object) -> str:
+        if path == manifest:
+            raise PermissionError("synthetic read failure")
+        return read_text(path)  # Only capture.json is read in this test.
+
+    monkeypatch.setattr(Path, "read_text", fail_read)
+
+    state = meeting_dir.capture_state()
+
+    assert not state.valid_manifest
+    assert state.warning is not None and "unreadable" in state.warning
+    assert state.captures["me"].has_audio
+    assert manifest.is_file()
+
+
+@pytest.mark.parametrize("output", ["segments", "summary", "vault", "journal"])
+def test_failed_store_replacement_preserves_valid_saved_file(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, output: str
+):
+    meeting_dir = MeetingStore(tmp_path / "meetings").create(Meeting.new("Sync", STARTED))
+    summary = Summary(overview="Original.", key_points=[], decisions=[], action_items=[])
+    meeting_dir.save_segments("me", [Segment(0, 1, "Original.")])
+    meeting_dir.save_summary(summary)
+    note = tmp_path / "vault" / "note.md"
+    meeting_dir.write_unless_edited({note: "Original."})
+    targets = {
+        "segments": meeting_dir.segments_file("me"),
+        "summary": meeting_dir.summary_file,
+        "vault": note,
+        "journal": meeting_dir.path / "written.json",
+    }
+    target = targets[output]
+    original = target.read_bytes()
+    journal = (meeting_dir.path / "written.json").read_bytes()
+    replace = files.os.replace
+
+    def fail_replace(source: Path, destination: Path) -> None:
+        if destination == target:
+            raise OSError("synthetic replace failure")
+        replace(source, destination)
+
+    monkeypatch.setattr(files.os, "replace", fail_replace)
+
+    with pytest.raises(OSError, match="synthetic replace failure"):
+        if output == "segments":
+            meeting_dir.save_segments("me", [Segment(0, 1, "Replacement.")])
+        elif output == "summary":
+            meeting_dir.save_summary(summary.model_copy(update={"overview": "Replacement."}))
+        else:
+            meeting_dir.write_unless_edited({note: "Replacement."})
+
+    assert target.read_bytes() == original
+    assert (meeting_dir.path / "written.json").read_bytes() == journal
+    assert list(tmp_path.rglob("*.tmp")) == []
+
+
+def test_failed_meeting_metadata_write_does_not_publish_partial_json(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    store = MeetingStore(tmp_path)
+
+    def fail_replace(source: Path, destination: Path) -> None:
+        assert destination.name == "meeting.json"
+        assert json.loads(source.read_text())["title"] == "Sync"
+        raise OSError("synthetic replace failure")
+
+    monkeypatch.setattr(files.os, "replace", fail_replace)
+
+    with pytest.raises(OSError, match="synthetic replace failure"):
+        store.create(Meeting.new("Sync", STARTED))
+
+    assert store.all() == []
+    assert list(tmp_path.rglob("meeting.json")) == []
+    assert list(tmp_path.rglob("*.tmp")) == []
 
 
 def test_write_unless_edited_overwrites_its_own_output(tmp_path: Path):

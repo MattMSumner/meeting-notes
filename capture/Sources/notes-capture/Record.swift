@@ -116,7 +116,7 @@ func record(to directory: URL) throws -> Int32 {
             "them": .init(file: "them.wav", stats: them.finish(), recordingStart: start, clock: clock),
         ]
     )
-    try manifest.encoded().write(to: directory.appendingPathComponent("capture.json"))
+    try manifest.encoded().write(to: directory.appendingPathComponent("capture.json"), options: .atomic)
     for (name, channel) in manifest.channels.sorted(by: { $0.key < $1.key }) {
         let offset = channel.offsetSeconds.map { String(format: "starts at %.3fs", $0) } ?? "no audio"
         let silent = channel.allZero ? ", ALL ZEROS" : ""

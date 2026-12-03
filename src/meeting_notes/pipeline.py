@@ -43,15 +43,11 @@ class Conversation:
 
 def conversation(meeting_dir: MeetingDir) -> Conversation:
     """Both sides' transcribed segments, interleaved in time."""
-    captures = meeting_dir.captures()
+    state = meeting_dir.capture_state()
+    captures = state.captures
     tracks: list[SpeakerTrack] = []
-    warnings: list[str] = []
+    warnings = [state.warning] if state.warning is not None else []
     transcribed = True
-    if not meeting_dir.has_manifest and "them" in captures:
-        warnings.append(
-            "The recording didn't finish cleanly (no capture.json), so both sides are assumed "
-            "to start together. Lines may be slightly out of order."
-        )
     for channel, speaker in SPEAKERS.items():
         capture = captures.get(channel)
         if capture is None:
