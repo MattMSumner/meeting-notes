@@ -17,10 +17,11 @@ Post = Callable[[str, dict[str, Any]], dict[str, Any]]
 
 TIMEOUT_SECONDS = 600
 
-# English transcripts run about 3.5 characters per token with qwen3; 3 errs on the side of
-# saying a transcript won't fit.
-CHARS_PER_TOKEN = 3
-# Room left in the context for the model's thinking and its reply.
+# Retain the English sizing heuristic, but count the complete serialized UTF8 request.
+BYTES_PER_TOKEN = 3
+# Extra room for chat template markers, including the next assistant message.
+MESSAGE_TOKENS = 64
+# Room for thinking and the reply, also enforced as the generation limit.
 REPLY_TOKENS = 4096
 
 
@@ -99,16 +100,6 @@ class OllamaSummarizer:
                 + f"\nTranscript:\n\n{transcript}",
             },
         ]
-        # Ollama doesn't refuse a prompt that's too long: it quietly drops part of it (in a
-        # test, 7.4k tokens became 2k with a 4k context) and reports only what it kept. So
-        # the check has to happen before sending.
-        estimate = sum(len(m["content"]) for m in messages) // CHARS_PER_TOKEN + REPLY_TOKENS
-        if estimate > self.num_ctx:
-            raise OllamaError(
-                f"The transcript is too long for the model's context (about {estimate} tokens "
-                f"needed, {self.num_ctx} set), so the summary would miss part of it. "
-                f"Raise MEETING_NOTES_NUM_CTX to at least {estimate}."
-            )
         reply, summary = self._ask(messages)
         # The model sometimes works out a number nobody said, like the rest of a total.
         # One retry, told which; the retry is kept only if it has fewer such numbers, and
@@ -152,28 +143,43 @@ class OllamaSummarizer:
             return reply, parse_summary(reply)
 
     def _chat(self, messages: list[dict[str, str]]) -> str:
-        response = self.post(
-            "/api/chat",
-            {
-                "model": self.model,
-                "messages": messages,
-                "stream": False,
-                "think": self.think,
-                # Constrains the reply to the schema, so it's almost always valid.
-                "format": Summary.model_json_schema(),
-                "options": {
-                    # Ollama's default context is a few thousand tokens and it drops the
-                    # start of anything longer without saying so. An hour-long meeting is
-                    # about 10-15k tokens.
-                    "num_ctx": self.num_ctx,
-                    "temperature": 0,
-                },
+        body: dict[str, Any] = {
+            "model": self.model,
+            "messages": messages,
+            "stream": False,
+            "think": self.think,
+            # Constrains the reply to the schema, so it's almost always valid.
+            "format": Summary.model_json_schema(),
+            "options": {
+                "num_ctx": self.num_ctx,
+                "num_predict": REPLY_TOKENS,
+                "temperature": 0,
             },
+        }
+        # Ollama can silently drop input that doesn't fit. Check every complete request,
+        # including retry history and schema, using the same serialization as http_post.
+        # Round up the byte-based heuristic and leave template room. This isn't an
+        # exact count for the model's tokenizer or its chat template.
+        estimate = (
+            (len(json.dumps(body).encode("utf-8")) + BYTES_PER_TOKEN - 1) // BYTES_PER_TOKEN
+            + MESSAGE_TOKENS * (len(messages) + 1)
+            + REPLY_TOKENS
         )
+        if estimate > self.num_ctx:
+            raise OllamaError(
+                f"The summary request is too long for the model's context (conservative "
+                f"estimate: {estimate} tokens including schema, history and reply; "
+                f"{self.num_ctx} set). Nothing was sent for this attempt. "
+                f"Shorten the input or raise MEETING_NOTES_NUM_CTX to at least {estimate} "
+                "for this estimate; actual token counts depend on the model."
+            )
+        response = self.post("/api/chat", body)
         if response.get("done_reason") == "length":
             raise OllamaError(
-                f"The model ran out of context ({self.num_ctx} tokens) before finishing its "
-                "reply. Raise MEETING_NOTES_NUM_CTX."
+                f"The model stopped before finishing its reply: it reached the context "
+                f"limit ({self.num_ctx} tokens) or the generation limit ({REPLY_TOKENS} "
+                "tokens, including thinking). Raising MEETING_NOTES_NUM_CTX does not "
+                "raise the generation limit."
             )
         try:
             return str(response["message"]["content"])

@@ -8,12 +8,19 @@ import pytest
 
 from meeting_notes.meeting import Meeting
 from meeting_notes.ollama import OllamaError, OllamaSummarizer, default_prompt
-from meeting_notes.summary import SummaryError
+from meeting_notes.summary import Summary, SummaryError
 
 MEETING = Meeting.new("Weekly Sync", datetime(2026, 10, 20, 14, 5))
 GOOD = json.dumps(
     {"overview": "Planned the release.", "key_points": [], "decisions": [], "action_items": []}
 )
+
+
+def request_estimate(body: dict[str, Any]) -> int:
+    """The documented conservative budget, checked against actual fake post bodies."""
+    return (
+        (len(json.dumps(body).encode("utf-8")) + 2) // 3 + 64 * (len(body["messages"]) + 1) + 4096
+    )
 
 
 class FakeOllama:
@@ -27,6 +34,8 @@ class FakeOllama:
 
     def __call__(self, path: str, body: dict[str, Any]) -> dict[str, Any]:
         assert path == "/api/chat"
+        assert body["options"]["num_predict"] == 4096
+        assert request_estimate(body) <= body["options"]["num_ctx"]
         self.requests.append(body)
         return {
             "message": {"role": "assistant", "content": self.replies.pop(0)},
@@ -49,6 +58,7 @@ def test_sends_the_transcript_with_an_explicit_context_size_and_schema():
     [request] = ollama.requests
     assert request["model"] == "qwen3:30b"
     assert request["options"]["num_ctx"] == 32768
+    assert request["options"]["num_predict"] == 4096
     assert request["stream"] is False
     assert request["think"] is True
     assert request["format"]["required"] == ["overview", "key_points", "decisions", "action_items"]
@@ -85,11 +95,86 @@ def test_refuses_a_transcript_too_long_for_the_context_without_sending_it():
     assert ollama.requests == []
 
 
+def test_an_ordinary_english_transcript_still_fits_the_default_context():
+    transcript = "We discussed the release plan and agreed to follow up next week. " * 1200
+    ollama = FakeOllama(GOOD)
+
+    summary = OllamaSummarizer("qwen3:30b", 32768, ollama, "Sam").summarize(MEETING, transcript)
+
+    assert summary.overview == "Planned the release."
+    [request] = ollama.requests
+    assert sum(len(message["content"]) for message in request["messages"]) // 3 + 4096 < 32768
+
+
+@pytest.mark.parametrize("room", [-1, 0, 1])
+def test_checks_the_complete_request_at_the_context_boundary(room: int):
+    meeting = Meeting.new('Planning "漢字"', datetime(2026, 12, 3, 14, 45), ("Zoë ☃",))
+    transcript = '[00:00:33] Sam: Café, "release" and a new line.\nNext line.'
+    probe = FakeOllama(GOOD)
+    summarizer(probe).summarize(meeting, transcript)
+    [body] = probe.requests
+    # Both the probe adjustment and final size have four digits, so the size of the
+    # context option stays constant while we set the boundary.
+    body["options"]["num_ctx"] = 8192
+    num_ctx = request_estimate(body) + room
+    assert 1000 <= num_ctx < 10000
+    ollama = FakeOllama(GOOD)
+
+    if room < 0:
+        with pytest.raises(OllamaError, match="Nothing was sent for this attempt"):
+            summarizer(ollama, num_ctx=num_ctx).summarize(meeting, transcript)
+        assert ollama.requests == []
+    else:
+        summarizer(ollama, num_ctx=num_ctx).summarize(meeting, transcript)
+        assert len(ollama.requests) == 1
+
+
+@pytest.mark.parametrize("field", ["title", "attendees", "prompt", "model", "transcript", "schema"])
+def test_counts_unicode_in_every_part_of_the_request(field: str, monkeypatch: pytest.MonkeyPatch):
+    text = "é☃🙌" * 1000
+    meeting = Meeting.new(
+        text if field == "title" else "Planning",
+        datetime(2026, 12, 3, 14, 45),
+        (text,) if field == "attendees" else (),
+    )
+    if field == "schema":
+        schema = Summary.model_json_schema()
+        schema["description"] = text
+        monkeypatch.setattr(Summary, "model_json_schema", lambda: schema)
+    ollama = FakeOllama(GOOD)
+    model = OllamaSummarizer(
+        text if field == "model" else "qwen3:30b",
+        8192,
+        ollama,
+        "Sam",
+        prompt=text if field == "prompt" else "Summarize.",
+    )
+
+    with pytest.raises(OllamaError, match="including schema, history and reply"):
+        model.summarize(meeting, text if field == "transcript" else "Hello.")
+
+    assert ollama.requests == []
+
+
+@pytest.mark.parametrize("malformed", ["☃" * 2000, json.dumps({"overview": "x" * 14000})])
+def test_refuses_an_oversized_json_repair_without_a_second_post(malformed: str):
+    ollama = FakeOllama(malformed, GOOD)
+
+    with pytest.raises(OllamaError, match="summary request is too long.*Nothing was sent"):
+        summarizer(ollama, num_ctx=8192).summarize(MEETING, "Hello.")
+
+    assert len(ollama.requests) == 1
+
+
 def test_fails_when_the_reply_was_cut_off():
     ollama = FakeOllama(GOOD, done_reason="length")
 
-    with pytest.raises(OllamaError, match="ran out of context"):
+    with pytest.raises(OllamaError, match="context limit.*generation limit") as error:
         summarizer(ollama).summarize(MEETING, "transcript")
+    assert "32768 tokens" in str(error.value)
+    assert "4096 tokens, including thinking" in str(error.value)
+    assert "Raising MEETING_NOTES_NUM_CTX does not raise the generation limit" in str(error.value)
+    assert len(ollama.requests) == 1
 
 
 def test_a_reply_without_a_message_is_a_readable_error():
@@ -167,6 +252,45 @@ def test_keeps_the_first_summary_if_the_retry_is_malformed():
     summary = summarizer(ollama).summarize(MEETING, TOTAL_AND_BUILD)
 
     assert summary.key_points == ["$120,000 total: $90,000 build, $30,000 support."]
+
+
+def test_keeps_the_first_summary_if_numeric_correction_cannot_fit():
+    point = "$30,000 support. " + "Planned the release. " * 1000
+    ollama = FakeOllama(with_key_point(point), GOOD)
+
+    summary = summarizer(ollama, num_ctx=8192).summarize(MEETING, TOTAL_AND_BUILD)
+
+    assert summary.key_points == [point]
+    assert len(ollama.requests) == 1
+
+
+def test_keeps_the_first_summary_if_the_corrections_json_repair_cannot_fit():
+    point = "$30,000 support."
+    ollama = FakeOllama(with_key_point(point), "☃" * 2000, GOOD)
+
+    summary = summarizer(ollama, num_ctx=8192).summarize(MEETING, TOTAL_AND_BUILD)
+
+    assert summary.key_points == [point]
+    assert len(ollama.requests) == 2
+
+
+@pytest.mark.parametrize("think", [False, True])
+def test_each_json_and_numeric_retry_fits_the_budget_with_the_same_generation_cap(think: bool):
+    point = "$30,000 support."
+    ollama = FakeOllama("not json: ☃", with_key_point(point), "not json: 🙌", GOOD)
+    model = OllamaSummarizer("qwen3:30b", 8192, ollama, "Zoë", prompt="Summarize.", think=think)
+
+    summary = model.summarize(MEETING, TOTAL_AND_BUILD)
+
+    assert summary.overview == "Planned the release."
+    assert [len(body["messages"]) for body in ollama.requests] == [2, 4, 4, 6]
+    assert all(body["think"] is think for body in ollama.requests)
+    assert ollama.requests[1]["messages"][2]["content"] == "not json: ☃"
+    correction = ollama.requests[3]["messages"]
+    assert correction[2]["content"] == with_key_point(point)
+    assert "Nobody said these numbers: $30,000" in correction[3]["content"]
+    assert correction[4]["content"] == "not json: 🙌"
+    assert "Invalid JSON" in correction[5]["content"]
 
 
 @pytest.mark.parametrize("point", ["2026 releases.", "45 minutes.", "$70 total.", "90 people."])

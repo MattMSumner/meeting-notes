@@ -105,9 +105,27 @@ Settings are environment variables:
 | `MEETING_NOTES_MODEL` | `mlx-community/parakeet-tdt-0.6b-v2` (speech to text) |
 | `MEETING_NOTES_MY_NAME` | first name on your macOS account (what the summary calls you) |
 | `MEETING_NOTES_SUMMARY_MODEL` | `qwen3:30b` (Ollama) |
-| `MEETING_NOTES_NUM_CTX` | `32768` (tokens; must fit the whole transcript) |
+| `MEETING_NOTES_NUM_CTX` | `32768` (tokens; must fit the request, retry history and generation) |
 | `MEETING_NOTES_SUMMARY_THINK` | `1` (let the model reason first; `0` for models that can't) |
 | `MEETING_NOTES_OLLAMA_URL` | `http://localhost:11434` |
+
+Before each summary request, including JSON repair and numeric correction, a conservative
+estimate checks the complete serialized UTF8 request: prompt, meeting metadata, transcript,
+schema, options and any retry history. It divides the serialized byte count (including JSON
+escapes) by three and rounds up, adds 64 tokens per message plus 64 for the next assistant
+message, and reserves 4096 tokens for generation. This retains the previous English sizing
+heuristic while accounting for the full request. It is an estimate, not a guarantee about
+a model's tokenizer or chat template; shorten the input or adjust `MEETING_NOTES_NUM_CTX` if
+the check refuses it.
+
+The existing 4096-token reply allowance is now also enforced as an explicit generation cap
+(`num_predict=4096`), including thinking and the JSON answer. A reply stopped for length is
+rejected: either the context or generation cap may have been reached. Raising
+`MEETING_NOTES_NUM_CTX` does not raise the fixed generation cap. An oversized JSON repair
+fails clearly; if a numeric correction or its JSON repair cannot fit, the valid first
+summary is kept with any remaining numeric warnings. Retry counts are unchanged. These
+checks have synthetic unit coverage; no live model quality or latency validation was run
+for this change.
 
 The summary prompt is in [`src/meeting_notes/prompts/summary.md`](src/meeting_notes/prompts/summary.md).
 
