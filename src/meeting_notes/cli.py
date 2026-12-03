@@ -17,7 +17,13 @@ from meeting_notes.calendar import Calendar, CaptureCalendar, Event, meeting_now
 from meeting_notes.config import Config
 from meeting_notes.macos import Desktop, DesktopError, MacDesktop
 from meeting_notes.meeting import Meeting
-from meeting_notes.recorder import CaptureError, CaptureNotInstalled, CaptureRecorder, Recorder
+from meeting_notes.recorder import (
+    CaptureError,
+    CaptureNotInstalled,
+    CaptureRecorder,
+    CaptureStillRunning,
+    Recorder,
+)
 from meeting_notes.render import timestamp
 from meeting_notes.session import Active, Phase, Processes, Session, SystemProcesses
 from meeting_notes.store import MeetingDir, MeetingNotFound, MeetingStore
@@ -479,16 +485,34 @@ class _Commands:
                     )
                     return 1
                 session.write(meeting_dir, self._session(meeting_dir, Phase.RECORDING))
+            keep_capture = False
             try:
                 return self._record_then_write_note(meeting_dir, args, signals)
+            except CaptureStillRunning as error:
+                keep_capture = True
+                self._say(
+                    f"Couldn't confirm capture stopped for “{_title(meeting_dir)}” ({error}). "
+                    "Run `notes stop` to recover it.",
+                    notify=args.background,
+                    error=True,
+                )
+                return 1
+            except (KeyboardInterrupt, SystemExit):
+                current = session.read(meeting_dir)
+                keep_capture = current is not None and current.phase in (
+                    Phase.RECORDING,
+                    Phase.STOPPING,
+                )
+                raise
             except Exception as error:
                 if not args.background:
                     raise
                 self._background_failed(meeting_dir, error)
                 return 1
             finally:
-                session.clear(meeting_dir, os.getpid())
-                session.stop_request_file(meeting_dir).unlink(missing_ok=True)
+                if not keep_capture:
+                    session.clear(meeting_dir, os.getpid())
+                    session.stop_request_file(meeting_dir).unlink(missing_ok=True)
 
     def _record_then_write_note(
         self, meeting_dir: MeetingDir, args: argparse.Namespace, signals: _StopSignals
@@ -516,6 +540,8 @@ class _Commands:
         except CaptureNotInstalled as error:
             self._say(str(error), notify=background, error=True)
             return 1
+        except CaptureStillRunning:
+            raise
         except CaptureError as error:
             # Whatever was recorded is still worth transcribing.
             if not meeting_dir.captures():

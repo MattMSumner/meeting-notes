@@ -16,6 +16,7 @@ from meeting_notes.cli import main
 from meeting_notes.config import Config
 from meeting_notes.macos import DesktopError
 from meeting_notes.meeting import Meeting
+from meeting_notes.recorder import CaptureStillRunning
 from meeting_notes.session import Phase, Session
 from meeting_notes.store import MeetingDir, MeetingStore
 from meeting_notes.transcript import Segment
@@ -351,6 +352,78 @@ def test_a_background_recording_reports_by_notification_and_cleans_up(
         "Stopped recording “Standup”. Writing the note…",
         "The note for “Standup” is ready.",
     ]
+
+
+@pytest.mark.parametrize("background", [False, True])
+@pytest.mark.parametrize("saved_audio", [False, True])
+def test_unresolved_capture_retains_stopping_and_never_processes_audio(
+    config: Config,
+    processes: FakeProcesses,
+    desktop: FakeDesktop,
+    capsys: pytest.CaptureFixture[str],
+    background: bool,
+    saved_audio: bool,
+):
+    directory = meeting(config)
+    session.stop_request_file(directory).touch()
+    transcriber, summarizer = FakeTranscriber(), FakeSummarizer()
+
+    class UnresolvedRecorder:
+        def record(self, directory: Path, stop: threading.Event) -> None:
+            if saved_audio:
+                write_capture(directory)
+            raise CaptureStillRunning("shutdown unconfirmed")
+
+    result = main(
+        ["record", "--meeting-id", directory.id, *(["--background"] if background else [])],
+        config=config,
+        processes=processes,
+        desktop=desktop,
+        make_recorder=lambda _: UnresolvedRecorder(),
+        make_transcriber=lambda _: transcriber,
+        make_summarizer=lambda _: summarizer,
+    )
+    assert result == 1
+    current = session.read(directory)
+    assert current is not None and current.phase == Phase.STOPPING
+    assert session.stop_request_file(directory).exists()
+    assert not transcriber.calls and not summarizer.transcripts
+    output = capsys.readouterr()
+    assert "Couldn't confirm capture stopped" in output.err
+    assert "notes stop" in output.err
+    assert "Stopped." not in output.out and "Transcribing" not in output.out
+    if background:
+        assert "Couldn't confirm capture stopped" in desktop.notifications[-1]
+    # Simulate the recording command's exit, then use the existing recovery path.
+    processes.running.pop(os.getpid())
+    assert run(config, processes, desktop, "stop") == 0
+    assert processes.stopped_captures == [directory.path]
+    assert bool(processes.spawned) is saved_audio
+
+
+@pytest.mark.parametrize("error", [KeyboardInterrupt(), SystemExit(7)])
+def test_interrupted_capture_preserves_its_exception_and_recovery_session(
+    config: Config, processes: FakeProcesses, desktop: FakeDesktop, error: BaseException
+):
+    directory = meeting(config)
+    session.stop_request_file(directory).touch()
+
+    class InterruptedRecorder:
+        def record(self, directory: Path, stop: threading.Event) -> None:
+            raise error
+
+    with pytest.raises(type(error)) as caught:
+        main(
+            ["record", "--meeting-id", directory.id, "--background"],
+            config=config,
+            processes=processes,
+            desktop=desktop,
+            make_recorder=lambda _: InterruptedRecorder(),
+        )
+    assert caught.value is error
+    current = session.read(directory)
+    assert current is not None and current.phase == Phase.STOPPING
+    assert session.stop_request_file(directory).exists()
 
 
 def test_a_foreground_recording_refuses_while_another_is_running(

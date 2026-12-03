@@ -1,9 +1,11 @@
 import json
+import sys
 from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
 import pytest
+from capture_double import assert_gone, kill_child, wrapper
 
 from meeting_notes import calendar
 from meeting_notes.calendar import CaptureCalendar, Event, current_meeting, parse_events
@@ -124,3 +126,31 @@ def test_a_notes_capture_that_cannot_run_gives_no_suggestion(
 
     assert CaptureCalendar(not_executable).events(NOW, NOW) == []
     assert "Couldn't read the calendar" in capsys.readouterr().err
+
+
+def test_calendar_reads_events_after_confirmed_shutdown(tmp_path: Path):
+    binary = tmp_path / "notes-capture"
+    payload = json.dumps([{"title": "Synthetic", "start": NOW.isoformat(), "end": NOW.isoformat()}])
+    binary.write_text(f"#!{sys.executable}\nprint({payload!r})\n")
+    binary.chmod(0o755)
+
+    assert CaptureCalendar(binary).events(NOW, NOW) == [Event("Synthetic", NOW, NOW)]
+
+
+@pytest.mark.parametrize("exit_status", [None, 0])
+def test_calendar_cleanup_reaches_descendants_even_after_wrapper_exit(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    exit_status: int | None,
+):
+    monkeypatch.setattr(calendar, "TIMEOUT_SECONDS", 0.5)
+    binary = wrapper(tmp_path, exit_status=exit_status, ignore_stop=True)
+    try:
+        assert CaptureCalendar(binary).events(NOW, NOW) == []
+        assert_gone(int((tmp_path / "child.pid").read_text()))
+        assert_gone(int((tmp_path / "wrapper.pid").read_text()))
+        if exit_status is None:
+            assert "took too long" in capsys.readouterr().err
+    finally:
+        kill_child(tmp_path)
