@@ -122,7 +122,10 @@ def numbers(text: str) -> Iterator[tuple[str, float]]:
                 and number.value < following.range_scale
                 and _RANGE.fullmatch(text[number.end : following.start])
             ):
-                value = float(Decimal(str(value)) * Decimal(following.range_scale))
+                scaled_value = float(Decimal(str(value)) * Decimal(following.range_scale))
+                # Preserve expanded amounts when multiplying would reverse the range.
+                if scaled_value <= following.value:
+                    value = scaled_value
         yield text[number.start : number.end], value
 
 

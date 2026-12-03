@@ -38,6 +38,12 @@ def test_a_turn_split_into_paragraphs_reaches_the_model_as_one_line():
         ("2026 releases.", "Releases in 2026.", False),
         ("$70 total.", "Seventy dollars.", False),
         ("90 people.", "Ninety people.", False),
+        ("$100 billion.", "$100,000-1.5M.", True),
+        ("$100,000-$1,500,000.", "$100,000-1.5M.", False),
+        ("$500k.", "$500-2k.", True),
+        ("$500-$2,000.", "$500-2k.", False),
+        ("$800k.", "Eight hundred to two thousand.", True),
+        ("$800-$2,000.", "Eight hundred to two thousand.", False),
     ],
 )
 def test_render_validates_numbers_against_speech_only(

@@ -15,6 +15,10 @@ from meeting_notes.summary import ActionItem, Summary
         ("eighty to ninety thousand", [("eighty", 80000), ("ninety thousand", 90000)]),
         ("$1.2–1.5M", [("$1.2", 1200000), ("1.5M", 1500000)]),
         ("80 - $90k", [("80", 80000), ("$90k", 90000)]),
+        ("$100,000-1.5M", [("$100,000", 100000), ("1.5M", 1500000)]),
+        ("$500-2k", [("$500", 500), ("2k", 2000)]),
+        ("eight hundred to two thousand", [("eight hundred", 800), ("two thousand", 2000)]),
+        ("$2-2k", [("$2", 2000), ("2k", 2000)]),
         ("twenty-five people", [("twenty-five", 25)]),
         ("a hundred plus", [("a hundred", 100)]),
         ("the forty, seventy", [("forty", 40), ("seventy", 70)]),
@@ -115,3 +119,17 @@ def test_range_scale_does_not_validate_an_unrelated_number():
 
 def test_numeric_speaker_labels_are_not_spoken_evidence():
     assert unsaid_numbers(summary("Seventy dollars."), "[00:00:30] Agent 70: Hello.") == ["Seventy"]
+
+
+@pytest.mark.parametrize(
+    ("said", "correct", "invented"),
+    [
+        ("$100,000-1.5M", "$100,000-$1,500,000", "$100 billion"),
+        ("$500-2k", "$500-$2,000", "$500k"),
+        ("eight hundred to two thousand", "$800-$2,000", "$800k"),
+    ],
+)
+def test_expanded_range_endpoints_keep_their_magnitude(said: str, correct: str, invented: str):
+    assert unsaid_numbers(summary(correct), said) == []
+    assert unsaid_numbers(summary(said), correct) == []
+    assert unsaid_numbers(summary(invented), said) == [invented]

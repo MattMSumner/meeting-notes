@@ -208,3 +208,42 @@ def test_metadata_numbers_are_valid_when_also_spoken():
 
     assert result.key_points == [point]
     assert len(ollama.requests) == 1
+
+
+@pytest.mark.parametrize(
+    ("speech", "correct", "invented"),
+    [
+        ("$100,000-1.5M", "$100,000-$1,500,000", "$100 billion"),
+        ("$500-2k", "$500-$2,000", "$500k"),
+        ("eight hundred to two thousand", "$800-$2,000", "$800k"),
+    ],
+)
+def test_corrects_an_inflated_range_endpoint(speech: str, correct: str, invented: str):
+    ollama = FakeOllama(with_key_point(invented), with_key_point(correct))
+
+    result = summarizer(ollama).summarize(MEETING, f"[00:00:33] Sam: {speech}.")
+
+    assert result.key_points == [correct]
+    assert len(ollama.requests) == 2
+    assert (
+        f"Nobody said these numbers: {invented}." in (ollama.requests[1]["messages"][-1]["content"])
+    )
+
+
+@pytest.mark.parametrize(
+    ("speech", "correct"),
+    [
+        ("$100,000-1.5M", "$100,000-$1,500,000"),
+        ("$500-2k", "$500-$2,000"),
+        ("eight hundred to two thousand", "$800-$2,000"),
+        ("$80-90k", "$80,000-$90,000"),
+        ("eighty to ninety thousand", "$80,000-$90,000"),
+    ],
+)
+def test_keeps_a_correct_expanded_range_without_correction(speech: str, correct: str):
+    ollama = FakeOllama(with_key_point(correct))
+
+    result = summarizer(ollama).summarize(MEETING, f"[00:00:33] Sam: {speech}.")
+
+    assert result.key_points == [correct]
+    assert len(ollama.requests) == 1
