@@ -319,6 +319,147 @@ def test_status(
     assert desktop.notifications == []
 
 
+@pytest.mark.parametrize("command", ["stop", "status"])
+@pytest.mark.parametrize(
+    ("setting", "value"),
+    [
+        ("NUM_CTX", "not-an-integer"),
+        *[("MAX_RECORDING_SECONDS", value) for value in ("0", "-1", "nan", "inf", "invalid")],
+    ],
+)
+def test_control_commands_find_and_stop_sessions_with_invalid_unrelated_settings(
+    config: Config,
+    processes: FakeProcesses,
+    desktop: FakeDesktop,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    command: str,
+    setting: str,
+    value: str,
+):
+    meeting_dir = meeting(config)
+    recording_by(processes, meeting_dir)
+    original = session.read(meeting_dir)
+    monkeypatch.setenv("MEETING_NOTES_DATA_DIR", str(config.data_dir))
+    monkeypatch.setenv(f"MEETING_NOTES_{setting}", value)
+
+    def finish_recording(pid: int) -> None:
+        assert session.stop_request_file(meeting_dir).exists()
+        session.clear(meeting_dir, pid)
+
+    processes.on_interrupt = finish_recording
+
+    assert main([command], processes=processes, desktop=desktop) == 0
+
+    output = capsys.readouterr().out
+    if command == "stop":
+        assert processes.interrupted == [4000]
+        assert session.stop_request_file(meeting_dir).exists()
+        assert session.read(meeting_dir) is None
+        assert f"Stopped {meeting_dir.id}." in output
+    else:
+        assert processes.interrupted == []
+        assert not session.stop_request_file(meeting_dir).exists()
+        assert session.read(meeting_dir) == original
+        assert "Recording “Standup”" in output and meeting_dir.id in output
+    assert processes.spawned == []
+    assert desktop.notifications == []
+
+
+def test_stop_shuts_down_orphaned_capture_with_invalid_processing_settings(
+    config: Config,
+    processes: FakeProcesses,
+    desktop: FakeDesktop,
+    monkeypatch: pytest.MonkeyPatch,
+):
+    meeting_dir = meeting(config)
+    orphaned(meeting_dir)
+    monkeypatch.setenv("MEETING_NOTES_DATA_DIR", str(config.data_dir))
+    monkeypatch.setenv("MEETING_NOTES_NUM_CTX", "not-an-integer")
+    monkeypatch.setenv("MEETING_NOTES_MAX_RECORDING_SECONDS", "0")
+
+    assert main(["stop"], processes=processes, desktop=desktop) == 0
+
+    assert processes.stopped_captures == [meeting_dir.path]
+    assert session.read(meeting_dir) is None
+    assert processes.spawned == []
+    assert desktop.notifications == ["“Standup” stopped before any audio was saved."]
+
+
+@pytest.mark.parametrize(
+    ("setting", "value"),
+    [("NUM_CTX", "not-an-integer"), ("MAX_RECORDING_SECONDS", "0")],
+)
+def test_recovered_capture_does_not_bypass_processing_settings(
+    config: Config,
+    processes: FakeProcesses,
+    desktop: FakeDesktop,
+    monkeypatch: pytest.MonkeyPatch,
+    setting: str,
+    value: str,
+):
+    meeting_dir = meeting(config)
+    write_capture(meeting_dir.path)
+    orphaned(meeting_dir)
+    monkeypatch.setenv("MEETING_NOTES_DATA_DIR", str(config.data_dir))
+    monkeypatch.setenv(f"MEETING_NOTES_{setting}", value)
+
+    assert main(["stop"], processes=processes, desktop=desktop) == 0
+
+    assert processes.stopped_captures == [meeting_dir.path]
+    assert processes.spawned == [["transcribe", meeting_dir.id, "--background"]]
+    # The fake spawn above only schedules work. Its inherited settings still fail
+    # when the child dispatches; stopping safely does not promise a written note.
+    with pytest.raises(ValueError):
+        main(
+            processes.spawned[0],
+            processes=processes,
+            desktop=desktop,
+            make_transcriber=lambda _: pytest.fail("must not transcribe"),
+            make_summarizer=lambda _: pytest.fail("must not summarize"),
+        )
+    assert not meeting_dir.summary_file.exists()
+
+
+@pytest.mark.parametrize("command", ["stop", "status"])
+def test_explicit_control_config_keeps_its_data_directory(
+    config: Config,
+    processes: FakeProcesses,
+    desktop: FakeDesktop,
+    monkeypatch: pytest.MonkeyPatch,
+    command: str,
+):
+    meeting_dir = meeting(config)
+    recording_by(processes, meeting_dir)
+    monkeypatch.setenv("MEETING_NOTES_DATA_DIR", str(config.data_dir / "different"))
+    monkeypatch.setenv("MEETING_NOTES_NUM_CTX", "not-an-integer")
+    monkeypatch.setenv("MEETING_NOTES_MAX_RECORDING_SECONDS", "0")
+    processes.on_interrupt = lambda pid: session.clear(meeting_dir, pid)
+
+    assert run(config, processes, desktop, command) == 0
+
+    assert processes.interrupted == ([4000] if command == "stop" else [])
+    assert not (config.data_dir / "different").exists()
+
+
+def test_start_accepts_valid_environment_settings(
+    config: Config,
+    processes: FakeProcesses,
+    desktop: FakeDesktop,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+):
+    monkeypatch.setenv("MEETING_NOTES_DATA_DIR", str(config.data_dir))
+    monkeypatch.setenv("MEETING_NOTES_NUM_CTX", "16384")
+    monkeypatch.setenv("MEETING_NOTES_MAX_RECORDING_SECONDS", "120")
+
+    assert main(["start"], processes=processes, desktop=desktop, calendar=FakeCalendar()) == 0
+
+    [meeting_dir] = MeetingStore(config.data_dir).all()
+    assert processes.spawned == [["record", "--meeting-id", meeting_dir.id, "--background"]]
+    assert "automatic stop after 120s" in capsys.readouterr().out
+
+
 # The background jobs
 
 

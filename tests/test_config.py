@@ -2,6 +2,7 @@ from pathlib import Path
 
 import pytest
 
+from meeting_notes import config
 from meeting_notes.config import Config
 
 
@@ -21,3 +22,33 @@ def test_recording_cap_cannot_be_disabled_with_invalid_values(seconds: float):
             model="fake",
             max_recording_seconds=seconds,
         )
+
+
+@pytest.mark.parametrize("override", [False, True])
+def test_control_settings_use_the_same_data_directory(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, override: bool
+):
+    default = tmp_path / "default"
+    monkeypatch.setattr(config, "DEFAULT_DATA_DIR", default)
+    monkeypatch.delenv("MEETING_NOTES_DATA_DIR", raising=False)
+    if override:
+        monkeypatch.setenv("MEETING_NOTES_DATA_DIR", str(tmp_path / "override"))
+    expected = Config.from_env().data_dir
+    monkeypatch.setenv("MEETING_NOTES_NUM_CTX", "not-an-integer")
+    monkeypatch.setenv("MEETING_NOTES_MAX_RECORDING_SECONDS", "0")
+
+    assert Config.from_env(control_only=True).data_dir == expected
+
+
+def test_full_settings_keep_valid_environment_overrides(monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("MEETING_NOTES_NUM_CTX", "16384")
+    monkeypatch.setenv("MEETING_NOTES_MAX_RECORDING_SECONDS", "120")
+    monkeypatch.setenv("MEETING_NOTES_MODEL", "synthetic-transcriber")
+    monkeypatch.setenv("MEETING_NOTES_SUMMARY_MODEL", "synthetic-summarizer")
+
+    settings = Config.from_env()
+
+    assert settings.num_ctx == 16384
+    assert settings.max_recording_seconds == 120
+    assert settings.model == "synthetic-transcriber"
+    assert settings.summary_model == "synthetic-summarizer"

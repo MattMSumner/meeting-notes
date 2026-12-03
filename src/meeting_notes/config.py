@@ -52,9 +52,14 @@ class Config:
         return self.notes_dir / "transcripts"
 
     @classmethod
-    def from_env(cls) -> "Config":
+    def from_env(cls, *, control_only: bool = False) -> "Config":
+        data_dir = Path(os.environ.get("MEETING_NOTES_DATA_DIR", DEFAULT_DATA_DIR))
+        if control_only:
+            # Finding and stopping sessions must work even when new-work settings
+            # are invalid. Control commands only use the data directory.
+            return cls(data_dir=data_dir, notes_dir=DEFAULT_NOTES_DIR, model=DEFAULT_MODEL)
         return cls(
-            data_dir=Path(os.environ.get("MEETING_NOTES_DATA_DIR", DEFAULT_DATA_DIR)),
+            data_dir=data_dir,
             notes_dir=Path(os.environ.get("MEETING_NOTES_NOTES_DIR", DEFAULT_NOTES_DIR)),
             model=os.environ.get("MEETING_NOTES_MODEL", DEFAULT_MODEL),
             capture=Path(os.environ.get("MEETING_NOTES_CAPTURE", DEFAULT_CAPTURE)),

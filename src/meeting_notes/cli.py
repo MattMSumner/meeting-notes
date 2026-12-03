@@ -773,7 +773,7 @@ def main(
     calendar: Calendar | None = None,
 ) -> int:
     args = _parser().parse_args(argv)
-    config = config or Config.from_env()
+    config = config or Config.from_env(control_only=args.command in ("stop", "status"))
 
     if args.command == "check":
         try:

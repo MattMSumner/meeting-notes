@@ -143,6 +143,46 @@ def only_note(config: Config) -> str:
     return note.read_text()
 
 
+@pytest.mark.parametrize(
+    "argv",
+    [
+        ["start"],
+        ["record"],
+        ["transcribe", "synthetic"],
+        ["summarize", "synthetic"],
+        ["render", "synthetic"],
+        ["check"],
+    ],
+)
+@pytest.mark.parametrize(
+    ("setting", "value", "message"),
+    [
+        ("NUM_CTX", "not-an-integer", "invalid literal"),
+        ("MAX_RECORDING_SECONDS", "0", "positive and finite"),
+    ],
+)
+def test_new_work_rejects_invalid_environment_before_doing_work(
+    config: Config,
+    monkeypatch: pytest.MonkeyPatch,
+    argv: list[str],
+    setting: str,
+    value: str,
+    message: str,
+):
+    monkeypatch.setenv("MEETING_NOTES_DATA_DIR", str(config.data_dir))
+    monkeypatch.setenv(f"MEETING_NOTES_{setting}", value)
+
+    with pytest.raises(ValueError, match=message):
+        main(
+            argv,
+            make_recorder=lambda _: pytest.fail("must not record"),
+            make_transcriber=lambda _: pytest.fail("must not transcribe"),
+            make_summarizer=lambda _: pytest.fail("must not summarize"),
+        )
+
+    assert not config.data_dir.exists()
+
+
 def test_record_transcribes_both_sides_into_one_conversation(config: Config):
     transcriber = FakeTranscriber(
         {
