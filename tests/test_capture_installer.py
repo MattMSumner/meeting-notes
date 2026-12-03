@@ -263,6 +263,23 @@ def test_failed_registration_of_restored_app_keeps_previous_bytes(installer: Ins
     installer.assert_clean()
 
 
+@pytest.mark.parametrize("registration_failure", ["", ",register-old"])
+def test_failed_restore_move_after_rename_registers_and_reports_restored_app(
+    installer: Installer, registration_failure: str
+):
+    installer.existing_app()
+    result = installer.run(fail=f"register,restore-after-move{registration_failure}")
+    assert result.returncode == 17
+    installer.assert_old_app()
+    registrations = [event for event in installer.events() if event[0] == "register with spaces"]
+    assert [event[2] for event in registrations] == ["new", "old"]
+    assert f"Previous installation restored at {installer.app}." in result.stderr
+    assert "previous.app" not in result.stderr
+    if registration_failure:
+        assert "registration failed" in result.stderr
+    installer.assert_clean()
+
+
 def test_termination_after_publication_restores_previous_app(installer: Installer):
     installer.existing_app()
     result = installer.run(fail="terminate")

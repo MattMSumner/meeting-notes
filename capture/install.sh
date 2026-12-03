@@ -42,14 +42,21 @@ finish() {
   trap - 0 HUP INT TERM
   if [ "$result" -ne 0 ]; then
     if [ -e "$BACKUP" ] || [ -L "$BACKUP" ]; then
-      if rm -rf "$APP" && mv "$BACKUP" "$APP"; then
+      if ! { rm -rf "$APP" && mv "$BACKUP" "$APP"; }; then
+        echo "Rollback command failed; checking recovery paths." >&2
+      fi
+      # A move can complete before reporting failure; reconcile both locations.
+      if [ -e "$BACKUP" ] || [ -L "$BACKUP" ]; then
+        echo "Rollback failed; previous installation retained at $BACKUP." >&2
+        KEEP_WORK=true
+      elif [ -e "$APP" ] || [ -L "$APP" ]; then
         echo "Previous installation restored at $(pwd)/$APP." >&2
         if ! "$REGISTER" -f "$APP"; then
           echo "Previous app restored, but registration failed at $(pwd)/$APP." >&2
         fi
       else
-        # Never clean away the last working bundle when rollback itself fails.
-        echo "Rollback failed; previous installation retained at $BACKUP." >&2
+        echo "Rollback failed; previous installation not found at $BACKUP or $(pwd)/$APP." >&2
+        echo "Staging retained at $WORK." >&2
         KEEP_WORK=true
       fi
     elif [ "$PUBLISHING" = true ] && [ "$HAD_PREVIOUS" = false ]; then
