@@ -25,7 +25,7 @@ func record(to directory: URL) throws -> Int32 {
 
     let startedAt = Date()
     let start = mach_absolute_time()
-    func elapsed() -> Double { HostClock.system.seconds(from: start, to: mach_absolute_time()) }
+    func elapsedTime() -> Double { HostClock.system.seconds(from: start, to: mach_absolute_time()) }
     func lastTapCallback(_ tap: SystemAudioTap?) -> Double? {
         tap?.lastCallbackHostTime.map { HostClock.system.seconds(from: start, to: $0) }
     }
@@ -36,7 +36,7 @@ func record(to directory: URL) throws -> Int32 {
     let monitor = DeviceMonitor { change in
         // Device-list changes are mostly our own rebuilds: not worth logging.
         guard change.affectsOutput else { return }
-        let elapsed = elapsed()
+        let elapsed = elapsedTime()
         warn(String(format: "[%.2fs] %@", elapsed, change.description))
         DispatchQueue.main.async { rebuilds.deviceChanged(at: elapsed) }
     }
@@ -82,7 +82,7 @@ func record(to directory: URL) throws -> Int32 {
         writers["them"] = them
         let feedThem: (AVAudioPCMBuffer, UInt64) -> Void = { buffer, hostTime in them.append(buffer, hostTime: hostTime) }
         try currentTap.start(onBuffer: feedThem)
-        rebuilds.tapStarted(at: elapsed())
+        rebuilds.tapStarted(at: elapsedTime())
         warn("recording to \(directory.path) (mic: \(describe(mic.format)), system: \(describe(currentTap.format)))")
 
         // Warn once each time system audio goes quiet (exact zeros) for long enough, and say
@@ -92,7 +92,7 @@ func record(to directory: URL) throws -> Int32 {
             RunLoop.main.run(until: Date().addingTimeInterval(0.25))
             if stopRequested { break }
             if meWriter.error != nil || them.error != nil { break }
-            let elapsed = elapsed()
+            let elapsed = elapsedTime()
             if mic.secondsSinceLastBuffer >= micStallSeconds {
                 restartMic(String(format: "no mic audio for %.0fs", mic.secondsSinceLastBuffer))
             }
@@ -102,7 +102,7 @@ func record(to directory: URL) throws -> Int32 {
                 at: elapsed, trailingZeroSeconds: zeroSeconds, lastCallbackAt: lastTapCallback(tap)
             ) {
                 if let error = rebuilds.replaceTap(
-                    &tap, at: elapsed, makeTap: { try SystemAudioTap() },
+                    &tap, now: elapsedTime, makeTap: { try SystemAudioTap() },
                     start: { try $0.start(onBuffer: feedThem) }, stop: { $0.stop() }
                 ) {
                     warn("ERROR: \(error)")
@@ -128,8 +128,7 @@ func record(to directory: URL) throws -> Int32 {
         errors[activeChannel] = "couldn't start capture: \(error)"
     }
 
-    tap?.stop()
-    rebuilds.observeCallbacks(at: elapsed(), lastCallbackAt: lastTapCallback(tap))
+    rebuilds.stopTap(tap, at: elapsedTime(), lastCallbackAt: lastTapCallback(tap), stop: { $0.stop() })
     if micStarted { mic.stop() }
     if let error = micRestarts.pendingError { errors["me"] = error }
     if let error = rebuilds.pendingError { errors["them"] = errors["them"] ?? error }

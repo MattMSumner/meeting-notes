@@ -72,7 +72,7 @@ public struct TapRebuildScheduler: Sendable {
     /// One attempt only: waiting for the next retry belongs to the recording run loop.
     /// Keeping this caller path here lets tests replace tap construction/start/stop with fakes.
     public mutating func replaceTap<T>(
-        _ tap: inout T?, at time: Double, makeTap: () throws -> T,
+        _ tap: inout T?, now: () -> Double, makeTap: () throws -> T,
         start: (T) throws -> Void, stop: (T) -> Void
     ) -> String? {
         if let old = tap { stop(old) }
@@ -81,16 +81,26 @@ public struct TapRebuildScheduler: Sendable {
             let replacement = try makeTap()
             tap = replacement
             try start(replacement)
-            tapStarted(at: time)
+            // Native setup can take seconds. Callback grace starts only when it completes.
+            tapStarted(at: now())
             return nil
         } catch {
             if let replacement = tap { stop(replacement) }
             tap = nil
             failed = true
+            lastRebuild = now()  // Backoff also excludes time spent failing and cleaning up.
             let message = "couldn't rebuild system audio capture: \(error)"
             if pendingError == nil { pendingError = message }
             return message
         }
+    }
+
+    /// Deliberate teardown can take seconds without callbacks. Freeze health at Stop.
+    public mutating func stopTap<T>(
+        _ tap: T?, at time: Double, lastCallbackAt: Double?, stop: (T) -> Void
+    ) {
+        observeCallbacks(at: time, lastCallbackAt: lastCallbackAt)
+        if let tap { stop(tap) }
     }
 
     /// Records an output device change, `time` seconds into the recording.

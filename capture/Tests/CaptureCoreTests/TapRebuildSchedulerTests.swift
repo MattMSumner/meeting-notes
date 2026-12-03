@@ -115,6 +115,9 @@ private final class TapRig {
     var attempts: [Double] = []
     var created: [FakeTap] = []
     var failures: [String] = []
+    var factorySeconds = 0.0
+    var startSeconds = 0.0
+    var stopSeconds = 0.0
 
     @discardableResult
     func poll(at time: Double, zeros: Double = 0) -> Reason? {
@@ -122,21 +125,31 @@ private final class TapRig {
         guard let reason = scheduler.rebuildReason(
             at: time, trailingZeroSeconds: zeros, lastCallbackAt: tap?.lastCallbackAt
         ) else { return nil }
-        let error = scheduler.replaceTap(&tap, at: time, makeTap: {
+        let error = scheduler.replaceTap(&tap, now: { self.time }, makeTap: {
             self.attempts.append(self.time)
+            self.time += self.factorySeconds
             let outcome = self.outcomes.isEmpty ? .started : self.outcomes.removeFirst()
             if outcome == .constructionFailure { throw NSError(domain: "SyntheticTapConstruction", code: 1) }
             let tap = FakeTap(failsToStart: outcome == .startFailure)
             self.created.append(tap)
             return tap
-        }, start: { try $0.start() }, stop: { $0.stop() })
+        }, start: {
+            self.time += self.startSeconds
+            try $0.start()
+        }, stop: {
+            $0.stop()
+            self.time += self.stopSeconds
+        })
         if let error { failures.append(error) }
         return reason
     }
 
     func finish(at time: Double) {
-        tap?.stop()
-        scheduler.observeCallbacks(at: time, lastCallbackAt: tap?.lastCallbackAt)
+        self.time = time
+        scheduler.stopTap(tap, at: time, lastCallbackAt: tap?.lastCallbackAt, stop: {
+            $0.stop()
+            self.time += self.stopSeconds
+        })
     }
 }
 
@@ -267,4 +280,56 @@ private func repeatedFailuresStayBoundedRegardlessOfFrozenSilence(zeros: Double)
     rig.finish(at: 3.5)
     #expect(rig.scheduler.pendingError == nil)
     #expect(rig.attempts == [3])
+}
+
+@Test(arguments: [false, true])
+private func replacementCallbackGraceStartsAfterSlowSetupCompletes(slowStart: Bool) {
+    let rig = TapRig()
+    rig.factorySeconds = slowStart ? 0 : 4
+    rig.startSeconds = slowStart ? 4 : 0
+    rig.scheduler.deviceChanged(at: 0)
+    #expect(rig.poll(at: 1.5) == .deviceChange)
+    #expect(rig.time == 5.5)
+    #expect(rig.poll(at: 5.5) == nil)
+    #expect(rig.scheduler.pendingError == nil)
+    #expect(rig.poll(at: 8.499) == nil)
+    #expect(rig.poll(at: 8.5) == .recovery)
+    #expect(rig.scheduler.pendingError != nil)
+}
+
+@Test(arguments: [TapRig.Outcome.constructionFailure, .startFailure])
+private func failedAttemptBackoffStartsAfterSlowFailureAndCleanup(outcome: TapRig.Outcome) {
+    let rig = TapRig()
+    rig.outcomes = [outcome, .started]
+    rig.factorySeconds = 4
+    rig.startSeconds = 4
+    rig.stopSeconds = 4
+    rig.scheduler.deviceChanged(at: 0)
+    #expect(rig.poll(at: 1.5) == .deviceChange)
+    let completed = rig.time
+    let attempts = rig.attempts
+    #expect(rig.poll(at: completed) == nil)
+    #expect(rig.poll(at: completed + 2.999) == nil)
+    #expect(rig.attempts == attempts)
+    #expect(rig.poll(at: completed + 3) == .recovery)
+    let restarted = rig.time
+    #expect(rig.scheduler.pendingError != nil)
+    #expect(rig.poll(at: restarted) == nil)
+    #expect(rig.poll(at: restarted + 5.999) == nil)
+    rig.tap?.lastCallbackAt = restarted + 6
+    #expect(rig.poll(at: restarted + 6) == nil)
+    #expect(rig.scheduler.pendingError == nil)
+}
+
+@Test(arguments: [false, true])
+private func finalTapHealthUsesStopBoundaryBeforeSlowTeardown(stalled: Bool) {
+    let rig = TapRig()
+    rig.tap?.lastCallbackAt = 20
+    rig.stopSeconds = 4
+    let boundary = stalled ? 23.0 : 20.5
+    rig.finish(at: boundary)
+    #expect(rig.time == boundary + 4)
+    #expect((rig.scheduler.pendingError != nil) == stalled)
+    #expect(rig.tap?.stops == 1)
+    #expect(rig.attempts.isEmpty)
 }

@@ -377,14 +377,14 @@ func tapRecoveryReportsUnresolvedLossAndPreservesWriterErrors(writeFails: Bool, 
     var tap: Int? = 0
     policy.deviceChanged(at: 0)
     #expect(policy.rebuildReason(at: 1.5, trailingZeroSeconds: 0, lastCallbackAt: 0) == .deviceChange)
-    let failure = policy.replaceTap(&tap, at: 1.5, makeTap: {
+    let failure = policy.replaceTap(&tap, now: { 1.5 }, makeTap: {
         throw NSError(domain: "SyntheticTap", code: 1)
     }, start: { _ in }, stop: { _ in })
     #expect(failure != nil)
     #expect(policy.pendingError != nil)
     #expect(them.error == writerError)  // Retry failures never poison a healthy writer.
     #expect(policy.rebuildReason(at: 4.5, trailingZeroSeconds: 0, lastCallbackAt: nil) == .recovery)
-    #expect(policy.replaceTap(&tap, at: 4.5, makeTap: { 1 }, start: { _ in }, stop: { _ in }) == nil)
+    #expect(policy.replaceTap(&tap, now: { 4.5 }, makeTap: { 1 }, start: { _ in }, stop: { _ in }) == nil)
     #expect(policy.pendingError != nil)  // Construction/start alone leaves loss unresolved.
     let callback = callbacksRecover ? 4.75 : nil
     policy.observeCallbacks(at: 4.75, lastCallbackAt: callback)
