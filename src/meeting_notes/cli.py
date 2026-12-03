@@ -266,13 +266,14 @@ class _Commands:
         meeting_dir = orphan.meeting_dir
         # Claim before stopping orphaned capture, which can take seconds. Other commands
         # see a live recovery session while the global lock stays free.
-        capture_pending = orphan.session.phase in (Phase.RECORDING, Phase.STOPPING)
-        handoff_pending = orphan.session.phase == Phase.PENDING
         with session.lock(self.store):
             if session.read(meeting_dir) != orphan.session:
                 return
             claim = self._session(
-                meeting_dir, Phase.STOPPING if capture_pending else orphan.session.phase
+                meeting_dir,
+                Phase.STOPPING
+                if orphan.session.phase in (Phase.RECORDING, Phase.STOPPING)
+                else orphan.session.phase,
             )
             session.write(meeting_dir, claim)
         try:
@@ -285,18 +286,15 @@ class _Commands:
                     error=True,
                 )
                 return
-            if capture_pending:
+            if claim.phase == Phase.STOPPING:
                 self.processes.stop_capture(meeting_dir.path)
                 # Persist the safe boundary before inspecting files or spawning. A
                 # failed handoff must not be mistaken for another capture shutdown.
-                pending = replace(claim, phase=Phase.PENDING)
-                session.write(meeting_dir, pending)
-                claim = pending
-                capture_pending = False
-                handoff_pending = True
+                session.write(meeting_dir, replace(claim, phase=Phase.PENDING))
             session.stop_request_file(meeting_dir).unlink(missing_ok=True)
             if not meeting_dir.captures():
-                handoff_pending = False
+                with session.lock(self.store):
+                    session.clear(meeting_dir, os.getpid())
                 self._say(f"“{title}” stopped before any audio was saved.", notify=True)
                 return
             try:
@@ -325,13 +323,16 @@ class _Commands:
             )
         finally:
             with session.lock(self.store):
-                if session.read(meeting_dir) == claim:
-                    if capture_pending:
+                current = session.read(meeting_dir)
+                # The durable phase is authoritative even when publication was
+                # interrupted before write() returned to this stable claim.
+                if current is not None and current in (claim, replace(claim, phase=Phase.PENDING)):
+                    if current.phase == Phase.STOPPING:
                         # Leave a retryable orphan if shutdown was interrupted, including
                         # Ctrl-C. A hard crash leaves STOPPING, which is also recoverable.
                         session.write(meeting_dir, orphan.session)
-                    elif handoff_pending:
-                        session.write(meeting_dir, replace(claim, pid=0, process_started=""))
+                    elif current.phase == Phase.PENDING:
+                        session.write(meeting_dir, replace(current, pid=0, process_started=""))
                     else:
                         session.clear(meeting_dir, os.getpid())
 

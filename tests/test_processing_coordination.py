@@ -1,11 +1,15 @@
 """Per-meeting writer exclusion and retryable capture-to-processing handoff."""
 
+import inspect
 import os
 import subprocess
 import sys
 import threading
+from collections.abc import Callable
 from contextlib import contextmanager
+from dataclasses import replace
 from pathlib import Path
+from types import FrameType
 
 import pytest
 from test_cli import FakeRecorder, FakeSummarizer, FakeTranscriber, write_capture
@@ -23,6 +27,8 @@ from meeting_notes.config import Config
 from meeting_notes.session import Phase, Session
 from meeting_notes.store import MeetingDir, MeetingStore
 from meeting_notes.transcript import Segment
+
+type Trace = Callable[[FrameType, str, object], Trace | None]
 
 
 @pytest.fixture
@@ -164,6 +170,139 @@ def test_failed_spawn_retains_nonrecording_handoff_until_retry(
         assert pipeline.conversation(directory).lines
         assert session.read(directory) is None
     assert processes.stopped_captures == [directory.path]
+
+
+@pytest.mark.parametrize("after_write", [False, True])
+@pytest.mark.parametrize("saved_audio", [False, True])
+@pytest.mark.parametrize("phase", [Phase.RECORDING, Phase.STOPPING])
+def test_interrupted_pending_publication_preserves_the_durable_phase(
+    config: Config,
+    monkeypatch: pytest.MonkeyPatch,
+    after_write: bool,
+    saved_audio: bool,
+    phase: Phase,
+):
+    directory = meeting(config)
+    if saved_audio:
+        write_capture(directory.path)
+    orphaned(directory, phase)
+    original_write = session.write
+    interrupted = False
+
+    def write(meeting_dir: MeetingDir, value: Session) -> None:
+        nonlocal interrupted
+        if value.phase == Phase.PENDING and not interrupted:
+            interrupted = True
+            if after_write:
+                original_write(meeting_dir, value)
+            raise KeyboardInterrupt("synthetic publication interruption")
+        original_write(meeting_dir, value)
+
+    monkeypatch.setattr(session, "write", write)
+    processes = FakeProcesses()
+    with pytest.raises(KeyboardInterrupt):
+        run(config, processes, "stop")
+    current = session.read(directory)
+    assert current is not None and current.phase == (Phase.PENDING if after_write else phase)
+    assert not session.is_running(current, processes)
+    assert processes.spawned == []
+    assert run(config, processes, "stop") == 0
+    assert len(processes.stopped_captures) == (1 if after_write else 2)
+    assert bool(processes.spawned) is saved_audio
+    if not saved_audio:
+        assert session.read(directory) is None
+
+
+@pytest.mark.parametrize("saved_audio", [False, True])
+def test_interrupts_at_every_pending_bookkeeping_boundary_preserve_handoff(
+    config: Config, saved_audio: bool
+):
+    recover = cli._Commands._recover_claimed  # pyright: ignore[reportPrivateUsage]
+    source, first_line = inspect.getsourcelines(recover)
+    audio_check = first_line + next(
+        i for i, line in enumerate(source) if line.strip() == "if not meeting_dir.captures():"
+    )
+
+    def exercise(case: Config, interrupt_at: int | None) -> list[int]:
+        directory = meeting(case)
+        if saved_audio:
+            write_capture(directory.path)
+        orphaned(directory)
+        processes = FakeProcesses()
+        boundaries: list[int] = []
+
+        def trace(frame: FrameType, event: str, arg: object) -> Trace:
+            if (
+                frame.f_code is recover.__code__
+                and event == "line"
+                and frame.f_lineno <= audio_check
+            ):
+                current = session.read(directory)
+                if current is not None and current.phase == Phase.PENDING:
+                    boundaries.append(frame.f_lineno)
+                    if frame.f_lineno == interrupt_at:
+                        raise KeyboardInterrupt("synthetic handoff boundary interruption")
+            return trace
+
+        previous_trace = sys.gettrace()
+        try:
+            sys.settrace(trace)
+            if interrupt_at is None:
+                assert run(case, processes, "stop") == 0
+            else:
+                with pytest.raises(KeyboardInterrupt):
+                    run(case, processes, "stop")
+        finally:
+            sys.settrace(previous_trace)
+        if interrupt_at is not None:
+            current = session.read(directory)
+            assert current is not None and current.phase == Phase.PENDING, (
+                f"line {interrupt_at}: durable session {current!r}"
+            )
+            assert not session.is_running(current, processes), (
+                f"line {interrupt_at}: pending still belongs to interrupted owner"
+            )
+            assert processes.spawned == []
+            with session.operation_lock(directory) as acquired:
+                assert acquired
+            assert run(case, processes, "stop") == 0
+        assert processes.stopped_captures == [directory.path]
+        assert bool(processes.spawned) is saved_audio
+        if not saved_audio:
+            assert session.read(directory) is None
+        return boundaries
+
+    # Discover every executable boundary so added/reordered bookkeeping cannot open
+    # another gap between durable publication and inspecting the captured files.
+    boundaries = exercise(config, None)
+    assert boundaries
+    failures: list[str] = []
+    for line in sorted(set(boundaries)):
+        try:
+            exercise(replace(config, data_dir=config.data_dir / f"boundary-{line}"), line)
+        except AssertionError as error:
+            failures.append(f"line {line}: {error}")
+    assert not failures, "\n".join(failures)
+
+
+def test_interrupt_after_confirmed_no_audio_completion_keeps_the_session_cleared(
+    config: Config, monkeypatch: pytest.MonkeyPatch
+):
+    directory = meeting(config)
+    orphaned(directory)
+    original_clear = session.clear
+
+    def clear(meeting_dir: MeetingDir, pid: int) -> None:
+        original_clear(meeting_dir, pid)
+        raise KeyboardInterrupt("synthetic completed-empty-capture interruption")
+
+    monkeypatch.setattr(session, "clear", clear)
+    processes = FakeProcesses()
+    with pytest.raises(KeyboardInterrupt):
+        run(config, processes, "stop")
+    assert session.read(directory) is None
+    assert processes.stopped_captures == [directory.path]
+    assert processes.spawned == []
 
 
 def test_failed_pending_handoff_does_not_prevent_another_recording(config: Config):
