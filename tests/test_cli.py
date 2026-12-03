@@ -280,6 +280,100 @@ def test_render_does_not_transcribe(config: Config):
     assert "Hi." in only_transcript(config)
 
 
+@pytest.mark.parametrize("saved", ["none", "partial-empty", "partial-speech", "complete-empty"])
+def test_render_reports_transcription_status_without_running_models(config: Config, saved: str):
+    directory = MeetingStore(config.data_dir).create(
+        Meeting.new("Synthetic Sync", datetime(2026, 10, 20, 14, 5))
+    )
+    write_capture(directory.path)
+    if saved != "none":
+        directory.save_segments(
+            "me", [Segment(0, 1, "Available speech.")] if saved == "partial-speech" else []
+        )
+        if saved == "complete-empty":
+            directory.save_segments("them", [])
+        elif saved == "partial-speech":
+            directory.save_summary(SUMMARY)
+    originals = {path: path.read_bytes() for path in directory.path.iterdir()}
+    transcriber = FakeTranscriber()
+    summarizer = FakeSummarizer()
+
+    for _ in range(2):
+        assert run(config, transcriber, "render", directory.id, summarizer=summarizer) == 0
+
+        for text in (only_note(config), only_transcript(config)):
+            if saved == "complete-empty":
+                assert "No speech was detected" in text
+                assert "notes transcribe" not in text
+            else:
+                assert "No speech was detected" not in text
+                assert f"`notes transcribe {directory.id}`" in text
+                assert 'The "Them" audio has not been transcribed yet.' in text
+        if saved == "partial-speech":
+            assert "Available speech." in only_transcript(config)
+            assert SUMMARY.overview in only_note(config)
+    assert transcriber.calls == []
+    assert summarizer.transcripts == []
+    assert all(path.read_bytes() == content for path, content in originals.items())
+
+
+@pytest.mark.parametrize("partial", [False, True])
+def test_render_after_a_failed_transcription_preserves_available_content(
+    config: Config, partial: bool
+):
+    directory = MeetingStore(config.data_dir).create(
+        Meeting.new("Synthetic Sync", datetime(2026, 10, 20, 14, 5))
+    )
+    write_capture(directory.path)
+    if partial:
+        directory.save_transcription({"me": [Segment(0, 1, "Available speech.")]})
+        directory.save_summary(SUMMARY)
+
+    class FailingTranscriber(FakeTranscriber):
+        def transcribe(self, audio: Path) -> list[Segment]:
+            if audio.stem == "them":
+                raise RuntimeError("synthetic transcription failure")
+            return [Segment(0, 1, "Unpublished speech.")]
+
+    with pytest.raises(RuntimeError, match="synthetic transcription failure"):
+        run(config, FailingTranscriber(), "transcribe", directory.id)
+
+    assert run(config, FakeTranscriber(), "render", directory.id) == 0
+
+    for text in (only_note(config), only_transcript(config)):
+        assert "No speech was detected" not in text
+        assert f"`notes transcribe {directory.id}`" in text
+        assert "Unpublished speech." not in text
+    if partial:
+        assert "Available speech." in only_transcript(config)
+        assert SUMMARY.overview in only_note(config)
+
+
+@pytest.mark.parametrize("edited_file", ["note", "transcript"])
+def test_rerender_updates_transcription_status_but_preserves_vault_edits(
+    config: Config, capsys: pytest.CaptureFixture[str], edited_file: str
+):
+    meeting = Meeting.new("Synthetic Sync", datetime(2026, 10, 20, 14, 5))
+    directory = MeetingStore(config.data_dir).create(meeting)
+    write_capture(directory.path)
+    directory.save_transcription({"me": [Segment(0, 1, "Available speech.")]})
+    assert run(config, FakeTranscriber(), "render", directory.id) == 0
+    note = config.notes_dir / f"{meeting.note_stem}.md"
+    transcript = config.transcripts_dir / f"{meeting.transcript_stem}.md"
+    edited = note if edited_file == "note" else transcript
+    unedited = transcript if edited_file == "note" else note
+    personal_text = edited.read_text() + "\nA synthetic correction.\n"
+    edited.write_text(personal_text)
+    directory.save_transcription({"me": [], "them": []})
+
+    assert run(config, FakeTranscriber(), "render", directory.id) == 0
+
+    assert edited.read_text() == personal_text
+    assert "No speech was detected" in unedited.read_text()
+    assert "notes transcribe" not in unedited.read_text()
+    assert f"Left {edited.name} alone" in capsys.readouterr().err
+
+
 def test_unknown_meeting_id_fails_cleanly(config: Config, capsys: pytest.CaptureFixture[str]):
     assert run(config, FakeTranscriber(), "transcribe", "nope") == 1
 

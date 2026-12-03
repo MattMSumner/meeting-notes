@@ -1,5 +1,6 @@
 import json
 from collections.abc import Iterable
+from dataclasses import replace
 from datetime import UTC, datetime
 from pathlib import Path
 
@@ -218,6 +219,119 @@ def test_conversation_presence_uses_the_committed_map_instead_of_legacy_files(
     recording.save_transcription({"me": [], "them": []})
 
     assert conversation(recording).transcribed  # Empty speech is a completed channel, too.
+
+
+@pytest.mark.parametrize("saved", ["none", "partial-empty", "partial-speech", "complete-empty"])
+def test_render_distinguishes_missing_transcription_from_completed_empty_channels(
+    recording: MeetingDir, tmp_path: Path, saved: str
+):
+    # Legacy files must not fill holes in the authoritative map.
+    if saved != "none":
+        recording.save_segments("them", [Segment(0, 1, "Stale legacy speech.")])
+        channels: dict[str, list[Segment]] = {"me": []}
+        if saved == "partial-speech":
+            channels["me"] = [Segment(0, 1, "Available mic speech.")]
+        elif saved == "complete-empty":
+            channels["them"] = []
+        recording.save_transcription(channels)
+    talk = conversation(recording)
+    expected_status = (
+        "not-started" if saved == "none" else "complete" if saved == "complete-empty" else "partial"
+    )
+    assert talk.transcription_status == expected_status
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+
+    rendered = render(recording, talk, config)
+
+    for text in (rendered.note.read_text(), rendered.transcript.read_text()):
+        assert "Stale legacy speech." not in text
+        if saved == "complete-empty":
+            assert "No speech was detected" in text
+            assert "notes transcribe" not in text
+        else:
+            assert "No speech was detected" not in text
+            assert ("Not yet transcribed" if saved == "none" else "Partially transcribed") in text
+            assert f"`notes transcribe {recording.id}`" in text
+            assert 'The "Them" audio has not been transcribed yet.' in text
+            assert ('The "Me" audio has not been transcribed yet.' in text) == (saved == "none")
+    if saved == "partial-speech":
+        assert "Available mic speech." in rendered.transcript.read_text()
+
+
+@pytest.mark.parametrize("unused_channel", ["unknown", "silent", "no-offset", "excluded"])
+def test_stale_non_required_channels_do_not_count_as_transcription_progress(
+    recording: MeetingDir, tmp_path: Path, unused_channel: str
+):
+    manifest_file = recording.path / "capture.json"
+    manifest = json.loads(manifest_file.read_text())
+    if unused_channel == "silent":
+        manifest["channels"]["them"]["all_zero"] = True
+    elif unused_channel == "no-offset":
+        manifest["channels"]["them"]["offset_seconds"] = None
+    elif unused_channel == "excluded":
+        del manifest["channels"]["them"]
+    manifest_file.write_text(json.dumps(manifest))
+    channel = "unknown" if unused_channel == "unknown" else "them"
+    recording.save_transcription({channel: [Segment(0, 1, "Stale speech.")]})
+    talk = conversation(recording)
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+
+    rendered = render(recording, talk, config)
+
+    assert talk.transcription_status == "not-started"
+    for text in (rendered.note.read_text(), rendered.transcript.read_text()):
+        assert "Not yet transcribed" in text
+        assert "Partially transcribed" not in text
+        assert "No speech was detected" not in text
+        assert "Stale speech." not in text
+        assert f"`notes transcribe {recording.id}`" in text
+        assert all(warning in text for warning in talk.warnings)
+
+
+@pytest.mark.parametrize("channel_state", ["silent", "no-offset"])
+def test_unavailable_audio_without_completed_channels_does_not_claim_no_speech(
+    recording: MeetingDir, tmp_path: Path, channel_state: str
+):
+    manifest_file = recording.path / "capture.json"
+    manifest = json.loads(manifest_file.read_text())
+    for channel in manifest["channels"].values():
+        if channel_state == "silent":
+            channel["all_zero"] = True
+        else:
+            channel["offset_seconds"] = None
+    manifest_file.write_text(json.dumps(manifest))
+    transcribe(recording, FakeTranscriber())
+    talk = conversation(recording)
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+
+    rendered = render(recording, talk, config)
+
+    for text in (rendered.note.read_text(), rendered.transcript.read_text()):
+        assert "No speech was detected" not in text
+        assert f"`notes transcribe {recording.id}`" in text
+        assert all(warning in text for warning in talk.warnings)
+        assert '"Me"' in text and '"Them"' in text
+
+
+def test_partial_render_uses_its_snapshot_and_preserves_all_source_warnings_and_summary(
+    recording: MeetingDir, tmp_path: Path
+):
+    recording.save_transcription({"me": [Segment(0, 1, "Available mic speech.")]})
+    recording.save_summary(SUMMARY)
+    talk = conversation(recording)
+    talk = replace(talk, warnings=[*talk.warnings, 'The "Them" capture failed: synthetic error.'])
+    # Rendering a held conversation must not re-read current completion or summary state.
+    recording.save_transcription({"me": [], "them": []})
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+
+    rendered = render(recording, talk, config)
+
+    assert SUMMARY.overview in rendered.note.read_text()
+    assert "Available mic speech." in rendered.transcript.read_text()
+    for text in (rendered.note.read_text(), rendered.transcript.read_text()):
+        assert "Partially transcribed" in text
+        assert "No speech was detected" not in text
+        assert all(warning in text for warning in talk.warnings)
 
 
 def test_conversation_keeps_one_snapshot_when_another_generation_is_published(

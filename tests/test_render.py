@@ -48,6 +48,53 @@ def test_quotes_titles_safely_in_yaml():
 
 def test_says_so_when_no_speech_was_detected():
     assert "_No speech was detected._" in render_transcript(MEETING, [])
+    assert "_No speech was detected._" in render_note(MEETING, None, "id", has_speech=False)
+
+
+@pytest.mark.parametrize("has_speech", [False, True])
+def test_incomplete_transcript_keeps_text_and_says_how_to_transcribe(has_speech: bool):
+    lines = [Line(0, "Me", "Available speech.")] if has_speech else []
+
+    text = render_transcript(
+        MEETING, lines, ["Capture warning."], transcription_status="partial", meeting_id="stored-id"
+    )
+
+    assert "Partially transcribed" in text
+    assert "`notes transcribe stored-id`" in text
+    assert "No speech was detected" not in text
+    assert "> [!warning] Capture warning." in text
+    if has_speech:
+        assert "**[00:00:00] Me:** Available speech." in text
+
+
+def test_incomplete_standalone_transcript_defaults_to_the_meeting_id():
+    assert f"`notes transcribe {MEETING.id}`" in render_transcript(
+        MEETING, [], transcription_status="not-started"
+    )
+
+
+@pytest.mark.parametrize("has_speech", [False, True])
+@pytest.mark.parametrize("has_summary", [False, True])
+def test_incomplete_note_preserves_a_summary_and_gives_the_transcription_command(
+    has_speech: bool, has_summary: bool
+):
+    note = render_note(
+        MEETING,
+        SUMMARY if has_summary else None,
+        "stored-id",
+        has_speech,
+        ["Capture warning."],
+        transcription_status="partial",
+    )
+
+    assert "Partially transcribed" in note
+    assert "`notes transcribe stored-id`" in note
+    assert "No speech was detected" not in note
+    assert "notes summarize" not in note
+    assert "> [!warning] Capture warning." in note
+    if has_summary:
+        assert SUMMARY.overview in note
+        assert "## Action items" in note
 
 
 def test_renders_warnings_as_obsidian_callouts_before_the_transcript():
