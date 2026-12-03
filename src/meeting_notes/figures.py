@@ -7,12 +7,16 @@ was written in digits ("$120,000", "120k") or, as speech recognition often does,
 
 import re
 from collections.abc import Iterator
+from dataclasses import dataclass
+from decimal import Decimal
 
 from meeting_notes.summary import Summary
 
 _TOKEN = re.compile(r"\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?|[a-z]+", re.IGNORECASE)
-# The transcript's line timestamps, which nobody said.
+# The transcript's line labels and timestamps, which nobody said.
+_SPEAKER = re.compile(r"(?m)^\[\d+:\d\d:\d\d\][ \t]+[^:\n]+:[ \t]*")
 _TIMESTAMP = re.compile(r"\[\d+:\d\d:\d\d\]")
+_RANGE = re.compile(r"[ \t]*(?:to|[-–—])[ \t]*", re.IGNORECASE)
 
 _UNITS = {
     word: value
@@ -37,9 +41,16 @@ _NUMBER_WORDS = {*_UNITS, *_TENS, "hundred", *_SCALES}
 SMALLEST_CHECKED = 10
 
 
-def numbers(text: str) -> Iterator[tuple[str, float]]:
-    """Each number in the text, as written there and as a value."""
-    text = _TIMESTAMP.sub(lambda match: " " * len(match[0]), text)
+@dataclass(frozen=True)
+class _Number:
+    start: int
+    end: int
+    value: float
+    scaled: bool = False
+    range_scale: float = 1
+
+
+def _numbers(text: str) -> Iterator[_Number]:
     tokens = list(_TOKEN.finditer(text))
     words = [token[0].lower() for token in tokens]
 
@@ -51,14 +62,17 @@ def numbers(text: str) -> Iterator[tuple[str, float]]:
     while i < len(tokens):
         start = tokens[i].start() - (text[tokens[i].start() - 1 : tokens[i].start()] == "$")
         if words[i][0].isdigit():
-            value = float(words[i].replace(",", ""))
+            value = Decimal(words[i].replace(",", ""))
+            scale = 1.0
             if i + 1 < len(tokens) and words[i + 1] in _SUFFIXES and joined(i + 1):
                 i += 1
-                value *= _SUFFIXES[words[i]]
-            yield text[start : tokens[i].end()], value
+                scale = _SUFFIXES[words[i]]
+            yield _Number(start, tokens[i].end(), float(value * Decimal(scale)), scale != 1, scale)
             i += 1
             continue
         total = current = 0.0
+        scaled = False
+        range_scale = 1.0
         end: int | None = None
         j = i
         while j < len(tokens) and (j == i or joined(j)):
@@ -73,6 +87,8 @@ def numbers(text: str) -> Iterator[tuple[str, float]]:
             elif word in _SCALES:
                 total += (current or 1) * _SCALES[word]
                 current = 0
+                range_scale = 1 if scaled else _SCALES[word]
+                scaled = True
             elif word == "a" and end is None and following in ("hundred", *_SCALES):
                 pass  # "a hundred", "a million"
             elif word == "and" and end is not None and following in _NUMBER_WORDS:
@@ -81,17 +97,42 @@ def numbers(text: str) -> Iterator[tuple[str, float]]:
                 break
             if word not in ("a", "and"):
                 end = tokens[j].end()
+                if word not in _SCALES:
+                    range_scale = 1
             j += 1
         if end is None:
             i += 1
         else:
-            yield text[start:end], total + current
+            yield _Number(start, end, total + current, scaled, range_scale)
             i = j
+
+
+def numbers(text: str) -> Iterator[tuple[str, float]]:
+    """Each number as written and as a value, including local range shorthand."""
+    text = _TIMESTAMP.sub(lambda match: " " * len(match[0]), text)
+    found = list(_numbers(text))
+    for i, number in enumerate(found):
+        value = number.value
+        if i + 1 < len(found):
+            following = found[i + 1]
+            # Only the adjacent range bound can supply an omitted scale. Explicit
+            # amounts and numbers in other phrases retain their original magnitude.
+            if (
+                not number.scaled
+                and number.value < following.range_scale
+                and _RANGE.fullmatch(text[number.end : following.start])
+            ):
+                scaled_value = float(Decimal(str(value)) * Decimal(following.range_scale))
+                # Preserve expanded amounts when multiplying would reverse the range.
+                if scaled_value <= following.value:
+                    value = scaled_value
+        yield text[number.start : number.end], value
 
 
 def unsaid_numbers(summary: Summary, said: str) -> list[str]:
     """The numbers in the summary that aren't in what was said, as the summary wrote them."""
-    heard = {round(value, 6) for _, value in numbers(said)}
+    said = _SPEAKER.sub(lambda match: " " * len(match[0]), said)
+    heard = {value for _, value in numbers(said)}
     texts = [
         summary.overview,
         *summary.key_points,
@@ -101,9 +142,6 @@ def unsaid_numbers(summary: Summary, said: str) -> list[str]:
     unsaid: list[str] = []
     for text in texts:
         for written, value in numbers(text):
-            # Allows for a scale said once for a range: "eighty to ninety thousand" is
-            # 80 and 90,000, and "$80-90k" is 80 and 90,000.
-            candidates = {round(value * scale, 6) for scale in (1, 1e3, 1e-3, 1e6, 1e-6)}
-            if value >= SMALLEST_CHECKED and not candidates & heard and written not in unsaid:
+            if value >= SMALLEST_CHECKED and value not in heard and written not in unsaid:
                 unsaid.append(written)
     return unsaid

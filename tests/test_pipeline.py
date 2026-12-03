@@ -617,3 +617,41 @@ def test_capture_failure_warns_and_only_transcribes_usable_partial_audio(
     assert ("No usable audio was saved" in talk.warnings[0]) == (not usable)
     assert "blocked capture" not in talk.warnings[0]
     assert "didn't finish cleanly" not in talk.warnings[0]
+
+
+@pytest.mark.parametrize(
+    ("point", "speech", "warns"),
+    [
+        ("2026 releases.", "Hello.", True),
+        ("45 minutes.", "Hello.", True),
+        ("$70 total.", "Hello.", True),
+        ("90 people.", "Hello.", True),
+        ("33 minutes.", "Hello.", True),
+        ("$70k total.", "Seventy dollars.", True),
+        ("$70 total.", "Seventy thousand dollars.", True),
+        ("$80-90k total.", "Eighty to ninety thousand dollars.", False),
+        ("45 minutes.", "Forty five minutes.", False),
+        ("2026 releases.", "Releases in 2026.", False),
+        ("$70 total.", "Seventy dollars.", False),
+        ("90 people.", "Ninety people.", False),
+        ("$100 billion.", "$100,000-1.5M.", True),
+        ("$100,000-$1,500,000.", "$100,000-1.5M.", False),
+        ("$500k.", "$500-2k.", True),
+        ("$500-$2,000.", "$500-2k.", False),
+        ("$800k.", "Eight hundred to two thousand.", True),
+        ("$800-$2,000.", "Eight hundred to two thousand.", False),
+    ],
+)
+def test_render_validates_numbers_against_speech_only(
+    tmp_path: Path, point: str, speech: str, warns: bool
+):
+    config = Config(data_dir=tmp_path / "data", notes_dir=tmp_path / "notes", model="unused")
+    meeting_dir = MeetingStore(config.data_dir).create(
+        Meeting.new("Budget 70", datetime(2026, 12, 3, 14, 45), ("Agent 90",))
+    )
+    meeting_dir.save_summary(Summary(overview=point, key_points=[], decisions=[], action_items=[]))
+    lines = [Line(33.0, "Me", speech)]
+
+    rendered = render(meeting_dir, Conversation(lines, lines, True, []), config)
+
+    assert ("> [!warning] Nobody said" in rendered.note.read_text()) is warns

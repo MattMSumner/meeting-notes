@@ -178,14 +178,7 @@ def render(meeting_dir: MeetingDir, talk: Conversation, config: Config) -> Rende
         retry = "summarize" if status == "complete" else "transcribe"
         note_warnings.append(f"{error}. To retry: `notes {retry} {meeting_dir.id}`")
     if summary is not None:
-        said = "\n".join(
-            [
-                meeting.title,
-                f"{meeting.started_at:%Y-%m-%d %H:%M}",
-                *meeting.attendees,
-                *(line.text for line in talk.lines),
-            ]
-        )
+        said = "\n".join(line.text for line in talk.lines)
         if unsaid := unsaid_numbers(summary, said):
             note_warnings.append(
                 f"Nobody said {'this number' if len(unsaid) == 1 else 'these numbers'} in "
