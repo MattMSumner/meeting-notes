@@ -38,91 +38,101 @@ func record(to directory: URL) throws -> Int32 {
     }
     defer { withExtendedLifetime(monitor) {} }
 
-    // Mic first, so a Bluetooth headset switches into call mode as early as possible.
-    // Channel offsets in capture.json absorb the difference in start times.
     let mic = Microphone()
-    let me = try ChannelWriter(url: directory.appendingPathComponent("me.wav"), inputFormat: mic.format)
-    // Restart the mic if its input changes or it stops delivering, at most every few seconds.
-    var lastMicRestart = Date()
-    func restartMic(_ why: String) {
-        guard Date().timeIntervalSince(lastMicRestart) >= micRestartInterval else { return }
-        lastMicRestart = Date()
-        do {
-            try mic.restart()
-            warn(String(format: "[%.2fs] %@; restarted the mic (now %@)",
-                         Date().timeIntervalSince(startedAt), why, describe(mic.format)))
-        } catch {
-            warn("ERROR: \(why) and the mic couldn't be restarted: \(error)")
-        }
-    }
-    lastMicRestart = .distantPast
-    try mic.start(
-        onBuffer: { buffer, hostTime in me.append(buffer, hostTime: hostTime) },
-        onConfigurationChange: { restartMic("mic input changed") }
-    )
-    lastMicRestart = Date()
-
-    var tap = try SystemAudioTap()
-    let them = try ChannelWriter(url: directory.appendingPathComponent("them.wav"), inputFormat: tap.format)
-    let feedThem: (AVAudioPCMBuffer, UInt64) -> Void = { buffer, hostTime in them.append(buffer, hostTime: hostTime) }
-    try tap.start(onBuffer: feedThem)
-    warn("recording to \(directory.path) (mic: \(describe(mic.format)), system: \(describe(tap.format)))")
-
-    // Warn once each time system audio goes quiet (exact zeros) for long enough, and say
-    // so when it comes back.
-    var warning = false
-    while !stopRequested {
-        RunLoop.main.run(until: Date().addingTimeInterval(0.25))
-        let elapsed = Date().timeIntervalSince(startedAt)
-        if mic.secondsSinceLastBuffer >= micStallSeconds {
-            restartMic(String(format: "no mic audio for %.0fs", mic.secondsSinceLastBuffer))
-        }
-        let silence = them.silenceSoFar
-        let zeroSeconds = Double(silence.trailingZeroCount) / outputSampleRate
-        if let reason = rebuilds.rebuildReason(at: elapsed, trailingZeroSeconds: zeroSeconds) {
-            tap.stop()
+    var micStarted = false
+    var tap: SystemAudioTap?
+    var writers: [String: ChannelWriter] = [:]
+    var errors: [String: String] = [:]
+    var activeChannel = "me"
+    do {
+        // Mic first, so a Bluetooth headset switches into call mode as early as possible.
+        // Channel offsets in capture.json absorb the difference in start times.
+        let meWriter = try ChannelWriter(url: directory.appendingPathComponent("me.wav"), inputFormat: mic.format)
+        writers["me"] = meWriter
+        // Restart the mic if its input changes or it stops delivering, at most every few seconds.
+        var lastMicRestart = Date()
+        func restartMic(_ why: String) {
+            guard Date().timeIntervalSince(lastMicRestart) >= micRestartInterval else { return }
+            lastMicRestart = Date()
             do {
-                tap = try SystemAudioTap()
-                try tap.start(onBuffer: feedThem)
-                if reason == .deviceChange {
-                    warn(String(format: "[%.2fs] rebuilt system audio capture after device changes", elapsed))
-                }
+                try mic.restart()
+                warn(String(format: "[%.2fs] %@; restarted the mic (now %@)",
+                             Date().timeIntervalSince(startedAt), why, describe(mic.format)))
             } catch {
-                warn("ERROR: couldn't rebuild system audio capture: \(error)")
+                meWriter.fail("\(why) and the mic couldn't be restarted: \(error)")
             }
         }
-        let blocked = shouldWarnAboutSystemAudio(
-            elapsed: elapsed, detector: silence, sampleRate: outputSampleRate)
-        if blocked && !warning {
-            warn("""
-                WARNING: system audio has been digital silence for \(Int(systemAudioWarningDelay))s \
-                (at \(Int(elapsed))s). Fine if nothing is playing, but if a call is, macOS is \
-                blocking capture: check for a NotesCapture permission prompt.
-                """)
-        } else if !blocked && warning {
-            warn("system audio is back (at \(Int(elapsed))s)")
+        lastMicRestart = .distantPast
+        micStarted = true
+        try mic.start(
+            onBuffer: { buffer, hostTime in meWriter.append(buffer, hostTime: hostTime) },
+            onConfigurationChange: { restartMic("mic input changed") }
+        )
+        lastMicRestart = Date()
+
+        activeChannel = "them"
+        var currentTap = try SystemAudioTap()
+        tap = currentTap
+        let them = try ChannelWriter(url: directory.appendingPathComponent("them.wav"), inputFormat: currentTap.format)
+        writers["them"] = them
+        let feedThem: (AVAudioPCMBuffer, UInt64) -> Void = { buffer, hostTime in them.append(buffer, hostTime: hostTime) }
+        try currentTap.start(onBuffer: feedThem)
+        warn("recording to \(directory.path) (mic: \(describe(mic.format)), system: \(describe(currentTap.format)))")
+
+        // Warn once each time system audio goes quiet (exact zeros) for long enough, and say
+        // so when it comes back.
+        var warning = false
+        while !stopRequested {
+            RunLoop.main.run(until: Date().addingTimeInterval(0.25))
+            if meWriter.error != nil || them.error != nil { break }
+            let elapsed = Date().timeIntervalSince(startedAt)
+            if mic.secondsSinceLastBuffer >= micStallSeconds {
+                restartMic(String(format: "no mic audio for %.0fs", mic.secondsSinceLastBuffer))
+            }
+            let silence = them.silenceSoFar
+            let zeroSeconds = Double(silence.trailingZeroCount) / outputSampleRate
+            if let reason = rebuilds.rebuildReason(at: elapsed, trailingZeroSeconds: zeroSeconds) {
+                currentTap.stop()
+                do {
+                    currentTap = try SystemAudioTap()
+                    tap = currentTap
+                    try currentTap.start(onBuffer: feedThem)
+                    if reason == .deviceChange {
+                        warn(String(format: "[%.2fs] rebuilt system audio capture after device changes", elapsed))
+                    }
+                } catch {
+                    warn("ERROR: couldn't rebuild system audio capture: \(error)")
+                }
+            }
+            let blocked = shouldWarnAboutSystemAudio(
+                elapsed: elapsed, detector: silence, sampleRate: outputSampleRate)
+            if blocked && !warning {
+                warn("""
+                    WARNING: system audio has been digital silence for \(Int(systemAudioWarningDelay))s \
+                    (at \(Int(elapsed))s). Fine if nothing is playing, but if a call is, macOS is \
+                    blocking capture: check for a NotesCapture permission prompt.
+                    """)
+            } else if !blocked && warning {
+                warn("system audio is back (at \(Int(elapsed))s)")
+            }
+            warning = blocked
         }
-        warning = blocked
+
+    } catch {
+        errors[activeChannel] = "couldn't start capture: \(error)"
     }
 
-    tap.stop()
-    mic.stop()
-    let clock = HostClock.system
-    let manifest = CaptureManifest(
-        startedAt: startedAt,
-        sampleRate: Int(outputSampleRate),
-        channels: [
-            "me": .init(file: "me.wav", stats: me.finish(), recordingStart: start, clock: clock),
-            "them": .init(file: "them.wav", stats: them.finish(), recordingStart: start, clock: clock),
-        ]
-    )
-    try manifest.encoded().write(to: directory.appendingPathComponent("capture.json"), options: .atomic)
+    tap?.stop()
+    if micStarted { mic.stop() }
+    let manifest = try CaptureManifest.finish(
+        writers: writers, errors: errors, startedAt: startedAt, recordingStart: start, to: directory)
     for (name, channel) in manifest.channels.sorted(by: { $0.key < $1.key }) {
         let offset = channel.offsetSeconds.map { String(format: "starts at %.3fs", $0) } ?? "no audio"
         let silent = channel.allZero ? ", ALL ZEROS" : ""
         warn(String(format: "%@: %.1fs, %@%@", name, channel.durationSeconds, offset, silent))
+        if let error = channel.error { warn("ERROR: \(name): \(error)") }
     }
-    return 0
+    return manifest.hasErrors ? 1 : 0
 }
 
 private func describe(_ format: AVAudioFormat) -> String {
