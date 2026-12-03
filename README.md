@@ -21,6 +21,13 @@ uv sync
 capture/install.sh         # builds and signs NotesCapture.app, then checks it can record
 ```
 
+The capture installer prepares and verifies a signed app before replacing the current one.
+If installation, registration or the recording check fails, it restores the previous app;
+on a first install, it removes the failed attempt. If rollback itself fails, it reports where
+the previous app is retained for recovery. `capture/install.sh --skip-check` builds, signs
+and installs without starting microphone or system-audio checks. The default still runs
+the check; a failed check exits with an error even when the previous app is restored.
+
 The first transcription downloads the speech model (`mlx-community/parakeet-tdt-0.6b-v2`)
 from Hugging Face. After that, everything runs offline.
 
