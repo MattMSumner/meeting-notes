@@ -125,7 +125,9 @@ def with_key_point(point: str) -> str:
     )
 
 
-TOTAL_AND_BUILD = "[00:00:15] Sam: A hundred and twenty thousand all in, ninety for the build."
+TOTAL_AND_BUILD = (
+    "[00:00:15] Sam: A hundred and twenty thousand all in, ninety thousand for the build."
+)
 
 
 def test_a_summary_with_only_numbers_that_were_said_is_kept():
@@ -165,3 +167,44 @@ def test_keeps_the_first_summary_if_the_retry_is_malformed():
     summary = summarizer(ollama).summarize(MEETING, TOTAL_AND_BUILD)
 
     assert summary.key_points == ["$120,000 total: $90,000 build, $30,000 support."]
+
+
+@pytest.mark.parametrize("point", ["2026 releases.", "45 minutes.", "$70 total.", "90 people."])
+def test_metadata_cannot_suppress_numeric_correction(point: str):
+    meeting = Meeting.new("Budget 70", datetime(2026, 12, 3, 14, 45), ("Agent 90",))
+    ollama = FakeOllama(with_key_point(point), GOOD)
+
+    result = summarizer(ollama).summarize(meeting, "[00:00:33] Sam: Hello.")
+
+    assert result.overview == "Planned the release."
+    assert len(ollama.requests) == 2
+    context = ollama.requests[0]["messages"][1]["content"]
+    assert "Meeting: Budget 70\n" in context
+    assert "2026-12-03 14:45\n" in context
+    assert "Others invited: Agent 90\n" in context
+    assert "Nobody said these numbers:" in ollama.requests[1]["messages"][-1]["content"]
+
+
+def test_retry_selection_counts_metadata_numbers_as_unsaid():
+    meeting = Meeting.new("Budget 70", datetime(2026, 12, 3, 14, 45), ("Agent 90",))
+    first = "99 people."
+    ollama = FakeOllama(with_key_point(first), with_key_point("2026 releases, 45 minutes."))
+
+    result = summarizer(ollama).summarize(meeting, "[00:00:33] Sam: Hello.")
+
+    assert result.key_points == [first]
+    assert len(ollama.requests) == 2
+
+
+def test_metadata_numbers_are_valid_when_also_spoken():
+    meeting = Meeting.new("Budget 70", datetime(2026, 12, 3, 14, 45), ("Agent 90",))
+    point = "2026 releases, 45 minutes, $70 total, 90 people."
+    ollama = FakeOllama(with_key_point(point))
+
+    result = summarizer(ollama).summarize(
+        meeting,
+        "[00:00:33] Sam: In 2026, forty five minutes, seventy dollars and ninety people.",
+    )
+
+    assert result.key_points == [point]
+    assert len(ollama.requests) == 1

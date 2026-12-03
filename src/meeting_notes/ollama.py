@@ -113,7 +113,7 @@ class OllamaSummarizer:
         # The model sometimes works out a number nobody said, like the rest of a total.
         # One retry, told which; the retry is kept only if it has fewer such numbers, and
         # any left are flagged in the note.
-        said = messages[1]["content"]
+        said = transcript
         unsaid = unsaid_numbers(summary, said)
         if not unsaid:
             return summary
