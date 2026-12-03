@@ -1,3 +1,35 @@
+# Handoff — 2026-12-03, audit maintenance PRs ready
+
+The owner authorized nine audit fixes as separate PRs. All nine have independent source
+review and remain open and unmerged. Merge parents before their dependent PRs; each PR
+names its base. Only owner `shipit` authorizes merging.
+
+| Fix | PR | Parent |
+| --- | --- | --- |
+| Capture descendants | [22](https://github.com/MattMSumner/meeting-notes/pull/22) | main |
+| Coherent transcription | [23](https://github.com/MattMSumner/meeting-notes/pull/23) | [20](https://github.com/MattMSumner/meeting-notes/pull/20) |
+| Capture write/conversion errors | [24](https://github.com/MattMSumner/meeting-notes/pull/24) | [20](https://github.com/MattMSumner/meeting-notes/pull/20) |
+| Atomic files and manifest recovery | [20](https://github.com/MattMSumner/meeting-notes/pull/20) | main |
+| Failed/stalled tap recovery | [28](https://github.com/MattMSumner/meeting-notes/pull/28) | [24](https://github.com/MattMSumner/meeting-notes/pull/24) |
+| Processing exclusion and retryable handoff | [25](https://github.com/MattMSumner/meeting-notes/pull/25) | [22](https://github.com/MattMSumner/meeting-notes/pull/22) |
+| Spoken numeric evidence | [21](https://github.com/MattMSumner/meeting-notes/pull/21) | main |
+| Retry request budgets | [26](https://github.com/MattMSumner/meeting-notes/pull/26) | [21](https://github.com/MattMSumner/meeting-notes/pull/21) |
+| Incomplete transcription display | [27](https://github.com/MattMSumner/meeting-notes/pull/27) | [23](https://github.com/MattMSumner/meeting-notes/pull/23) |
+
+The combined Python checkout passes formatting, lint, strict types and 602 unit
+tests (6 integration tests excluded). Its native tree matches the reviewed tap branch's
+58 passing synthetic Swift tests. No models, audio hardware or real meetings were used.
+PR 26 newly enforces a 4,096-token generation cap, including thinking;
+its live model quality was not tested. See the PR checks for current hosted CI results.
+
+The automatic recording → transcription → summary workflow remains the product direction.
+M9 remains retired and M10 cancelled. M11/M12 still need discussion and a selected scope;
+this maintenance work does not start either milestone. Existing user files stay protected.
+
+Earlier retirement handoff follows unchanged.
+
+---
+
 # Handoff — 2026-12-02, handwritten-notes work retired
 
 The owner is not using handwritten meeting notes and chose to stop this direction.

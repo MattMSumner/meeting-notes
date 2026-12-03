@@ -2,10 +2,13 @@
 
 import json
 from collections.abc import Sequence
+from typing import Literal
 
 from meeting_notes.meeting import Meeting
 from meeting_notes.merge import Line
 from meeting_notes.summary import ActionItem, Summary
+
+type TranscriptionStatus = Literal["not-started", "partial", "complete"]
 
 
 def timestamp(seconds: float) -> str:
@@ -44,6 +47,13 @@ def _callouts(warnings: Sequence[str]) -> list[str]:
     return out
 
 
+def _transcription_notice(status: TranscriptionStatus, meeting_id: str) -> list[str]:
+    if status == "complete":
+        return []
+    message = "Partially transcribed." if status == "partial" else "Not yet transcribed."
+    return [f"> [!note] {message} To retry: `notes transcribe {meeting_id}`", ""]
+
+
 def _line_text(line: Line) -> str:
     parts: list[str] = []
     position = 0
@@ -55,7 +65,14 @@ def _line_text(line: Line) -> str:
     return "".join(parts)
 
 
-def render_transcript(meeting: Meeting, lines: Sequence[Line], warnings: Sequence[str] = ()) -> str:
+def render_transcript(
+    meeting: Meeting,
+    lines: Sequence[Line],
+    warnings: Sequence[str] = (),
+    *,
+    transcription_status: TranscriptionStatus = "complete",
+    meeting_id: str | None = None,
+) -> str:
     out = [
         *_frontmatter(meeting, "meeting, transcript"),
         f"# {meeting.title}: transcript",
@@ -63,8 +80,11 @@ def render_transcript(meeting: Meeting, lines: Sequence[Line], warnings: Sequenc
         f"Note: [[{meeting.note_stem}]]",
         "",
         *_callouts(warnings),
+        *_transcription_notice(
+            transcription_status, meeting_id if meeting_id is not None else meeting.id
+        ),
     ]
-    if not lines:
+    if not lines and transcription_status == "complete":
         out.append("_No speech was detected._")
     speaker = None
     for line in lines:
@@ -90,10 +110,18 @@ def render_note(
     meeting_id: str,
     has_speech: bool = True,
     warnings: Sequence[str] = (),
+    *,
+    transcription_status: TranscriptionStatus = "complete",
 ) -> str:
     """The meeting's note: summary, decisions and action items, linking to the transcript."""
-    out = [*_frontmatter(meeting, "meeting"), f"# {meeting.title}", "", *_callouts(warnings)]
-    if summary is None:
+    out = [
+        *_frontmatter(meeting, "meeting"),
+        f"# {meeting.title}",
+        "",
+        *_callouts(warnings),
+        *_transcription_notice(transcription_status, meeting_id),
+    ]
+    if summary is None and transcription_status == "complete":
         if has_speech:
             out += [
                 f"> [!note] No summary yet. To write one: `notes summarize {meeting_id}`",
@@ -101,7 +129,7 @@ def render_note(
             ]
         else:
             out += ["_No speech was detected._", ""]
-    else:
+    elif summary is not None:
         out += ["## Summary", "", summary.overview, ""]
         if summary.key_points:
             out += [*_bullets(summary.key_points), ""]

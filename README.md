@@ -90,6 +90,14 @@ Each meeting gets a folder of audio and intermediate files in
 `~/development/notes/meetings/transcripts/`. If you edit either file in Obsidian, re-running
 a stage leaves it alone rather than overwriting your changes.
 
+Transcription publishes both channels together in `transcription.json` only after both
+succeed. A failed attempt leaves the previous transcript and summary usable. Summaries
+are saved as `summary.<generation>.json`, bound to that transcript; after a successful
+retranscription, the old summary remains stored but is never used for the new transcript.
+Older meetings with flat `segments.me.json`, `segments.them.json` and `summary.json` still
+read normally. Once migrated, `MeetingDir.save_segments` rejects individual channel writes;
+use `save_transcription` to replace the complete channel map.
+
 In the transcript, short acknowledgments that overlap the other speaker appear inline,
 with their own speaker and timestamp. Standalone replies stay separate, and the summary
 model still receives the original turns. Run `notes render <meeting-id>` to apply this

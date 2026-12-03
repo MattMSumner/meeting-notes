@@ -9,10 +9,41 @@ public struct ChannelStats: Sendable {
     public let firstHostTime: UInt64?
     public let silence: SilenceDetector
     public let framesWritten: Int
+    public let error: String?
+
+    public init(firstHostTime: UInt64?, silence: SilenceDetector, framesWritten: Int, error: String? = nil) {
+        self.firstHostTime = firstHostTime
+        self.silence = silence
+        self.framesWritten = framesWritten
+        self.error = error
+    }
 }
 
 public enum ChannelWriterError: Error {
     case unsupportedFormat(AVAudioFormat)
+}
+
+// These seams let unit tests fail I/O and conversion without devices or a full disk.
+protocol ChannelSink {
+    func write(from buffer: AVAudioPCMBuffer) throws
+    func close()
+}
+
+extension AVAudioFile: ChannelSink {}
+
+protocol ChannelConverter {
+    var inputFormat: AVAudioFormat { get }
+    func convert(
+        to buffer: AVAudioPCMBuffer, error: NSErrorPointer, withInputFrom block: @escaping AVAudioConverterInputBlock
+    ) -> AVAudioConverterOutputStatus
+}
+
+extension AVAudioConverter: ChannelConverter {
+    func convert(
+        to buffer: AVAudioPCMBuffer, error: NSErrorPointer, withInputFrom block: @escaping AVAudioConverterInputBlock
+    ) -> AVAudioConverterOutputStatus {
+        convert(to: buffer as AVAudioBuffer, error: error, withInputFrom: block)
+    }
 }
 
 /// Writes one channel to a 16 kHz mono 16-bit WAV, converting from whatever format the
@@ -29,8 +60,9 @@ public final class ChannelWriter: @unchecked Sendable {
     public static let gapThreshold: Double = 0.1
 
     private let queue: DispatchQueue
-    private let file: AVAudioFile
-    private var converter: AVAudioConverter
+    private let file: any ChannelSink
+    private var converter: any ChannelConverter
+    private let makeConverter: (AVAudioFormat, AVAudioFormat) -> (any ChannelConverter)?
     private let outputFormat: AVAudioFormat
     private let clock: HostClock
     private var firstHostTime: UInt64?
@@ -40,13 +72,9 @@ public final class ChannelWriter: @unchecked Sendable {
     private var silence = SilenceDetector()
     private var framesWritten = 0
     private var finished = false
+    private var failure: String?
 
-    public init(url: URL, inputFormat: AVAudioFormat, clock: HostClock = .system) throws {
-        guard let output = AVAudioFormat(
-            commonFormat: .pcmFormatFloat32, sampleRate: outputSampleRate, channels: 1, interleaved: false),
-            let converter = Self.makeConverter(from: inputFormat, to: output)
-        else { throw ChannelWriterError.unsupportedFormat(inputFormat) }
-
+    public convenience init(url: URL, inputFormat: AVAudioFormat, clock: HostClock = .system) throws {
         let settings: [String: Any] = [
             AVFormatIDKey: kAudioFormatLinearPCM,
             AVSampleRateKey: outputSampleRate,
@@ -55,33 +83,63 @@ public final class ChannelWriter: @unchecked Sendable {
             AVLinearPCMIsFloatKey: false,
             AVLinearPCMIsBigEndianKey: false,
         ]
-        self.file = try AVAudioFile(
+        let file = try AVAudioFile(
             forWriting: url, settings: settings, commonFormat: .pcmFormatFloat32, interleaved: false)
+        try self.init(file: file, inputFormat: inputFormat, clock: clock)
+    }
+
+    init(
+        file: any ChannelSink, inputFormat: AVAudioFormat, clock: HostClock = .system,
+        makeConverter: @escaping (AVAudioFormat, AVAudioFormat) -> (any ChannelConverter)? = ChannelWriter.makeConverter
+    ) throws {
+        guard let output = AVAudioFormat(
+            commonFormat: .pcmFormatFloat32, sampleRate: outputSampleRate, channels: 1, interleaved: false),
+            let converter = makeConverter(inputFormat, output)
+        else {
+            file.close()
+            throw ChannelWriterError.unsupportedFormat(inputFormat)
+        }
+        self.file = file
         self.converter = converter
+        self.makeConverter = makeConverter
         self.outputFormat = output
         self.clock = clock
-        self.queue = DispatchQueue(label: "ChannelWriter.\(url.lastPathComponent)")
+        self.queue = DispatchQueue(label: "ChannelWriter")
     }
 
     public func append(_ buffer: AVAudioPCMBuffer, hostTime: UInt64) {
-        guard let copy = buffer.deepCopy() else { return }
+        guard let copy = buffer.deepCopy() else {
+            queue.async { [self] in latch("couldn't copy audio buffer") }
+            return
+        }
         queue.async { [self] in
-            guard !finished else { return }
+            guard !finished, failure == nil else { return }
             if firstHostTime == nil { firstHostTime = hostTime }
             fillGap(before: hostTime)
+            guard failure == nil else { return }
             if copy.format != converter.inputFormat {
                 // A rebuilt device can come back in a different format.
                 convertAndWrite(nil)
-                guard let next = Self.makeConverter(from: copy.format, to: outputFormat) else { return }
+                guard failure == nil else { return }
+                guard let next = makeConverter(copy.format, outputFormat) else {
+                    latch("couldn't convert changed audio format: \(copy.format)")
+                    return
+                }
                 converter = next
             }
             convertAndWrite(copy)
-            timelineSeconds += Double(copy.frameLength) / copy.format.sampleRate
+            if failure == nil { timelineSeconds += Double(copy.frameLength) / copy.format.sampleRate }
         }
     }
 
     /// Silence statistics so far, for live warnings while recording.
     public var silenceSoFar: SilenceDetector { queue.sync { silence } }
+
+    /// The first terminal failure. All health state is confined to the writer queue.
+    public var error: String? { queue.sync { failure } }
+
+    /// Marks unresolved capture loss; transient retries must not call this.
+    public func fail(_ message: String) { queue.sync { latch(message) } }
 
     /// Drains the converter, closes the file, and returns what was recorded.
     public func finish() -> ChannelStats {
@@ -91,14 +149,20 @@ public final class ChannelWriter: @unchecked Sendable {
                 file.close()
                 finished = true
             }
-            return ChannelStats(firstHostTime: firstHostTime, silence: silence, framesWritten: framesWritten)
+            return ChannelStats(
+                firstHostTime: firstHostTime, silence: silence, framesWritten: framesWritten, error: failure)
         }
     }
 
-    private static func makeConverter(from input: AVAudioFormat, to output: AVAudioFormat) -> AVAudioConverter? {
+    private static func makeConverter(from input: AVAudioFormat, to output: AVAudioFormat) -> (any ChannelConverter)? {
         let converter = AVAudioConverter(from: input, to: output)
         converter?.downmix = true  // without this, stereo -> mono keeps only the left channel
         return converter
+    }
+
+    private func latch(_ message: String) {
+        guard !finished, failure == nil else { return }
+        failure = message
     }
 
     /// Writes silence up to where audio starting at `hostTime` belongs, if it's late.
@@ -109,35 +173,54 @@ public final class ChannelWriter: @unchecked Sendable {
         // Flush the audio the converter is holding so it lands before the silence.
         let format = converter.inputFormat
         convertAndWrite(nil)
-        guard let fresh = Self.makeConverter(from: format, to: outputFormat) else { return }
+        guard failure == nil else { return }
+        guard let fresh = makeConverter(format, outputFormat) else {
+            latch("couldn't restart audio converter after a gap")
+            return
+        }
         converter = fresh
         timelineSeconds = due
 
         let missing = Int((due * outputSampleRate).rounded()) - framesWritten
-        guard missing > 0,
-              let zeros = AVAudioPCMBuffer(pcmFormat: outputFormat, frameCapacity: AVAudioFrameCount(missing))
-        else { return }
+        guard missing > 0 else { return }
+        guard let zeros = AVAudioPCMBuffer(pcmFormat: outputFormat, frameCapacity: AVAudioFrameCount(missing)) else {
+            latch("couldn't allocate silence buffer")
+            return
+        }
         zeros.frameLength = AVAudioFrameCount(missing)
         memset(zeros.floatChannelData![0], 0, missing * MemoryLayout<Float>.size)
         write(zeros)
     }
 
     private func write(_ buffer: AVAudioPCMBuffer) {
-        guard buffer.frameLength > 0, let samples = buffer.floatChannelData?[0] else { return }
+        guard failure == nil, buffer.frameLength > 0 else { return }
+        guard let samples = buffer.floatChannelData?[0] else {
+            latch("converted audio has no samples")
+            return
+        }
+        do {
+            try file.write(from: buffer)
+        } catch {
+            latch("couldn't write audio: \(error)")
+            return
+        }
         silence.add(UnsafeBufferPointer(start: samples, count: Int(buffer.frameLength)))
         framesWritten += Int(buffer.frameLength)
-        try? file.write(from: buffer)
     }
 
     /// Converts one input buffer, or drains the converter when `input` is nil.
     private func convertAndWrite(_ input: AVAudioPCMBuffer?) {
+        guard failure == nil else { return }
         let ratio = outputSampleRate / converter.inputFormat.sampleRate
         let inputFrames = Double(input?.frameLength ?? 0)
         let capacity = AVAudioFrameCount((inputFrames * ratio).rounded(.up)) + 1024
         var supplied = false
 
         while true {
-            guard let out = AVAudioPCMBuffer(pcmFormat: outputFormat, frameCapacity: capacity) else { return }
+            guard let out = AVAudioPCMBuffer(pcmFormat: outputFormat, frameCapacity: capacity) else {
+                latch("couldn't allocate conversion buffer")
+                return
+            }
             var error: NSError?
             let status = converter.convert(to: out, error: &error) { _, inputStatus in
                 if supplied || input == nil {
@@ -148,9 +231,13 @@ public final class ChannelWriter: @unchecked Sendable {
                 inputStatus.pointee = .haveData
                 return input
             }
+            if status == .error || error != nil {
+                latch("couldn't convert audio: \(error?.localizedDescription ?? "converter returned an error")")
+                return
+            }
             write(out)
             // Keep pulling only while the converter fills whole buffers.
-            if status != .haveData || out.frameLength < out.frameCapacity { return }
+            if failure != nil || status != .haveData || out.frameLength < out.frameCapacity { return }
         }
     }
 }

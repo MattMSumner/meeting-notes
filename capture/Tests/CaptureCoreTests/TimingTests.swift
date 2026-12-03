@@ -51,4 +51,25 @@ private let appleSilicon = HostClock(numerator: 125, denominator: 3)
     #expect(json.contains("\"all_zero\" : false"))
     // A channel that never received audio has no offset.
     #expect(!json.contains("offset_seconds"))
+    #expect(!json.contains("\"error\""))
+}
+
+@Test func manifestPreservesErrorsAndReadsLegacyChannels() throws {
+    let channel = CaptureManifest.Channel(
+        file: "me.wav", stats: ChannelStats(
+            firstHostTime: 0, silence: SilenceDetector(), framesWritten: 160, error: "synthetic write failure"),
+        recordingStart: 0, clock: appleSilicon)
+    let manifest = CaptureManifest(startedAt: Date(timeIntervalSince1970: 0), sampleRate: 16_000, channels: ["me": channel])
+    let data = try manifest.encoded()
+
+    #expect(manifest.hasErrors)
+    #expect(String(decoding: data, as: UTF8.self).contains("\"error\" : \"synthetic write failure\""))
+    #expect(try CaptureManifest.decode(data) == manifest)
+    let legacy = """
+        {"started_at":"1970-01-01T00:00:00Z","sample_rate":16000,
+         "channels":{"me":{"file":"me.wav","duration_seconds":0.01,"all_zero":false}}}
+        """
+    let decoded = try CaptureManifest.decode(Data(legacy.utf8))
+    #expect(decoded.channels["me"]?.error == nil)
+    #expect(!decoded.hasErrors)
 }
