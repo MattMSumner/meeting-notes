@@ -28,6 +28,8 @@ class Phase(StrEnum):
     RECORDING = "recording"
     STOPPING = "stopping"
     """Stopping capture or handing its saved audio to processing."""
+    PENDING = "pending"
+    """Capture has stopped; transcription still needs to be launched."""
     PROCESSING = "processing"
     """Transcribing, summarizing and writing the note."""
 
@@ -126,6 +128,22 @@ def lock(store: MeetingStore) -> Generator[None]:
         fcntl.flock(lock_file, fcntl.LOCK_EX)
         try:
             yield
+        finally:
+            fcntl.flock(lock_file, fcntl.LOCK_UN)
+
+
+@contextmanager
+def operation_lock(meeting_dir: MeetingDir) -> Generator[bool]:
+    """Claims one meeting without waiting for another writer. Never unlink this file:
+    independent processes must keep locking the same inode."""
+    with (meeting_dir.path / ".operation.lock").open("a") as lock_file:
+        try:
+            fcntl.flock(lock_file, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            yield False
+            return
+        try:
+            yield True
         finally:
             fcntl.flock(lock_file, fcntl.LOCK_UN)
 
