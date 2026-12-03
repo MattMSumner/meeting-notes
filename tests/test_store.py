@@ -33,6 +33,121 @@ def test_round_trips_segments_per_channel(tmp_path: Path):
     assert meeting_dir.segments_file("me").name == "segments.me.json"
 
 
+def test_transcription_migration_preserves_legacy_files_and_associates_summaries(tmp_path: Path):
+    meeting_dir = MeetingDir(tmp_path)
+    original = [Segment(0, 1, "Original.")]
+    replacement = {"me": [Segment(0, 1, "New mic.")], "them": [Segment(2, 3, "New system.")]}
+    summary = Summary(overview="Original summary.", key_points=[], decisions=[], action_items=[])
+    for channel in ("me", "them"):
+        meeting_dir.save_segments(channel, original)
+    meeting_dir.save_summary(summary)
+    legacy = meeting_dir.load_transcription()
+    originals = {path: path.read_bytes() for path in tmp_path.iterdir()}
+
+    meeting_dir.save_transcription(replacement)
+
+    snapshot = meeting_dir.load_transcription()
+    assert legacy.generation is None
+    assert snapshot.generation is not None
+    assert snapshot.channels == replacement
+    assert meeting_dir.load_segments("me") == replacement["me"]
+    assert meeting_dir.load_segments("them") == replacement["them"]
+    assert meeting_dir.load_summary() is None
+    assert meeting_dir.load_summary(transcription=legacy) == summary
+    assert all(path.read_bytes() == content for path, content in originals.items())
+
+    updated = summary.model_copy(update={"overview": "Updated summary."})
+    meeting_dir.save_summary(updated)
+
+    assert meeting_dir.load_summary() == updated
+    assert meeting_dir.summary_file.name == f"summary.{snapshot.generation}.json"
+    assert Summary.model_validate_json(meeting_dir.summary_file.read_text()) == updated
+    assert meeting_dir.load_summary(transcription=legacy) == summary
+
+
+def test_migrated_meetings_reject_individual_channel_writes(tmp_path: Path):
+    meeting_dir = MeetingDir(tmp_path)
+    meeting_dir.save_segments("me", [Segment(0, 1, "Legacy.")])
+    meeting_dir.save_transcription({"me": [Segment(0, 1, "Committed.")]})
+    originals = {path: path.read_bytes() for path in tmp_path.iterdir()}
+
+    with pytest.raises(ValueError, match="save_transcription"):
+        meeting_dir.save_segments("me", [Segment(0, 1, "Partial replacement.")])
+
+    assert all(path.read_bytes() == content for path, content in originals.items())
+    assert meeting_dir.load_segments("me") == [Segment(0, 1, "Committed.")]
+
+
+@pytest.mark.parametrize(
+    "content",
+    [
+        '{"generation":',
+        "null",
+        '{"generation": "../../other", "channels": {}}',
+        '{"generation": "' + "a" * 32 + '", "channels": {"me": [{"text": "Incomplete."}]}}',
+    ],
+)
+def test_invalid_transcription_never_falls_back_to_legacy_files(tmp_path: Path, content: str):
+    meeting_dir = MeetingDir(tmp_path)
+    meeting_dir.save_segments("me", [Segment(0, 1, "Legacy.")])
+    meeting_dir.transcription_file.write_text(content)
+
+    with pytest.raises(ValueError):
+        meeting_dir.load_transcription()
+    with pytest.raises(ValueError):
+        meeting_dir.load_segments("me")
+
+
+def test_late_summary_save_and_clear_leave_the_current_summary_untouched(tmp_path: Path):
+    meeting_dir = MeetingDir(tmp_path)
+    summary = Summary(overview="Original summary.", key_points=[], decisions=[], action_items=[])
+    meeting_dir.save_transcription({"me": [Segment(0, 1, "Original.")]})
+    original = meeting_dir.load_transcription()
+    meeting_dir.save_transcription({"me": [Segment(0, 1, "Replacement.")]})
+    updated = summary.model_copy(update={"overview": "Updated summary."})
+    meeting_dir.save_summary(updated)
+
+    meeting_dir.save_summary(summary, transcription=original)
+
+    assert meeting_dir.load_summary() == updated
+    assert meeting_dir.load_summary(transcription=original) == summary
+
+    meeting_dir.clear_summary(transcription=original)
+
+    assert meeting_dir.load_summary() == updated
+    assert meeting_dir.load_summary(transcription=original) is None
+
+
+def test_failed_summary_replacement_preserves_both_generations(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    meeting_dir = MeetingDir(tmp_path)
+    summary = Summary(overview="Original summary.", key_points=[], decisions=[], action_items=[])
+    meeting_dir.save_transcription({"me": [Segment(0, 1, "Original.")]})
+    original = meeting_dir.load_transcription()
+    meeting_dir.save_summary(summary)
+    meeting_dir.save_transcription({"me": [Segment(0, 1, "Replacement.")]})
+    updated = summary.model_copy(update={"overview": "Updated summary."})
+    meeting_dir.save_summary(updated)
+    target = meeting_dir.summary_file
+    originals = {path: path.read_bytes() for path in tmp_path.iterdir()}
+    replace = files.os.replace
+
+    def fail_replace(source: Path, destination: Path) -> None:
+        if destination == target:
+            raise OSError("synthetic summary publication failure")
+        replace(source, destination)
+
+    monkeypatch.setattr(files.os, "replace", fail_replace)
+
+    with pytest.raises(OSError, match="synthetic summary publication failure"):
+        meeting_dir.save_summary(summary)
+
+    assert meeting_dir.load_summary() == updated
+    assert meeting_dir.load_summary(transcription=original) == summary
+    assert {path: path.read_bytes() for path in tmp_path.iterdir()} == originals
+
+
 def test_audio_path_per_channel(tmp_path: Path):
     meeting_dir = MeetingStore(tmp_path).create(Meeting.new("Sync", STARTED))
 

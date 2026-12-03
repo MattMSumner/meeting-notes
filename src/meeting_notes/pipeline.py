@@ -8,9 +8,9 @@ from meeting_notes.config import Config
 from meeting_notes.figures import unsaid_numbers
 from meeting_notes.merge import Line, SpeakerTrack, merge
 from meeting_notes.render import render_note, render_transcript, timestamp
-from meeting_notes.store import MeetingDir
+from meeting_notes.store import MeetingDir, Transcription
 from meeting_notes.summary import Summarizer, SummaryError
-from meeting_notes.transcript import Transcriber
+from meeting_notes.transcript import Segment, Transcriber
 from meeting_notes.wavfile import repair_wav_header
 
 # Channel name (file stem) -> speaker label, in the order ties are broken.
@@ -18,16 +18,17 @@ SPEAKERS = {"me": "Me", "them": "Them"}
 
 
 def transcribe(meeting_dir: MeetingDir, transcriber: Transcriber) -> None:
-    if not meeting_dir.has_manifest:
+    state = meeting_dir.capture_state()
+    if not state.valid_manifest:
         # The recording didn't finish cleanly, so its WAV headers may be unfinished.
         for channel in SPEAKERS:
             if meeting_dir.audio(channel).is_file():
                 repair_wav_header(meeting_dir.audio(channel))
-    for channel, capture in meeting_dir.captures().items():
+    channels: dict[str, list[Segment]] = {}
+    for channel, capture in state.captures.items():
         if channel in SPEAKERS and capture.has_audio:
-            meeting_dir.save_segments(channel, transcriber.transcribe(meeting_dir.audio(channel)))
-    # Summarized a transcript that no longer exists.
-    meeting_dir.clear_summary()
+            channels[channel] = transcriber.transcribe(meeting_dir.audio(channel))
+    meeting_dir.save_transcription(channels)
 
 
 @dataclass(frozen=True)
@@ -39,12 +40,15 @@ class Conversation:
     """Every channel with audio has been transcribed."""
     warnings: list[str]
     """Problems with the recording that the reader should know about."""
+    transcription: Transcription | None = None
+    """The authoritative segments used for these lines and their dependent summary."""
 
 
 def conversation(meeting_dir: MeetingDir) -> Conversation:
     """Both sides' transcribed segments, interleaved in time."""
     state = meeting_dir.capture_state()
     captures = state.captures
+    transcription = meeting_dir.load_transcription()
     tracks: list[SpeakerTrack] = []
     warnings = [state.warning] if state.warning is not None else []
     transcribed = True
@@ -62,11 +66,13 @@ def conversation(meeting_dir: MeetingDir) -> Conversation:
                 f'No "{speaker}" audio was recorded at all. If this was a call, check the '
                 "notes-capture output for errors and run `notes check`."
             )
-        elif meeting_dir.segments_file(channel).is_file():
-            tracks.append(SpeakerTrack(speaker, capture.offset, meeting_dir.load_segments(channel)))
+        elif channel in transcription.channels:
+            tracks.append(SpeakerTrack(speaker, capture.offset, transcription.channels[channel]))
         else:
             transcribed = False
-    return Conversation(merge(tracks), merge(tracks, fold_backchannels=True), transcribed, warnings)
+    return Conversation(
+        merge(tracks), merge(tracks, fold_backchannels=True), transcribed, warnings, transcription
+    )
 
 
 def transcript_text(lines: Sequence[Line], my_name: str) -> str:
@@ -101,10 +107,12 @@ def summarize(
             f"It hasn't been transcribed yet: run `notes transcribe {meeting_dir.id}`"
         )
     if not talk.lines:
-        meeting_dir.clear_summary()  # the note says no speech was detected
+        # The note says no speech was detected. A delayed call must not clear a newer summary.
+        meeting_dir.clear_summary(transcription=talk.transcription)
         return
     meeting_dir.save_summary(
-        summarizer.summarize(meeting_dir.load_meeting(), transcript_text(talk.lines, my_name))
+        summarizer.summarize(meeting_dir.load_meeting(), transcript_text(talk.lines, my_name)),
+        transcription=talk.transcription,
     )
 
 
@@ -123,7 +131,7 @@ def render(meeting_dir: MeetingDir, talk: Conversation, config: Config) -> Rende
     transcript = config.transcripts_dir / f"{meeting.transcript_stem}.md"
     note_warnings = list(talk.warnings)
     try:
-        summary = meeting_dir.load_summary()
+        summary = meeting_dir.load_summary(transcription=talk.transcription)
     except SummaryError as error:
         summary = None
         note_warnings.append(f"{error}. To write a new one: `notes summarize {meeting_dir.id}`")

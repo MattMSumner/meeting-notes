@@ -8,6 +8,7 @@ import json
 from dataclasses import dataclass, replace
 from datetime import datetime
 from pathlib import Path
+from uuid import uuid4
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
@@ -63,6 +64,21 @@ class _Manifest(BaseModel):
     sample_rate: int = Field(default=16000, gt=0)
 
 
+@dataclass(frozen=True)
+class Transcription:
+    """Both channels from one read; None identifies legacy flat segment files."""
+
+    generation: str | None
+    channels: dict[str, list[Segment]]
+
+
+class _StoredTranscription(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+    generation: str = Field(pattern=r"^[0-9a-f]{32}$")
+    channels: dict[str, list[Segment]]
+
+
 class MeetingDir:
     def __init__(self, path: Path) -> None:
         self.path = path
@@ -75,6 +91,7 @@ class MeetingDir:
         return self.path / f"{channel}.wav"
 
     def segments_file(self, channel: str) -> Path:
+        """The legacy flat path; use load_segments for authoritative channel data."""
         return self.path / f"segments.{channel}.json"
 
     def load_meeting(self) -> Meeting:
@@ -134,31 +151,73 @@ class MeetingDir:
         return self.capture_state().captures
 
     def save_segments(self, channel: str, segments: list[Segment]) -> None:
+        """Write a legacy channel; migrated meetings must use save_transcription."""
+        if self.transcription_file.exists():
+            raise ValueError("Use save_transcription to replace both channels together")
         payload = [s.to_dict() for s in segments]
         atomic_write_text(self.segments_file(channel), json.dumps(payload, indent=2) + "\n")
 
     def load_segments(self, channel: str) -> list[Segment]:
-        return [Segment.from_dict(d) for d in json.loads(self.segments_file(channel).read_text())]
+        transcription = self.load_transcription()
+        try:
+            return transcription.channels[channel]
+        except KeyError:
+            raise FileNotFoundError(f"No transcription for channel {channel}") from None
+
+    @property
+    def transcription_file(self) -> Path:
+        return self.path / "transcription.json"
+
+    def save_transcription(self, channels: dict[str, list[Segment]]) -> None:
+        """Publish all channels together; failure leaves the prior generation usable."""
+        saved = _StoredTranscription(generation=uuid4().hex, channels=channels)
+        atomic_write_text(self.transcription_file, saved.model_dump_json(indent=2) + "\n")
+
+    def load_transcription(self) -> Transcription:
+        """Read one authoritative generation, falling back only for unmigrated meetings."""
+        try:
+            text = self.transcription_file.read_text()
+        except FileNotFoundError:
+            channels: dict[str, list[Segment]] = {}
+            for channel in ("me", "them"):
+                try:
+                    text = self.segments_file(channel).read_text()
+                except FileNotFoundError:
+                    continue
+                channels[channel] = [Segment.from_dict(d) for d in json.loads(text)]
+            return Transcription(None, channels)
+        saved = _StoredTranscription.model_validate_json(text)
+        return Transcription(saved.generation, saved.channels)
+
+    def _summary_file(self, transcription: Transcription) -> Path:
+        if transcription.generation is None:
+            return self.path / "summary.json"
+        return self.path / f"summary.{transcription.generation}.json"
 
     @property
     def summary_file(self) -> Path:
-        return self.path / "summary.json"
+        """The current generation's summary path, which may not exist yet."""
+        return self._summary_file(self.load_transcription())
 
-    def save_summary(self, summary: Summary) -> None:
-        atomic_write_text(self.summary_file, summary.model_dump_json(indent=2) + "\n")
+    def save_summary(self, summary: Summary, *, transcription: Transcription | None = None) -> None:
+        snapshot = transcription if transcription is not None else self.load_transcription()
+        atomic_write_text(self._summary_file(snapshot), summary.model_dump_json(indent=2) + "\n")
 
-    def load_summary(self) -> Summary | None:
+    def load_summary(self, *, transcription: Transcription | None = None) -> Summary | None:
         """The saved summary, or None if there isn't one. Raises SummaryError if it's unreadable."""
-        if not self.summary_file.is_file():
-            return None
+        snapshot = transcription if transcription is not None else self.load_transcription()
         try:
-            return Summary.model_validate_json(self.summary_file.read_text())
-        except ValueError as error:  # pydantic's ValidationError is a ValueError
+            text = self._summary_file(snapshot).read_text()
+            return Summary.model_validate_json(text)
+        except FileNotFoundError:
+            return None
+        except (OSError, ValueError) as error:
             raise SummaryError(f"summary.json couldn't be read ({error})") from None
 
-    def clear_summary(self) -> None:
+    def clear_summary(self, *, transcription: Transcription | None = None) -> None:
         """Removes the summary, e.g. because the transcript it summarized has changed."""
-        self.summary_file.unlink(missing_ok=True)
+        snapshot = transcription if transcription is not None else self.load_transcription()
+        self._summary_file(snapshot).unlink(missing_ok=True)
 
     def write_unless_edited(self, files: dict[Path, str]) -> list[Path]:
         """Writes generated files into the vault, except any edited since we last wrote them.

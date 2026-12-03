@@ -1,11 +1,17 @@
+from datetime import UTC, datetime
 from pathlib import Path
 
 import pytest
+from test_cli import SUMMARY, FakeSummarizer, FakeTranscriber, write_capture
 from test_wavfile import break_header, frames, write_wav
 
+from meeting_notes import files
+from meeting_notes.config import Config
+from meeting_notes.meeting import Meeting
 from meeting_notes.merge import Line
-from meeting_notes.pipeline import conversation, transcribe, transcript_text
-from meeting_notes.store import MeetingDir
+from meeting_notes.pipeline import conversation, render, summarize, transcribe, transcript_text
+from meeting_notes.store import MeetingDir, MeetingStore
+from meeting_notes.summary import Summary
 from meeting_notes.transcript import Segment
 
 
@@ -19,6 +25,217 @@ def test_a_turn_split_into_paragraphs_reaches_the_model_as_one_line():
     lines = [Line(0.0, "Me", "First."), Line(40.0, "Me", "Second."), Line(50.0, "Them", "Yes.")]
 
     assert transcript_text(lines, "Sam") == "[00:00:00] Sam: First. Second.\n[00:00:50] Them: Yes."
+
+
+@pytest.fixture
+def recording(tmp_path: Path) -> MeetingDir:
+    meeting = Meeting.new("Synthetic Sync", datetime(2026, 10, 20, 14, 0, tzinfo=UTC))
+    meeting_dir = MeetingStore(tmp_path / "recordings").create(meeting)
+    write_capture(meeting_dir.path, them_offset=0)
+    return meeting_dir
+
+
+def seed_transcription(meeting_dir: MeetingDir, previous: str) -> None:
+    channels = {"me": [Segment(0, 1, "Original mic.")], "them": [Segment(2, 3, "Original system.")]}
+    if previous == "none":
+        return
+    if previous == "legacy":
+        for channel, segments in channels.items():
+            meeting_dir.save_segments(channel, segments)
+    else:
+        meeting_dir.save_transcription(channels)
+    meeting_dir.save_summary(SUMMARY)
+
+
+@pytest.mark.parametrize("previous", ["none", "legacy", "generation"])
+@pytest.mark.parametrize("failed_channel", ["me", "them"])
+def test_failed_channel_preserves_the_previous_transcription_and_summary_until_retry(
+    recording: MeetingDir, previous: str, failed_channel: str
+):
+    seed_transcription(recording, previous)
+    original_talk = conversation(recording)
+    originals = {path: path.read_bytes() for path in recording.path.iterdir()}
+    replacement = {"me": [Segment(0, 1, "New mic.")], "them": [Segment(2, 3, "New system.")]}
+
+    class FailingTranscriber(FakeTranscriber):
+        def transcribe(self, audio: Path) -> list[Segment]:
+            segments = super().transcribe(audio)
+            # Neither successful channel work nor a failed rerun publishes partial results.
+            assert conversation(recording) == original_talk
+            if audio.stem == failed_channel:
+                raise RuntimeError("synthetic channel failure")
+            return segments
+
+    transcriber = FailingTranscriber(replacement)
+    with pytest.raises(RuntimeError, match="synthetic channel failure"):
+        transcribe(recording, transcriber)
+
+    assert [path.stem for path in transcriber.calls] == (
+        ["me"] if failed_channel == "me" else ["me", "them"]
+    )
+    assert conversation(recording) == original_talk
+    assert recording.load_summary() == (None if previous == "none" else SUMMARY)
+    assert {path: path.read_bytes() for path in recording.path.iterdir()} == originals
+
+    transcribe(recording, FakeTranscriber(replacement))
+
+    talk = conversation(recording)
+    assert talk.transcribed
+    assert talk.lines == [Line(0, "Me", "New mic."), Line(2, "Them", "New system.")]
+    assert recording.load_summary() is None
+    assert all(
+        recording.audio(c).read_bytes() == originals[recording.audio(c)] for c in replacement
+    )
+
+
+@pytest.mark.parametrize("previous", ["none", "legacy", "generation"])
+@pytest.mark.parametrize("published", [False, True])
+def test_interrupted_publication_exposes_a_whole_generation_and_its_matching_summary(
+    recording: MeetingDir, monkeypatch: pytest.MonkeyPatch, previous: str, published: bool
+):
+    seed_transcription(recording, previous)
+    original_talk = conversation(recording)
+    original_summary = recording.load_summary()
+    original_files = {path: path.read_bytes() for path in recording.path.iterdir()}
+    replacement = {"me": [Segment(0, 1, "New mic.")], "them": [Segment(2, 3, "New system.")]}
+    replace = files.os.replace
+
+    def interrupt_replace(source: Path, destination: Path) -> None:
+        if destination != recording.transcription_file:
+            replace(source, destination)
+            return
+        assert conversation(recording) == original_talk
+        assert recording.load_summary() == original_summary
+        if published:
+            replace(source, destination)
+        raise KeyboardInterrupt("synthetic publication interruption")
+
+    with monkeypatch.context() as patch:
+        patch.setattr(files.os, "replace", interrupt_replace)
+        with pytest.raises(KeyboardInterrupt, match="synthetic publication interruption"):
+            transcribe(recording, FakeTranscriber(replacement))
+
+    if published:
+        talk = conversation(recording)
+        assert talk.transcribed
+        assert talk.lines == [Line(0, "Me", "New mic."), Line(2, "Them", "New system.")]
+        assert recording.load_summary() is None
+    else:
+        assert conversation(recording) == original_talk
+        assert recording.load_summary() == original_summary
+    assert list(recording.path.glob("*.tmp")) == []
+    assert all(
+        path.read_bytes() == content
+        for path, content in original_files.items()
+        if path != recording.transcription_file
+    )
+
+    transcribe(recording, FakeTranscriber(replacement))
+    assert conversation(recording).transcribed
+    assert recording.load_transcription().channels == replacement
+    assert recording.load_summary() is None
+
+
+def test_conversation_presence_uses_the_committed_map_instead_of_legacy_files(
+    recording: MeetingDir,
+):
+    seed_transcription(recording, "legacy")
+    recording.save_transcription({"me": []})
+
+    talk = conversation(recording)
+
+    assert not talk.transcribed
+    assert talk.lines == []
+    with pytest.raises(FileNotFoundError):
+        recording.load_segments("them")
+
+    recording.save_transcription({"me": [], "them": []})
+
+    assert conversation(recording).transcribed  # Empty speech is a completed channel, too.
+
+
+def test_conversation_keeps_one_snapshot_when_another_generation_is_published(
+    recording: MeetingDir, monkeypatch: pytest.MonkeyPatch
+):
+    seed_transcription(recording, "generation")
+    load_transcription = MeetingDir.load_transcription
+    original = load_transcription(recording)
+    replacement = {"me": [Segment(0, 1, "New mic.")], "them": [Segment(2, 3, "New system.")]}
+    reads: list[MeetingDir] = []
+
+    def publish_after_read(meeting_dir: MeetingDir):
+        snapshot = load_transcription(meeting_dir)
+        reads.append(meeting_dir)
+        meeting_dir.save_transcription(replacement)
+        return snapshot
+
+    monkeypatch.setattr(MeetingDir, "load_transcription", publish_after_read)
+
+    talk = conversation(recording)
+
+    assert reads == [recording]
+    assert talk.transcription == original
+    assert talk.lines == [Line(0, "Me", "Original mic."), Line(2, "Them", "Original system.")]
+    assert load_transcription(recording).channels == replacement
+
+
+@pytest.mark.parametrize("previous", ["legacy", "generation"])
+def test_delayed_summary_and_render_use_the_conversations_original_generation(
+    recording: MeetingDir, tmp_path: Path, previous: str
+):
+    seed_transcription(recording, previous)
+    original_talk = conversation(recording)
+    original_summary = SUMMARY.model_copy(update={"overview": "Original summary."})
+    replacement_summary = SUMMARY.model_copy(update={"overview": "Replacement summary."})
+
+    class DelayedSummarizer:
+        def summarize(self, meeting: Meeting, transcript: str) -> Summary:
+            assert "Original mic." in transcript and "New mic." not in transcript
+            recording.save_transcription({"me": [Segment(0, 1, "New mic.")], "them": []})
+            recording.save_summary(replacement_summary)
+            return original_summary
+
+    summarize(recording, original_talk, DelayedSummarizer(), "Sam")
+
+    assert recording.load_summary() == replacement_summary
+    assert recording.load_summary(transcription=original_talk.transcription) == original_summary
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+    rendered = render(recording, original_talk, config)
+    assert "Original summary." in rendered.note.read_text()
+    assert "Replacement summary." not in rendered.note.read_text()
+    assert "Original mic." in rendered.transcript.read_text()
+    assert "New mic." not in rendered.transcript.read_text()
+
+    rendered = render(recording, conversation(recording), config)
+    assert "Replacement summary." in rendered.note.read_text()
+    assert "Original summary." not in rendered.note.read_text()
+    assert "New mic." in rendered.transcript.read_text()
+
+
+@pytest.mark.parametrize("previous", ["legacy", "generation"])
+def test_delayed_empty_conversation_cannot_clear_or_render_a_newer_summary(
+    recording: MeetingDir, tmp_path: Path, previous: str
+):
+    if previous == "legacy":
+        for channel in ("me", "them"):
+            recording.save_segments(channel, [])
+    else:
+        recording.save_transcription({"me": [], "them": []})
+    recording.save_summary(SUMMARY)
+    original_talk = conversation(recording)
+    recording.save_transcription({"me": [Segment(0, 1, "New speech.")], "them": []})
+    recording.save_summary(SUMMARY)
+    summarizer = FakeSummarizer()
+
+    summarize(recording, original_talk, summarizer, "Sam")
+
+    assert summarizer.transcripts == []
+    assert recording.load_summary() == SUMMARY
+    assert recording.load_summary(transcription=original_talk.transcription) is None
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+    rendered = render(recording, original_talk, config)
+    assert "No speech was detected" in rendered.note.read_text()
+    assert SUMMARY.overview not in rendered.note.read_text()
 
 
 @pytest.mark.parametrize("manifest", [None, b'{"channels":'])
