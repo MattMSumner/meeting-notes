@@ -352,3 +352,63 @@ func unresolvedMicLossIsReportedAtStopWithoutReplacingAWriterFailure(writeFails:
     #expect(themSink.closes == 1)
     #expect(try CaptureManifest.decode(Data(contentsOf: directory.appendingPathComponent("capture.json"))) == manifest)
 }
+
+@Test(arguments: [false, true], [false, true])
+func tapRecoveryReportsUnresolvedLossAndPreservesWriterErrors(writeFails: Bool, callbacksRecover: Bool) throws {
+    let directory = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+    try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+    defer { try? FileManager.default.removeItem(at: directory) }
+    let meSink = try Sink()
+    let themSink = try Sink(writesBeforeFailure: writeFails ? 1 : .max)
+    func writer(_ sink: Sink) throws -> ChannelWriter {
+        try ChannelWriter(file: sink, inputFormat: mono, clock: ticks, makeConverter: { format, _ in
+            Converter(format: format)
+        })
+    }
+    let me = try writer(meSink)
+    let them = try writer(themSink)
+    me.append(audio(), hostTime: 0)
+    them.append(audio(), hostTime: 0)
+    // A real sink failure is latched before any tap retry. A healthy writer remains usable.
+    them.append(audio(), hostTime: 10_000_000)
+    let writerError = them.error
+    #expect((writerError != nil) == writeFails)
+    var policy = TapRebuildScheduler()
+    var tap: Int? = 0
+    policy.deviceChanged(at: 0)
+    #expect(policy.rebuildReason(at: 1.5, trailingZeroSeconds: 0, lastCallbackAt: 0) == .deviceChange)
+    let failure = policy.replaceTap(&tap, now: { 1.5 }, makeTap: {
+        throw NSError(domain: "SyntheticTap", code: 1)
+    }, start: { _ in }, stop: { _ in })
+    #expect(failure != nil)
+    #expect(policy.pendingError != nil)
+    #expect(them.error == writerError)  // Retry failures never poison a healthy writer.
+    #expect(policy.rebuildReason(at: 4.5, trailingZeroSeconds: 0, lastCallbackAt: nil) == .recovery)
+    #expect(policy.replaceTap(&tap, now: { 4.5 }, makeTap: { 1 }, start: { _ in }, stop: { _ in }) == nil)
+    #expect(policy.pendingError != nil)  // Construction/start alone leaves loss unresolved.
+    let callback = callbacksRecover ? 4.75 : nil
+    policy.observeCallbacks(at: 4.75, lastCallbackAt: callback)
+    if callbacksRecover { them.append(audio(), hostTime: 4_750_000_000) }
+    me.append(audio(), hostTime: 4_750_000_000)
+    let errors = policy.pendingError.map { ["them": $0] } ?? [:]
+    let manifest = try CaptureManifest.finish(
+        writers: ["me": me, "them": them], errors: errors,
+        startedAt: Date(timeIntervalSince1970: 0), recordingStart: 0, to: directory, clock: ticks)
+
+    #expect(manifest.hasErrors == (writeFails || !callbacksRecover))
+    #expect(manifest.channels["me"]?.error == nil)
+    #expect(me.finish().silence.nonZeroCount == 320)
+    if writeFails {
+        #expect(manifest.channels["them"]?.error == writerError)
+        #expect(writerError?.contains("write failed") == true)
+        #expect(them.finish().framesWritten == 160)
+    } else {
+        #expect(manifest.channels["them"]?.error == policy.pendingError)
+        #expect(them.finish().silence.nonZeroCount == (callbacksRecover ? 480 : 320))
+        // Resuming keeps host-clock alignment and fills the gap using the existing writer.
+        #expect(them.finish().framesWritten == (callbacksRecover ? 76_160 : 320))
+    }
+    #expect(meSink.closes == 1)
+    #expect(themSink.closes == 1)
+    #expect(try CaptureManifest.decode(Data(contentsOf: directory.appendingPathComponent("capture.json"))) == manifest)
+}
