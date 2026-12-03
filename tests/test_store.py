@@ -102,6 +102,49 @@ def test_migrated_reads_reject_invalid_committed_state_instead_of_using_flat_fil
             read()
 
 
+@pytest.mark.parametrize("corrupt_channel", ["me", "them"])
+@pytest.mark.parametrize(
+    ("start", "end"),
+    [
+        pytest.param(float("nan"), 1, id="nan-start"),
+        pytest.param(0, float("nan"), id="nan-end"),
+        pytest.param(float("inf"), 1, id="infinite-start"),
+        pytest.param(0, float("inf"), id="infinite-end"),
+        pytest.param(float("-inf"), 1, id="negative-infinite-start"),
+        pytest.param(0, float("-inf"), id="negative-infinite-end"),
+        pytest.param(2, 1, id="inverted"),
+    ],
+)
+def test_invalid_current_timestamps_refuse_legacy_channels_and_summaries(
+    tmp_path: Path, corrupt_channel: str, start: float, end: float
+):
+    meeting_dir = MeetingDir(tmp_path)
+    channels = {"me": [Segment(0, 1, "Legacy mic.")], "them": [Segment(2, 3, "Legacy system.")]}
+    summary = Summary(overview="Synthetic summary.", key_points=[], decisions=[], action_items=[])
+    for channel, segments in channels.items():
+        meeting_dir.save_segments(channel, segments)
+    meeting_dir.save_summary(summary)
+    meeting_dir.save_transcription(channels)
+    meeting_dir.save_summary(summary)
+    payload = json.loads(meeting_dir.transcription_file.read_text())
+    payload["channels"][corrupt_channel][0].update(start=start, end=end)
+    meeting_dir.transcription_file.write_text(json.dumps(payload))
+    originals = {path: path.read_bytes() for path in tmp_path.iterdir()}
+
+    for read in (
+        lambda: meeting_dir.load_transcription(legacy_channels=("me",)),
+        lambda: meeting_dir.load_transcription(legacy_channels=()),
+        lambda: meeting_dir.load_segments("me"),
+        lambda: meeting_dir.summary_file,
+        meeting_dir.load_summary,
+        lambda: meeting_dir.save_summary(summary),
+        meeting_dir.clear_summary,
+    ):
+        with pytest.raises(ValueError, match="timestamps"):
+            read()
+    assert {path: path.read_bytes() for path in tmp_path.iterdir()} == originals
+
+
 def test_transcription_migration_preserves_legacy_files_and_associates_summaries(tmp_path: Path):
     meeting_dir = MeetingDir(tmp_path)
     original = [Segment(0, 1, "Original.")]
