@@ -12,7 +12,15 @@ from meeting_notes import files
 from meeting_notes.config import Config
 from meeting_notes.meeting import Meeting
 from meeting_notes.merge import Line
-from meeting_notes.pipeline import conversation, render, summarize, transcribe, transcript_text
+from meeting_notes.pipeline import (
+    Conversation,
+    conversation,
+    render,
+    summarize,
+    transcribe,
+    transcript_text,
+)
+from meeting_notes.render import TranscriptionStatus
 from meeting_notes.store import MeetingDir, MeetingStore
 from meeting_notes.summary import Summary
 from meeting_notes.transcript import Segment
@@ -332,6 +340,115 @@ def test_partial_render_uses_its_snapshot_and_preserves_all_source_warnings_and_
         assert "Partially transcribed" in text
         assert "No speech was detected" not in text
         assert all(warning in text for warning in talk.warnings)
+
+
+@pytest.mark.parametrize(
+    ("lines", "display_lines", "channels", "expected"),
+    [
+        ([], [], None, "Not yet transcribed"),
+        ([Line(0, "Me", "Available speech.")], [], None, "Partially transcribed"),
+        ([], [Line(0, "Me", "Available speech.")], None, "Partially transcribed"),
+        ([], [], {}, "Not yet transcribed"),
+        ([], [], {"me": []}, "Partially transcribed"),
+        ([], [], {"me": [Segment(0, 1, "Available speech.")]}, "Partially transcribed"),
+        ([], [], {"unknown": []}, "Not yet transcribed"),
+    ],
+)
+def test_legacy_incomplete_constructors_render_progress_from_held_data(
+    recording: MeetingDir,
+    tmp_path: Path,
+    lines: list[Line],
+    display_lines: list[Line],
+    channels: dict[str, list[Segment]] | None,
+    expected: str,
+):
+    warnings = ["Synthetic capture warning."]
+    if channels is None:
+        talk = Conversation(lines, display_lines, False, warnings)
+    else:
+        recording.save_transcription(channels)
+        talk = Conversation(lines, display_lines, False, warnings, recording.load_transcription())
+    # A newer completed transcription must not determine the held conversation's status.
+    recording.save_transcription({"me": [], "them": []})
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+
+    rendered = render(recording, talk, config)
+
+    for text in (rendered.note.read_text(), rendered.transcript.read_text()):
+        assert expected in text
+        assert f"`notes transcribe {recording.id}`" in text
+        assert "notes summarize" not in text
+        assert "No speech was detected" not in text
+        assert warnings[0] in text
+    if display_lines:
+        assert "Available speech." in rendered.transcript.read_text()
+
+
+@pytest.mark.parametrize("with_snapshot", [False, True])
+def test_legacy_completed_constructors_keep_completed_empty_rendering(
+    recording: MeetingDir, tmp_path: Path, with_snapshot: bool
+):
+    if with_snapshot:
+        recording.save_transcription({"me": [], "them": []})
+        talk = Conversation([], [], True, [], recording.load_transcription())
+    else:
+        talk = Conversation([], [], True, [])
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+
+    rendered = render(recording, talk, config)
+
+    for text in (rendered.note.read_text(), rendered.transcript.read_text()):
+        assert "No speech was detected" in text
+        assert "notes transcribe" not in text
+
+
+@pytest.mark.parametrize("status", ["not-started", "partial", "complete"])
+def test_explicit_conversation_status_remains_authoritative(
+    recording: MeetingDir, tmp_path: Path, status: TranscriptionStatus
+):
+    talk = Conversation([], [], False, [], transcription_status=status)
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+
+    rendered = render(recording, talk, config)
+
+    for text in (rendered.note.read_text(), rendered.transcript.read_text()):
+        assert ("No speech was detected" in text) == (status == "complete")
+        assert ("Not yet transcribed" in text) == (status == "not-started")
+        assert ("Partially transcribed" in text) == (status == "partial")
+
+
+@pytest.mark.parametrize("has_speech", [False, True])
+@pytest.mark.parametrize("complete", [False, True])
+def test_unreadable_summary_retry_matches_the_held_transcription_status(
+    recording: MeetingDir, tmp_path: Path, has_speech: bool, complete: bool
+):
+    channels = {"me": [Segment(0, 1, "Available speech.")] if has_speech else []}
+    if complete:
+        channels["them"] = []
+    recording.save_transcription(channels)
+    broken_summary = recording.summary_file
+    broken_summary.write_text("{broken synthetic summary")
+    talk = conversation(recording)
+    talk = replace(talk, warnings=[*talk.warnings, "Synthetic capture error."])
+    recording.save_transcription({"me": [Segment(0, 1, "New speech.")], "them": []})
+    recording.save_summary(SUMMARY)
+    config = Config(data_dir=recording.path.parent, notes_dir=tmp_path / "vault", model="unused")
+
+    rendered = render(recording, talk, config)
+
+    note = rendered.note.read_text()
+    assert "> [!warning] summary.json couldn't be read" in note
+    retry = "summarize" if complete else "transcribe"
+    assert f"`notes {retry} {recording.id}`" in note
+    assert ("notes summarize" in note) is complete
+    assert SUMMARY.overview not in note
+    assert broken_summary.read_text() == "{broken synthetic summary"
+    assert recording.load_summary() == SUMMARY
+    for text in (note, rendered.transcript.read_text()):
+        assert all(warning in text for warning in talk.warnings)
+        if not complete:
+            assert "Partially transcribed" in text
+            assert "No speech was detected" not in text
 
 
 def test_conversation_keeps_one_snapshot_when_another_generation_is_published(

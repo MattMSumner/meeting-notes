@@ -600,6 +600,40 @@ def test_an_unreadable_summary_still_renders_with_a_warning(config: Config):
     assert f"`notes summarize {meeting_dir.id}`" in note
 
 
+@pytest.mark.parametrize("has_speech", [False, True])
+def test_unreadable_partial_summary_recommends_transcription_before_summarizing(
+    config: Config, capsys: pytest.CaptureFixture[str], has_speech: bool
+):
+    directory = MeetingStore(config.data_dir).create(
+        Meeting.new("Synthetic Sync", datetime(2026, 10, 20, 14, 5))
+    )
+    write_capture(directory.path)
+    (directory.path / "capture.json").write_text("{broken synthetic manifest")
+    directory.save_transcription({"me": [Segment(0, 1, "Available speech.")] if has_speech else []})
+    directory.summary_file.write_text("{broken synthetic summary")
+    transcriber = FakeTranscriber()
+    summarizer = FakeSummarizer()
+
+    assert run(config, transcriber, "render", directory.id, summarizer=summarizer) == 0
+
+    note = only_note(config)
+    assert "> [!warning] summary.json couldn't be read" in note
+    assert 'The "Them" audio has not been transcribed yet.' in note
+    assert f"`notes transcribe {directory.id}`" in note
+    assert "notes summarize" not in note
+    assert "Partially transcribed" in note
+    assert "No speech was detected" not in note
+    assert "No speech was detected" not in only_transcript(config)
+    assert "didn't finish cleanly" in note
+    assert "didn't finish cleanly" in only_transcript(config)
+    if has_speech:
+        assert "Available speech." in only_transcript(config)
+    assert run(config, transcriber, "summarize", directory.id, summarizer=summarizer) == 1
+    assert f"notes transcribe {directory.id}" in capsys.readouterr().err
+    assert transcriber.calls == []
+    assert summarizer.transcripts == []
+
+
 def test_the_note_flags_numbers_nobody_said(config: Config):
     # A non-round amount cannot match date/time metadata through scale tolerance.
     priced = SUMMARY.model_copy(update={"key_points": ["Ninety for the build, $30,125 support."]})

@@ -42,8 +42,8 @@ class Conversation:
     """Problems with the recording that the reader should know about."""
     transcription: Transcription | None = None
     """The authoritative segments used for these lines and their dependent summary."""
-    transcription_status: TranscriptionStatus = "complete"
-    """Progress on required audio channels, including completed channels without speech."""
+    transcription_status: TranscriptionStatus | None = None
+    """Progress on required channels; None derives status from held data for older callers."""
 
 
 def conversation(meeting_dir: MeetingDir) -> Conversation:
@@ -146,12 +146,28 @@ def render(meeting_dir: MeetingDir, talk: Conversation, config: Config) -> Rende
     meeting = meeting_dir.load_meeting()
     note = config.notes_dir / f"{meeting.note_stem}.md"
     transcript = config.transcripts_dir / f"{meeting.transcript_stem}.md"
+    status = talk.transcription_status
+    if status is None:
+        if talk.transcribed:
+            status = "complete"
+        elif (
+            talk.lines
+            or talk.transcript_lines
+            or (
+                talk.transcription is not None
+                and any(channel in SPEAKERS for channel in talk.transcription.channels)
+            )
+        ):
+            status = "partial"
+        else:
+            status = "not-started"
     note_warnings = list(talk.warnings)
     try:
         summary = meeting_dir.load_summary(transcription=talk.transcription)
     except SummaryError as error:
         summary = None
-        note_warnings.append(f"{error}. To write a new one: `notes summarize {meeting_dir.id}`")
+        retry = "summarize" if status == "complete" else "transcribe"
+        note_warnings.append(f"{error}. To retry: `notes {retry} {meeting_dir.id}`")
     if summary is not None:
         said = "\n".join(
             [
@@ -173,7 +189,7 @@ def render(meeting_dir: MeetingDir, talk: Conversation, config: Config) -> Rende
                 meeting,
                 talk.transcript_lines,
                 talk.warnings,
-                transcription_status=talk.transcription_status,
+                transcription_status=status,
                 meeting_id=meeting_dir.id,
             ),
             note: render_note(
@@ -182,7 +198,7 @@ def render(meeting_dir: MeetingDir, talk: Conversation, config: Config) -> Rende
                 meeting_dir.id,
                 bool(talk.lines),
                 note_warnings,
-                transcription_status=talk.transcription_status,
+                transcription_status=status,
             ),
         }
     )
