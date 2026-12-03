@@ -1,3 +1,30 @@
+# Handoff — 2026-12-03, four audit follow-ups ready
+
+The owner requested four fixes from the fresh code audit. All four have independent source
+review and remain open and unmerged. Only owner `shipit` authorizes merging.
+
+| Fix | PR |
+| --- | --- |
+| Control commands tolerate invalid unrelated settings | [30](https://github.com/MattMSumner/meeting-notes/pull/30) |
+| Validate timestamps before transcript publication | [29](https://github.com/MattMSumner/meeting-notes/pull/29) |
+| Recoverable signed-app installation | [31](https://github.com/MattMSumner/meeting-notes/pull/31) |
+| Spoken decimal number checks | [32](https://github.com/MattMSumner/meeting-notes/pull/32) |
+
+The combined source tree passes formatting, lint, full strict typing, 821 Python unit tests
+(6 integration tests excluded), and 58 synthetic Swift tests. Checks use synthetic data;
+no inference, real meetings or audio hardware were used for source validation.
+
+Signed capture-app installation and local shortcut refresh are separate from source review.
+The installer keeps its default recording check; `--skip-check` explicitly installs without
+activating audio capture. Local launchers should use the stable repository entry point,
+which picks up Python changes after they are shipped, rather than a disposable worktree.
+No live model or capture-quality claim follows from the synthetic checks.
+
+M9 remains retired and M10 cancelled. M11/M12 remain discussion only; these maintenance
+fixes do not begin either milestone. Previous shipped maintenance handoff follows unchanged.
+
+---
+
 # Handoff — 2026-12-03, audit maintenance shipped
 
 The owner approved shipping all nine audit fixes. PRs 20–28 are merged into main after
