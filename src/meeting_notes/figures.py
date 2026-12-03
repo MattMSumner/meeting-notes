@@ -25,6 +25,7 @@ _UNITS = {
         "fourteen fifteen sixteen seventeen eighteen nineteen".split()
     )
 }
+_DIGITS = {word: str(value) for word, value in _UNITS.items() if value < 10}
 _TENS = {
     word: 10 * value
     for value, word in enumerate(
@@ -58,11 +59,42 @@ def _numbers(text: str) -> Iterator[_Number]:
         """Token i follows the one before with only a space or hyphen between."""
         return i > 0 and text[tokens[i - 1].end() : tokens[i].start()].strip(" -") == ""
 
+    def spaced(i: int) -> bool:
+        gap = text[tokens[i - 1].end() : tokens[i].start()] if i > 0 else ""
+        return bool(gap) and gap.strip(" \t") == ""
+
+    def spoken_decimal(start: int, value: int, j: int) -> tuple[_Number, int] | None:
+        if j >= len(tokens) or words[j] != "point" or not spaced(j):
+            return None
+        j += 1
+        fraction = ""
+        while j < len(tokens) and words[j] in _DIGITS and spaced(j):
+            fraction += _DIGITS[words[j]]
+            j += 1
+        # Do not accept a valid prefix of a malformed or mixed fractional phrase.
+        if not fraction or (
+            j < len(tokens)
+            and spaced(j)
+            and (words[j] in (*_UNITS, *_TENS, "hundred", "point") or words[j][0].isdigit())
+        ):
+            return None
+        scale = 1.0
+        if j < len(tokens) and words[j] in _SUFFIXES and spaced(j):
+            scale = _SUFFIXES[words[j]]
+            j += 1
+        amount = float(Decimal(f"{value}.{fraction}") * Decimal(scale))
+        return _Number(start, tokens[j - 1].end(), amount, scale != 1, scale), j
+
     i = 0
     while i < len(tokens):
         start = tokens[i].start() - (text[tokens[i].start() - 1 : tokens[i].start()] == "$")
         if words[i][0].isdigit():
             value = Decimal(words[i].replace(",", ""))
+            decimal = spoken_decimal(start, int(value), i + 1) if "." not in words[i] else None
+            if decimal is not None:
+                number, i = decimal
+                yield number
+                continue
             scale = 1.0
             if i + 1 < len(tokens) and words[i + 1] in _SUFFIXES and joined(i + 1):
                 i += 1
@@ -103,13 +135,19 @@ def _numbers(text: str) -> Iterator[_Number]:
         if end is None:
             i += 1
         else:
+            decimal = spoken_decimal(start, int(current), j) if not scaled else None
+            if decimal is not None:
+                number, i = decimal
+                yield number
+                continue
             yield _Number(start, end, total + current, scaled, range_scale)
             i = j
 
 
 def numbers(text: str) -> Iterator[tuple[str, float]]:
     """Each number as written and as a value, including local range shorthand."""
-    text = _TIMESTAMP.sub(lambda match: " " * len(match[0]), text)
+    # Keep a boundary so masking an inline timestamp cannot join spoken phrases.
+    text = _TIMESTAMP.sub(lambda match: "[" + " " * (len(match[0]) - 2) + "]", text)
     found = list(_numbers(text))
     for i, number in enumerate(found):
         value = number.value

@@ -371,3 +371,35 @@ def test_keeps_a_correct_expanded_range_without_correction(speech: str, correct:
 
     assert result.key_points == [correct]
     assert len(ollama.requests) == 1
+
+
+@pytest.mark.parametrize(
+    ("speech", "point"),
+    [
+        ("Seventy point five hours.", "70.5 hours."),
+        ("Seventy point zero five six hours.", "70.056 hours."),
+        ("One point five million dollars.", "$1,500,000."),
+    ],
+)
+def test_keeps_a_spoken_decimal_without_requesting_a_correction(speech: str, point: str):
+    ollama = FakeOllama(with_key_point(point), GOOD)
+
+    result = summarizer(ollama).summarize(MEETING, f"[00:00:33] Sam: {speech}")
+
+    assert result.key_points == [point]
+    assert len(ollama.requests) == 1
+    assert ollama.replies == [GOOD]
+
+
+@pytest.mark.parametrize(
+    "speech",
+    ["Seventy point fifty five hours.", "Seventy point\n[00:00:34] Them: five hours."],
+)
+def test_still_corrects_a_decimal_without_spoken_evidence(speech: str):
+    ollama = FakeOllama(with_key_point("70.5 hours."), GOOD)
+
+    result = summarizer(ollama).summarize(MEETING, f"[00:00:33] Sam: {speech}")
+
+    assert result.overview == "Planned the release."
+    assert len(ollama.requests) == 2
+    assert "Nobody said these numbers: 70.5." in ollama.requests[1]["messages"][-1]["content"]

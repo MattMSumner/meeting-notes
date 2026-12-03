@@ -31,6 +31,39 @@ def test_finds_numbers_in_digits_and_words(text: str, expected: list[tuple[str, 
     assert list(numbers(text)) == expected
 
 
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("seventy point five hours", [("seventy point five", 70.5)]),
+        ("seventy point zero five six", [("seventy point zero five six", 70.056)]),
+        ("twenty-five point five", [("twenty-five point five", 25.5)]),
+        ("70 point five", [("70 point five", 70.5)]),
+        ("SEVENTY\tPOINT\tFIVE", [("SEVENTY\tPOINT\tFIVE", 70.5)]),
+        (
+            "one hundred and twenty point zero zero five",
+            [("one hundred and twenty point zero zero five", 120.005)],
+        ),
+        (
+            "seventy point zero zero zero zero zero zero four",
+            [("seventy point zero zero zero zero zero zero four", 70.0000004)],
+        ),
+        ("one point five million", [("one point five million", 1500000)]),
+        ("zero point zero seven million", [("zero point zero seven million", 70000)]),
+        ("one point zero zero five thousand", [("one point zero zero five thousand", 1005)]),
+        (
+            "seventy point five to ninety point five thousand",
+            [("seventy point five", 70500), ("ninety point five thousand", 90500)],
+        ),
+        (
+            "eight hundred point five to two point five thousand",
+            [("eight hundred point five", 800.5), ("two point five thousand", 2500)],
+        ),
+    ],
+)
+def test_finds_spoken_decimals(text: str, expected: list[tuple[str, float]]):
+    assert list(numbers(text)) == expected
+
+
 def summary(*key_points: str, due: str | None = None) -> Summary:
     return Summary(
         overview="Talked about pricing.",
@@ -133,3 +166,68 @@ def test_expanded_range_endpoints_keep_their_magnitude(said: str, correct: str, 
     assert unsaid_numbers(summary(correct), said) == []
     assert unsaid_numbers(summary(said), correct) == []
     assert unsaid_numbers(summary(invented), said) == [invented]
+
+
+@pytest.mark.parametrize(
+    ("said", "correct", "invented"),
+    [
+        ("seventy point five hours", "70.5 hours", "705 hours"),
+        ("seventy point zero five hours", "70.05 hours", "70.5 hours"),
+        ("seventy point five six hours", "70.56 hours", "70.5 hours"),
+        ("one point five million dollars", "$1,500,000", "$15 million"),
+        ("zero point zero seven million dollars", "$70,000", "$70"),
+        ("seventy point five dollars", "$70.5", "$70.5k"),
+        ("seventy point five thousand dollars", "$70,500", "$70.5"),
+        (
+            "seventy point zero zero zero zero zero zero four hours",
+            "70.0000004 hours",
+            "70 hours",
+        ),
+        (
+            "eight hundred point five to two point five thousand",
+            "$800.5-$2,500",
+            "$800,500",
+        ),
+    ],
+)
+def test_spoken_decimals_require_the_same_magnitude(said: str, correct: str, invented: str):
+    assert unsaid_numbers(summary(correct), said) == []
+    assert unsaid_numbers(summary(said), correct) == []
+    assert unsaid_numbers(summary(invented), said) == [part for part, _ in numbers(invented)]
+
+
+@pytest.mark.parametrize(
+    ("said", "invented"),
+    [
+        ("seventy point", "70.5"),
+        ("point five", "70.5"),
+        ("seventy point oh five", "70.05"),
+        ("seventy point fifty five", "70.55"),
+        ("seventy point five twenty", "70.5"),
+        ("seventy point five hundred", "70.5"),
+        ("seventy point five 6", "70.5"),
+        ("seventy point five point six", "70.5"),
+        ("seventy thousand point five", "70000.5"),
+        ("seventy. Point five", "70.5"),
+        ("seventy, point five", "70.5"),
+        ("seventy-point-five", "70.5"),
+        ("seventy\npoint five", "70.5"),
+        ("seventy point\nfive", "70.5"),
+        ("seventy point five, six", "70.56"),
+        ("seventy point five-six", "70.56"),
+        ("seventy point five and six", "70.56"),
+        ("seventy point five [00:00:33] six", "70.56"),
+        ("[00:00:00] Sam: seventy point\n[00:00:01] Them: five", "70.5"),
+    ],
+)
+def test_spoken_decimals_do_not_join_unsupported_or_separate_phrases(said: str, invented: str):
+    assert float(invented) not in {value for _, value in numbers(said)}
+    assert unsaid_numbers(summary(invented), said) == [invented]
+
+
+def test_decimal_speaker_labels_are_not_spoken_evidence():
+    assert unsaid_numbers(summary("70.5 hours"), "[00:00:00] Agent 70.5: Hello.") == ["70.5"]
+
+
+def test_spoken_decimals_keep_the_small_number_threshold():
+    assert unsaid_numbers(summary("9.9 hours, 10.05 hours"), "nine point nine hours") == ["10.05"]

@@ -640,6 +640,13 @@ def test_capture_failure_warns_and_only_transcribes_usable_partial_audio(
         ("$500-$2,000.", "$500-2k.", False),
         ("$800k.", "Eight hundred to two thousand.", True),
         ("$800-$2,000.", "Eight hundred to two thousand.", False),
+        ("70.5 hours.", "Seventy point five hours.", False),
+        ("70.056 hours.", "Seventy point zero five six hours.", False),
+        ("$1,500,000.", "One point five million dollars.", False),
+        ("70.5 hours.", "Seventy point fifty five hours.", True),
+        ("70.5 hours.", "Seventy point zero five hours.", True),
+        ("70.5 hours.", "Seventy point, five hours.", True),
+        ("$70.5k.", "Seventy point five dollars.", True),
     ],
 )
 def test_render_validates_numbers_against_speech_only(
@@ -655,3 +662,18 @@ def test_render_validates_numbers_against_speech_only(
     rendered = render(meeting_dir, Conversation(lines, lines, True, []), config)
 
     assert ("> [!warning] Nobody said" in rendered.note.read_text()) is warns
+
+
+def test_render_does_not_join_spoken_decimals_across_speakers(tmp_path: Path):
+    config = Config(data_dir=tmp_path / "data", notes_dir=tmp_path / "notes", model="unused")
+    meeting_dir = MeetingStore(config.data_dir).create(
+        Meeting.new("Synthetic Sync", datetime(2026, 12, 3, 14, 45))
+    )
+    meeting_dir.save_summary(
+        Summary(overview="70.5 hours.", key_points=[], decisions=[], action_items=[])
+    )
+    lines = [Line(0, "Me", "Seventy point"), Line(1, "Them", "five hours.")]
+
+    rendered = render(meeting_dir, Conversation(lines, lines, True, []), config)
+
+    assert "> [!warning] Nobody said this number in the meeting: 70.5." in rendered.note.read_text()
