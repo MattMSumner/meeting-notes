@@ -1,8 +1,8 @@
-# Handoff — 2026-12-03, audit maintenance PRs ready
+# Handoff — 2026-12-03, audit maintenance shipped
 
-The owner authorized nine audit fixes as separate PRs. All nine have independent source
-review and remain open and unmerged. Merge parents before their dependent PRs; each PR
-names its base. Only owner `shipit` authorizes merging.
+The owner approved shipping all nine audit fixes. PRs 20–28 are merged into main after
+independent source review and combined validation. Their feature branches were deleted
+locally and remotely through `git shipit`. The table records their original dependencies.
 
 | Fix | PR | Parent |
 | --- | --- | --- |
