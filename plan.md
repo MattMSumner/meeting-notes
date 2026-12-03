@@ -601,13 +601,14 @@ prompt built from my jargon list; FLAC; auto-start when Zoom joins a call.
 Keep these identifiers for discussion. Choose a concrete user problem and a bounded
 scope before starting either milestone; these ideas are not implementation approval.
 
-**Audit maintenance (2026-12-03; PRs open).** The owner approved nine separate fixes for
-capture supervision/errors/recovery, atomic and coherent storage, processing coordination,
-numeric evidence, request budgets and transcription status. They are independently reviewed
-and prepared for owner review; see [the current handoff](NEXT_SESSION.md) for PRs and their
-parents. Validation used synthetic unit tests, without model inference or audio hardware.
-This is maintenance of the automatic workflow, not a new milestone or M10 acceptance.
-M9/M10 remain retired/cancelled; M11/M12 remain discussion only. Owner `shipit` is required.
+**Audit maintenance (2026-12-03; shipped).** The owner approved and shipped all nine fixes
+for capture supervision/errors/recovery, atomic and coherent storage, processing coordination,
+numeric evidence, request budgets and transcription status in PRs 20–28. Independent source
+and composition reviews passed. The integrated tree passes 602 Python unit tests, with six
+integration tests excluded, and 58 synthetic Swift tests; formatting, lint and strict types pass.
+See [the current handoff](NEXT_SESSION.md) for PRs and their original dependencies. No model
+inference, real meetings or audio hardware were used. This maintains the automatic workflow;
+M9/M10 remain retired/cancelled and M11/M12 remain discussion only.
 
 ---
 
