@@ -4,6 +4,7 @@ import os
 import signal
 import threading
 from collections.abc import Callable
+from contextlib import contextmanager
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -424,6 +425,85 @@ def test_interrupted_capture_preserves_its_exception_and_recovery_session(
     current = session.read(directory)
     assert current is not None and current.phase == Phase.STOPPING
     assert session.stop_request_file(directory).exists()
+
+
+@pytest.mark.parametrize("background", [False, True])
+@pytest.mark.parametrize("publication_failure", ["write", "lock"])
+@pytest.mark.parametrize("error_type", [CaptureStillRunning, KeyboardInterrupt, SystemExit])
+def test_failed_stopping_transition_preserves_the_capture_outcome(
+    config: Config,
+    processes: FakeProcesses,
+    desktop: FakeDesktop,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    background: bool,
+    publication_failure: str,
+    error_type: type[BaseException],
+):
+    directory = meeting(config)
+    session.stop_request_file(directory).touch()
+    transcriber, summarizer = FakeTranscriber(), FakeSummarizer()
+    error = error_type("capture outcome")
+    fault = OSError(f"synthetic STOPPING {publication_failure} failure")
+    recording_session: Session | None = None
+
+    class InterruptedRecorder:
+        def record(self, directory: Path, stop: threading.Event) -> None:
+            nonlocal recording_session
+            recording_session = session.read(MeetingDir(directory))
+            write_capture(directory)
+            raise error
+
+    write = session.write
+    lock = session.lock
+
+    def write_unless_stopping(meeting_dir: MeetingDir, value: Session) -> None:
+        if value.phase == Phase.STOPPING:
+            raise fault
+        write(meeting_dir, value)
+
+    @contextmanager
+    def lock_unless_stopping(store: MeetingStore):
+        if recording_session is not None:
+            raise fault
+        with lock(store):
+            yield
+
+    if publication_failure == "write":
+        monkeypatch.setattr(session, "write", write_unless_stopping)
+    else:
+        monkeypatch.setattr(session, "lock", lock_unless_stopping)
+    caught: BaseException | None = None
+    result: int | None = None
+    try:
+        result = main(
+            ["record", "--meeting-id", directory.id, *(["--background"] if background else [])],
+            config=config,
+            processes=processes,
+            desktop=desktop,
+            make_recorder=lambda _: InterruptedRecorder(),
+            make_transcriber=lambda _: transcriber,
+            make_summarizer=lambda _: summarizer,
+        )
+    except BaseException as failure:
+        caught = failure
+
+    if isinstance(error, CaptureStillRunning):
+        assert caught is None and result == 1
+    else:
+        assert caught is error
+    assert recording_session is not None and recording_session.phase == Phase.RECORDING
+    assert session.read(directory) == recording_session
+    assert session.stop_request_file(directory).exists()
+    assert not transcriber.calls and not summarizer.transcripts
+    assert str(fault) in "\n".join(getattr(error, "__notes__", []))
+    output = capsys.readouterr()
+    assert "Stopped." not in output.out and "Transcribing" not in output.out
+    if isinstance(error, CaptureStillRunning):
+        assert "Couldn't confirm capture stopped" in output.err
+        assert "capture outcome" in output.err and str(fault) in output.err
+        if background:
+            assert str(fault) in desktop.notifications[-1]
 
 
 def test_a_foreground_recording_refuses_while_another_is_running(
