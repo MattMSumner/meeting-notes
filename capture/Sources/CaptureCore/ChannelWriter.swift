@@ -34,13 +34,13 @@ extension AVAudioFile: ChannelSink {}
 protocol ChannelConverter {
     var inputFormat: AVAudioFormat { get }
     func convert(
-        to buffer: AVAudioPCMBuffer, error: NSErrorPointer, withInputFrom block: AVAudioConverterInputBlock
+        to buffer: AVAudioPCMBuffer, error: NSErrorPointer, withInputFrom block: @escaping AVAudioConverterInputBlock
     ) -> AVAudioConverterOutputStatus
 }
 
 extension AVAudioConverter: ChannelConverter {
     func convert(
-        to buffer: AVAudioPCMBuffer, error: NSErrorPointer, withInputFrom block: AVAudioConverterInputBlock
+        to buffer: AVAudioPCMBuffer, error: NSErrorPointer, withInputFrom block: @escaping AVAudioConverterInputBlock
     ) -> AVAudioConverterOutputStatus {
         convert(to: buffer as AVAudioBuffer, error: error, withInputFrom: block)
     }

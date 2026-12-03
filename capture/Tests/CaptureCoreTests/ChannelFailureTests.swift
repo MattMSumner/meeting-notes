@@ -56,7 +56,7 @@ private final class Converter: ChannelConverter {
     }
 
     func convert(
-        to buffer: AVAudioPCMBuffer, error: NSErrorPointer, withInputFrom block: AVAudioConverterInputBlock
+        to buffer: AVAudioPCMBuffer, error: NSErrorPointer, withInputFrom block: @escaping AVAudioConverterInputBlock
     ) -> AVAudioConverterOutputStatus {
         calls += 1
         var status = AVAudioConverterInputStatus.noDataNow
