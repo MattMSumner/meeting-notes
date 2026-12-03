@@ -8,10 +8,11 @@ import json
 from collections.abc import Iterable
 from dataclasses import dataclass, replace
 from datetime import datetime
+from math import isfinite
 from pathlib import Path
 from uuid import uuid4
 
-from pydantic import BaseModel, ConfigDict, Field, ValidationError
+from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
 
 from meeting_notes.files import atomic_write_text
 from meeting_notes.meeting import Meeting
@@ -87,6 +88,20 @@ class _StoredTranscription(BaseModel):
 
     generation: str = Field(pattern=r"^[0-9a-f]{32}$")
     channels: dict[str, list[Segment]]
+
+    @field_validator("channels")
+    @classmethod
+    def validate_timestamps(cls, channels: dict[str, list[Segment]]) -> dict[str, list[Segment]]:
+        # Segment instances from a backend are not revalidated by Pydantic.
+        for segments in channels.values():
+            for segment in segments:
+                if not (
+                    isfinite(segment.start)
+                    and isfinite(segment.end)
+                    and segment.start <= segment.end
+                ):
+                    raise ValueError("Segment timestamps must be finite and ordered")
+        return channels
 
 
 class MeetingDir:

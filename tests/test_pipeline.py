@@ -164,6 +164,71 @@ def test_failed_channel_preserves_the_previous_transcription_and_summary_until_r
 
 
 @pytest.mark.parametrize("previous", ["none", "legacy", "generation"])
+@pytest.mark.parametrize("invalid_channel", ["me", "them"])
+@pytest.mark.parametrize(
+    ("start", "end"),
+    [
+        pytest.param(float("nan"), 1, id="nan-start"),
+        pytest.param(0, float("nan"), id="nan-end"),
+        pytest.param(float("inf"), 1, id="infinite-start"),
+        pytest.param(0, float("inf"), id="infinite-end"),
+        pytest.param(float("-inf"), 1, id="negative-infinite-start"),
+        pytest.param(0, float("-inf"), id="negative-infinite-end"),
+        pytest.param(2, 1, id="inverted"),
+    ],
+)
+def test_invalid_channel_timestamps_preserve_previous_transcription_and_summary(
+    recording: MeetingDir, previous: str, invalid_channel: str, start: float, end: float
+):
+    seed_transcription(recording, previous)
+    original_talk = conversation(recording)
+    originals = {path: path.read_bytes() for path in recording.path.iterdir()}
+    channels = {"me": [Segment(0, 1, "New mic.")], "them": [Segment(2, 3, "New system.")]}
+    channels[invalid_channel] = [Segment(start, end, "Malformed timing.")]
+    transcriber = FakeTranscriber(channels)
+
+    with pytest.raises(ValueError, match="timestamps"):
+        transcribe(recording, transcriber)
+
+    assert [path.stem for path in transcriber.calls] == ["me", "them"]
+    assert conversation(recording) == original_talk
+    assert recording.load_summary() == (None if previous == "none" else SUMMARY)
+    assert {path: path.read_bytes() for path in recording.path.iterdir()} == originals
+
+
+@pytest.mark.parametrize("previous", ["none", "legacy", "generation"])
+@pytest.mark.parametrize("empty", [False, True])
+def test_healthy_or_empty_transcription_publishes_without_changing_timestamps(
+    recording: MeetingDir, previous: str, empty: bool
+):
+    seed_transcription(recording, previous)
+    original = recording.load_transcription()
+    originals = {path: path.read_bytes() for path in recording.path.iterdir()}
+    channels: dict[str, list[Segment]] = (
+        {"me": [], "them": []}
+        if empty
+        else {"me": [Segment(0.125, 0.125, "Mic.")], "them": [Segment(2.25, 3.875, "System.")]}
+    )
+
+    transcribe(recording, FakeTranscriber(channels))
+
+    saved = recording.load_transcription()
+    assert saved.generation is not None and saved.generation != original.generation
+    assert saved.channels == channels
+    assert conversation(recording).transcribed
+    assert recording.load_summary() is None
+    assert recording.load_summary(transcription=original) == (
+        None if previous == "none" else SUMMARY
+    )
+    assert all(
+        path.read_bytes() == content
+        for path, content in originals.items()
+        if path != recording.transcription_file
+    )
+    assert set(recording.path.iterdir()) == originals.keys() | {recording.transcription_file}
+
+
+@pytest.mark.parametrize("previous", ["none", "legacy", "generation"])
 @pytest.mark.parametrize("published", [False, True])
 def test_interrupted_publication_exposes_a_whole_generation_and_its_matching_summary(
     recording: MeetingDir, monkeypatch: pytest.MonkeyPatch, previous: str, published: bool
