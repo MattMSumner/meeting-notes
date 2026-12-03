@@ -267,8 +267,8 @@ def test_reads_channel_captures_from_capture_json(tmp_path: Path):
     captures = meeting_dir.captures()
 
     assert captures == {
-        "me": ChannelCapture(offset=0.002, all_zero=False),
-        "them": ChannelCapture(offset=0.027, all_zero=True),
+        "me": ChannelCapture(offset=0.002, all_zero=False, duration_seconds=30),
+        "them": ChannelCapture(offset=0.027, all_zero=True, duration_seconds=30),
     }
     assert captures["me"].has_audio
     assert not captures["them"].has_audio
@@ -280,7 +280,9 @@ def test_channel_without_audio_has_no_offset(tmp_path: Path):
         '{"channels": {"them": {"file": "them.wav", "duration_seconds": 0, "all_zero": false}}}'
     )
 
-    assert meeting_dir.captures() == {"them": ChannelCapture(offset=None, all_zero=False)}
+    assert meeting_dir.captures() == {
+        "them": ChannelCapture(offset=None, all_zero=False, duration_seconds=0)
+    }
     assert not meeting_dir.captures()["them"].has_audio
 
 
@@ -327,6 +329,8 @@ def test_recording_that_crashed_before_capture_json_keeps_both_channels(tmp_path
         b'{"channels": {"me": {"offset_seconds": 1e309}}}',
         b'{"channels": {"me": {"all_zero": "false"}}}',
         b'{"channels": {"me": {"duration_seconds": -1}}}',
+        b'{"channels": {"me": {"error": 42}}}',
+        b'{"channels": {"me": {"error": []}}}',
         b'{"channels": {"me": {"file": "them.wav"}}}',
         b'{"channels": {"me": {}}, "sample_rate": 0}',
         b'{"channels": {"me": {}}, "started_at": "invalid"}',
@@ -382,8 +386,38 @@ def test_minimal_manifest_and_additive_health_fields_remain_compatible(tmp_path:
     assert state.warning is None
     assert state.captures == {
         "me": ChannelCapture(offset=0.0, all_zero=False),
-        "them": ChannelCapture(offset=None, all_zero=False),
+        "them": ChannelCapture(offset=None, all_zero=False, error="synthetic failure"),
     }
+
+
+@pytest.mark.parametrize("duration, usable", [(None, False), (0, False), (0.25, True)])
+def test_failed_channel_only_uses_successfully_written_partial_audio(
+    tmp_path: Path, duration: float | None, usable: bool
+):
+    meeting_dir = MeetingDir(tmp_path)
+    channel: dict[str, object] = {
+        "offset_seconds": 0.125,
+        "all_zero": False,
+        "error": "synthetic write failure",
+    }
+    if duration is not None:
+        channel["duration_seconds"] = duration
+    (tmp_path / "capture.json").write_text(json.dumps({"channels": {"me": channel}}))
+
+    state = meeting_dir.capture_state()
+
+    assert state.valid_manifest
+    assert state.warning is None
+    assert state.captures["me"].error == "synthetic write failure"
+    assert state.captures["me"].duration_seconds == duration
+    assert state.captures["me"].has_audio == usable
+
+
+def test_legacy_channel_construction_keeps_audio_usable():
+    capture = ChannelCapture(offset=0, all_zero=False)
+
+    assert capture.error is None
+    assert capture.has_audio
 
 
 def test_unreadable_manifest_uses_wav_recovery(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

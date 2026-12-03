@@ -32,10 +32,18 @@ class ChannelCapture:
     the channel received no audio."""
     all_zero: bool
     """Every sample was zero: for system audio, almost certainly blocked by macOS."""
+    error: str | None = None
+    """The first capture failure, even if some audio was saved."""
+    duration_seconds: float | None = None
+    """Successfully written audio; None for legacy metadata and WAV recovery."""
 
     @property
     def has_audio(self) -> bool:
-        return self.offset is not None and not self.all_zero
+        return (
+            self.offset is not None
+            and not self.all_zero
+            and (self.error is None or (self.duration_seconds or 0) > 0)
+        )
 
 
 @dataclass(frozen=True)
@@ -55,6 +63,7 @@ class _ManifestChannel(BaseModel):
     all_zero: bool = False
     duration_seconds: float = Field(default=0, ge=0, allow_inf_nan=False)
     file: str | None = None
+    error: str | None = None
 
 
 class _Manifest(BaseModel):
@@ -128,7 +137,16 @@ class MeetingDir:
         else:
             return CaptureState(
                 captures={
-                    name: ChannelCapture(offset=channel.offset_seconds, all_zero=channel.all_zero)
+                    name: ChannelCapture(
+                        offset=channel.offset_seconds,
+                        all_zero=channel.all_zero,
+                        error=channel.error,
+                        duration_seconds=(
+                            channel.duration_seconds
+                            if "duration_seconds" in channel.model_fields_set
+                            else None
+                        ),
+                    )
                     for name, channel in data.channels.items()
                 },
                 valid_manifest=True,

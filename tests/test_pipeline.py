@@ -567,3 +567,53 @@ def test_missing_or_corrupt_manifest_repairs_wavs_and_warns_truthfully(
         assert "invalid" in talk.warnings[0]
         assert "no capture.json" not in talk.warnings[0]
         assert (tmp_path / "capture.json").read_bytes() == manifest
+
+
+@pytest.mark.parametrize("duration, all_zero", [(0, False), (0.5, False), (0.5, True)])
+def test_capture_failure_warns_and_only_transcribes_usable_partial_audio(
+    tmp_path: Path, duration: float, all_zero: bool
+):
+    meeting_dir = MeetingDir(tmp_path)
+    (tmp_path / "capture.json").write_text(
+        json.dumps(
+            {
+                "channels": {
+                    "me": {
+                        "offset_seconds": 0.25,
+                        "duration_seconds": duration,
+                        "all_zero": all_zero,
+                        "error": "synthetic conversion failure",
+                    },
+                    "them": {"offset_seconds": 0},
+                }
+            }
+        )
+    )
+    for channel in ("me", "them"):
+        write_wav(meeting_dir.audio(channel))
+    # Stale output must not make a failed zero-frame channel look usable.
+    meeting_dir.save_segments("me", [Segment(0, 0.5, "Stale synthetic speech.")])
+    used: list[str] = []
+
+    class PartialTranscriber:
+        def transcribe(self, audio: Path) -> list[Segment]:
+            used.append(audio.stem)
+            return [Segment(0, 0.5, f"Saved {audio.stem}.")]
+
+    usable = duration > 0 and not all_zero
+    assert not conversation(meeting_dir).transcribed  # The healthy channel still needs work.
+    transcribe(meeting_dir, PartialTranscriber())
+    talk = conversation(meeting_dir)
+
+    assert talk.transcribed
+    assert used == (["me", "them"] if usable else ["them"])
+    assert meeting_dir.load_segments("them") == [Segment(0, 0.5, "Saved them.")]
+    assert talk.lines == [Line(0, "Them", "Saved them.")] + (
+        [Line(0.25, "Me", "Saved me.")] if usable else []
+    )
+    assert len(talk.warnings) == 1
+    assert '"Me" capture failed: synthetic conversion failure' in talk.warnings[0]
+    assert ("Only the audio saved before the failure" in talk.warnings[0]) == usable
+    assert ("No usable audio was saved" in talk.warnings[0]) == (not usable)
+    assert "blocked capture" not in talk.warnings[0]
+    assert "didn't finish cleanly" not in talk.warnings[0]

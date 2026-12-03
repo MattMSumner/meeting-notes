@@ -67,6 +67,15 @@ def conversation(meeting_dir: MeetingDir) -> Conversation:
         capture = captures.get(channel)
         if capture is None:
             continue
+        if capture.error is not None:
+            saved = (
+                "Only the audio saved before the failure is available."
+                if capture.has_audio
+                else "No usable audio was saved."
+            )
+            warnings.append(f'The "{speaker}" capture failed: {capture.error}. {saved}')
+            if not capture.has_audio:
+                continue
         if capture.all_zero:
             warnings.append(
                 f'The "{speaker}" audio was silent (all zeros), so it wasn\'t transcribed. '
