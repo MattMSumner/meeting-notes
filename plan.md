@@ -610,6 +610,15 @@ See [the current handoff](NEXT_SESSION.md) for PRs and their original dependenci
 inference, real meetings or audio hardware were used. This maintains the automatic workflow;
 M9/M10 remain retired/cancelled and M11/M12 remain discussion only.
 
+**Audit follow-ups (2026-12-03; PRs ready for review).** Four further fixes keep Stop/status
+usable with invalid unrelated settings, reject invalid transcription timestamps before
+publication, preserve the working capture app during failed installation, and recognize
+bounded spoken decimals. Independent source reviews passed; the combined tree passes
+821 Python unit tests (six integration exclusions), 58 synthetic Swift tests, formatting,
+lint and strict types. See [the current handoff](NEXT_SESSION.md) for the four unmerged PRs.
+These are maintenance changes; owner `shipit` is still required. No new milestone or
+model/audio evaluation is authorized by this status note.
+
 ---
 
 ## macOS permissions
